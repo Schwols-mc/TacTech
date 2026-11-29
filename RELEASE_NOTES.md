@@ -1,29 +1,16 @@
-## TacTech 0.7.0.0
+## TacTech 0.7.0.1
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
 
-### Kadro Yönetimi (yeni)
-- Menüde takım adına basınca açılır (yanındaki ok takım değiştirmeye devam eder).
-- Tablo görünümü: sıralama, arama, mevki ve durum filtresi; katılım, maç, dakika, gol.
-- Oyuncu ekleme, düzenleme, pasif yapma, Ayrıldı (notla), başka takıma gönderme, silme; toplu işlemler.
-- Uyarılar: sakat ve cezalı oyuncular. Mevki derinliği ekranı.
-- **Yeni sezona geç:** sezon adı, takım adı / yaş grubu, oyuncuların durumu, yeni oyuncular; geçmiş sezonlar eski takım adıyla kalır. Sezon seçici Kadro, Maç Günü ve Antrenman'da.
-
-### Oyuncu Profili (yeni)
-- Kadro, yoklama, Maç Günü ve tahtadaki oyuncu menüsünden ("Profil") açılır.
-- Kimlik, FM tarzı mevki haritası (yeşil / sarı / turuncu), sezon sezon istatistikler ve maç maç liste, katılım ve haftalık sRPE, sakatlıklar (anatomi üzerinde), hedefler ve hoca notları.
-- Menüde seçili takımda olmayan oyuncuda yalnızca kimlik ve mevki bilgileri görünür.
-- 2. mevki kaldırıldı; yan mevkiler haritadan alınır.
-
-### Maç Günü (yeni)
-- Fikstür, maç ekleme, maçlar antrenman takviminde.
-- Dikey sahada serbest yerleşim (en çok 11, bir kaleci), yedekler, kadro dışı (sakat ve cezalılar otomatik).
-- Maç detayı: gol (akan oyun / penaltı / serbest vuruş / kendi kalesine, gol noktası), kart (2. sarıda otomatik kırmızı ve ceza), cezalar, değişiklikler, oynanan dakika, maç akışı.
-- Kadro görseli (WhatsApp PNG), sezon özeti, maç listesi (PDF) ve özet görseli (PNG).
-- Tahtada aç: iç sahada ev sahibi, deplasmanda misafir tarafına.
+### Maç Günü
+- Deplasman maçlarında maç detayında rakip solda, takımımız sağda görünür; gol ve kart formunda da sıra aynıdır.
 
 ### Taktik tahtası
-- Kadro yüklenirken aynı mevkideki iki oyuncudan solak olan sola konur; oyuncular üst üste binmesin diye yan mevkilere (önce yeşil, sonra sarı, sonra turuncu) dağıtılır.
+- **2. mevki kaldırıldı** (kadro penceresi, eski takım paneli, hızlı düzenleme, oyuncu yazıları, Excel şablonu). Mevkiler Oyuncu Profili'ndeki haritadan girilir; bir oyuncunun birden fazla ana ve yan mevkisi olabilir.
+- **Simetrik yerleşim:** sağ–sol bek, kanat bek ve kanatlar dengelenir. Gerekirse zincirleme yer değiştirilir (örn. yan mevkisi sol bek olan stoper sol beke, yan mevkisi stoper olan fazla sağ bek stopere). Oyuncular üst üste bindirilmez.
+- Sağ / sol bek oynayan oyuncu kanat beki de oynayabilir kabul edilir.
+- Yan mevkiler Kayıtlı Takımlar'daki oyuncuların haritasından da okunur.
 
 ### Transfermarkt (Windows)
-- Kadro alınırken doğum tarihi, boy, ayak, uyruk, fotoğraf ve mevki haritası da gelir; elle girilen bilgilere dokunulmaz.
+- Uyruk, doğum tarihi, boy ve ayak bilgisi oyuncu profilinden ya da kadro tablosundan alınır; tahtadaki kadro penceresinden kaydedilen takımlarda da saklanır.
+- Kendi takımını yükledikten sonra Transfermarkt'tan takım alınca eski logonun kalması düzeltildi; logo artık oyuncu bilgilerinden önce alınır, takım sayfasında yoksa arama sonucundaki armadan alınır.

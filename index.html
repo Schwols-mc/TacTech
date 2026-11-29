@@ -672,8 +672,8 @@ function tactechToast(msg){
     </div>
     <div class="qe-row" style="align-items:center;">
       <select id="qe-pos" style="flex:1;"></select>
-      <button type="button" class="swap-btn" id="qe-swap" title="Ana ve ikinci mevkiyi değiştir" onclick="qeSwap()">⇄</button>
-      <select id="qe-pos2" style="flex:1;" onchange="document.getElementById('qe-swap').disabled=!this.value"></select>
+      <button type="button" class="swap-btn pos2-col" id="qe-swap" title="Ana ve ikinci mevkiyi değiştir" onclick="qeSwap()">⇄</button>
+      <select id="qe-pos2" class="pos2-col" style="flex:1;" onchange="document.getElementById('qe-swap').disabled=!this.value"></select>
     </div>
     <button class="qe-confirm" onclick="confirmQEdit()">✓ Kaydet</button>
   </div>
@@ -766,7 +766,7 @@ function tactechToast(msg){
           <input type="file" id="imp-file" accept=".xlsx,.xlsm,.ods,.csv,.txt" style="display:none" onchange="onImpFile(event)">
         </div>
         <div id="imp-paste-wrap" style="display:none;">
-          <textarea class="imp-paste" id="imp-paste" placeholder="Excel'de oyuncu satırlarını seçip kopyala (Ctrl+C), buraya yapıştır (Ctrl+V).&#10;Sütunlar: No | İsim Soyisim | Mevki | 2. Mevki"></textarea>
+          <textarea class="imp-paste" id="imp-paste" placeholder="Excel'de oyuncu satırlarını seçip kopyala (Ctrl+C), buraya yapıştır (Ctrl+V).&#10;Sütunlar: No | İsim Soyisim | Mevki"></textarea>
           <button class="sub-btn" style="margin-top:6px;" onclick="importPasted()">✓ Aktar</button>
         </div>
         <div class="imp-msg" id="imp-msg"></div>
@@ -777,7 +777,7 @@ function tactechToast(msg){
         <div style="overflow-x:auto;">
           <table class="players-table">
             <thead><tr>
-              <th></th><th>#</th><th>Forma</th><th>No</th><th>İsim Soyisim</th><th>Mevki</th><th title="Ana ve ikinci mevkiyi değiştir">⇄</th><th>2. Mevki</th>
+              <th></th><th>#</th><th>Forma</th><th>No</th><th>İsim Soyisim</th><th>Mevki</th><th class="pos2-col" title="Ana ve ikinci mevkiyi değiştir">⇄</th><th class="pos2-col">2. Mevki</th>
             </tr></thead>
             <tbody id="modal-tbody"></tbody>
           </table>
@@ -794,7 +794,7 @@ function tactechToast(msg){
         <div style="overflow-x:auto;margin-top:8px;">
           <table class="players-table">
             <thead><tr>
-              <th></th><th>#</th><th>Forma</th><th>No</th><th>İsim Soyisim</th><th>Mevki</th><th title="Ana ve ikinci mevkiyi değiştir">⇄</th><th>2. Mevki</th><th></th>
+              <th></th><th>#</th><th>Forma</th><th>No</th><th>İsim Soyisim</th><th>Mevki</th><th class="pos2-col" title="Ana ve ikinci mevkiyi değiştir">⇄</th><th class="pos2-col">2. Mevki</th><th></th>
             </tr></thead>
             <tbody id="subs-tbody"></tbody>
           </table>
@@ -1560,8 +1560,8 @@ function buildPlayersTable(fm, existing) {
       <td><input class="pt-input num-f" type="number" id="mnum-${i}" value="${num}" min="1" max="99" oninput="updateJPrev(${i})"></td>
       <td><input class="pt-input" type="text" id="mname-${i}" value="${name}" placeholder="${isGK?'Kaleci adı':'Oyuncu adı'}"></td>
       <td><div class="pos-cell"><select class="pt-pos-sel pos-badge-${pos}" id="mpos-${i}" onchange="onPosChange(${i},this.value)">${posOpts}</select><span class="gen-tag"></span></div></td>
-      <td><button type="button" class="swap-btn" id="mswap-${i}" title="Ana ve ikinci mevkiyi değiştir" onclick="swapPos('m',${i})"${pos2?'':' disabled'}>⇄</button></td>
-      <td><select class="pt-pos-sel ${pos2?'pos-badge-'+pos2:'pos-badge-2'}" id="mpos2-${i}" onchange="onPos2Change(${i},this.value)">${pos2Opts}</select></td>
+      <td class="pos2-col"><button type="button" class="swap-btn" id="mswap-${i}" title="Ana ve ikinci mevkiyi değiştir" onclick="swapPos('m',${i})"${pos2?'':' disabled'}>⇄</button></td>
+      <td class="pos2-col"><select class="pt-pos-sel ${pos2?'pos-badge-'+pos2:'pos-badge-2'}" id="mpos2-${i}" onchange="onPos2Change(${i},this.value)">${pos2Opts}</select></td>
     `;
     setupModalRowDrag(tr);
     tbody.appendChild(tr);
@@ -1590,8 +1590,8 @@ function makeSubRow(idx, sub) {
     <td><input class="pt-input num-f" type="number" id="snum-${idx}" value="${num}" min="1" max="99" placeholder="—"></td>
     <td><input class="pt-input" type="text" id="sname-${idx}" value="${name}" placeholder="Yedek adı"></td>
     <td><div class="pos-cell"><select class="pt-pos-sel ${pos?'pos-badge-'+pos:'pos-badge-2'}" id="spos-${idx}" onchange="onSubPosChange(${idx},'spos',this.value)">${posOpts}</select><span class="gen-tag"></span></div></td>
-    <td><button type="button" class="swap-btn" id="sswap-${idx}" title="Ana ve ikinci mevkiyi değiştir" onclick="swapPos('s',${idx})"${pos2?'':' disabled'}>⇄</button></td>
-    <td><select class="pt-pos-sel ${pos2?'pos-badge-'+pos2:'pos-badge-2'}" id="spos2-${idx}" onchange="onSubPosChange(${idx},'spos2',this.value)">${pos2Opts}</select></td>
+    <td class="pos2-col"><button type="button" class="swap-btn" id="sswap-${idx}" title="Ana ve ikinci mevkiyi değiştir" onclick="swapPos('s',${idx})"${pos2?'':' disabled'}>⇄</button></td>
+    <td class="pos2-col"><select class="pt-pos-sel ${pos2?'pos-badge-'+pos2:'pos-badge-2'}" id="spos2-${idx}" onchange="onSubPosChange(${idx},'spos2',this.value)">${pos2Opts}</select></td>
     <td><button class="sub-btn del-sub-btn" onclick="removeSubRow(${idx})">✕</button></td>
   `;
   setupModalRowDrag(tr);
@@ -1659,7 +1659,7 @@ function setGen(sel, g){
 // Kısa mevki kodu (kartlarda "RW / CAM" gösterimi için)
 const POS_SHORT = { DM:'CDM', AM:'CAM' };
 function posShort(id){ return id ? (POS_SHORT[id]||id) : ''; }
-function posPairShort(p){ return p && p.pos ? (p.gen ? genLabel(p.gen) : posShort(p.pos)) + (p.pos2 ? ' / ' + posShort(p.pos2) : '') : ''; }
+function posPairShort(p){ return p && p.pos ? (p.gen ? genLabel(p.gen) : posShort(p.pos)) : ''; } // 2. mevki gösterilmez; yan mevkiler profildeki haritadan
 
 // ⇄ düğmesinin durumu: ikinci mevki yoksa ya da hazır formasyon kilitliyse pasif
 function updateSwapBtn(kind, i){
@@ -1753,7 +1753,7 @@ function renderBench(side) {
       : sub.pos
       ? `<span class="bench-pos pos-badge-${sub.pos}" style="display:inline-block;" title="${posLabel}">${posShort(sub.pos)}</span>`
       : '';
-    const pos2Badge = sub.pos2
+    const pos2Badge = false
       ? `<span style="font-size:0.5rem;color:#7a9a7c;margin:0 1px;">/</span><span class="bench-pos pos-badge-${sub.pos2}" style="display:inline-block;" title="${pos2Label}">${posShort(sub.pos2)}</span>`
       : '';
     const subOutTag = sub.subOut ? `<span style="font-size:0.55rem;background:#e84040;color:#fff;padding:1px 3px;border-radius:3px;margin-left:2px;">▼ Çıktı</span>` : '';
@@ -1888,6 +1888,9 @@ function squadToSavedTeam(state, name, logo){
   });
   const list=teamsAll('saved'); const nm=(name||state.name||'İsimsiz takım').trim();
   let t=list.find(x=>(x.name||'').trim().toLowerCase()===nm.toLowerCase());
+  // Aynı adlı eski oyuncunun bilgileri korunur; Transfermarkt ek bilgileri boş alanlara eklenir
+  const oldBy={}; ((t&&t.players)||[]).forEach(q=>{ oldBy[String(q.name||'').trim().toLowerCase()]=q; });
+  players.forEach((q,i)=>{ const k=q.name.trim().toLowerCase(), o=oldBy[k], ex=_tmExtraByName[k]||{}; const m=Object.assign({},o||{},q); _TM_EXTRA_KEYS.forEach(f=>{ if(ex[f]!=null&&(m[f]==null||m[f]==='')) m[f]=ex[f]; }); if(!m.pid) m.pid='p'+Date.now().toString(36)+i+Math.random().toString(36).slice(2,5); players[i]=m; });
   if(!t){ t={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}; list.push(t); }
   Object.assign(t,{name:nm, logo:logo||t.logo||'', color:state.color||t.color||'#e02020', secColor:state.secColor||t.secColor||'#ffffff', gkColor:state.gkColor||t.gkColor||'#f5d000', jerseyStyle:state.jerseyStyle||t.jerseyStyle||'solid', players:sortByPos(players), updatedAt:Date.now()});
   return teamsSave(list,'saved');
@@ -2015,7 +2018,7 @@ function openPickPanel(state) {
     item.dataset.idx = idx;
     const jerseyHtml = makeJerseySVG(cfg.color||'#888', cfg.gkColor||'#f5bc30', cfg.jerseyStyle||'solid', pl.pos==='GK', 28, cfg.secColor||null);
     const posLabel = pl.pos ? (POSITIONS.find(p=>p.id===pl.pos)||{label:pl.pos}).label : '';
-    const pos2Label = pl.pos2 ? ' · ' + (POSITIONS.find(p=>p.id===pl.pos2)||{label:pl.pos2}).label : '';
+    const pos2Label = '';
     const pairShort = posPairShort(pl);
     item.innerHTML = `
       <div class="pick-check">✓</div>
@@ -2191,7 +2194,11 @@ function rowsToPlayers(rows){
   }).filter(p=>p.name||p.num);
 }
 
+// Transfermarkt'tan gelen ek bilgiler (doğum tarihi, boy, ayak, uyruk, fotoğraf, mevki haritası): kadro penceresinden takım kaydedilince kullanılır
+const _TM_EXTRA_KEYS=['dob','height','nat','foot','photo','tmId','source','posSkill'];
+let _tmExtraByName={};
 function importPlayerList(list, teamName, source, style){
+  _tmExtraByName={}; (list||[]).forEach(p=>{ const e={}; _TM_EXTRA_KEYS.forEach(k=>{ if(p[k]!=null&&p[k]!=='') e[k]=p[k]; }); if(Object.keys(e).length&&p.name) _tmExtraByName[String(p.name).trim().toLowerCase()]=e; });
   if(!list.length){ impMsg('❌ Oyuncu bulunamadı. Sütunları kontrol et: No | İsim Soyisim | Mevki','#e84040'); return; }
   if(teamName && !document.getElementById('modal-team-name').value.trim())
     document.getElementById('modal-team-name').value=teamName;
@@ -2240,7 +2247,7 @@ function onImpFile(e){
   rd.readAsArrayBuffer(f);
 }
 function downloadTemplate(){
-  const data=[['No','İsim Soyisim','Mevki','2. Mevki'],[1,'Ali Yılmaz','Kaleci',''],[4,'Mehmet Kaya','Stoper','Sağ Bek'],[10,'Can Demir','Ofansif Ortasaha','Sol Kanat'],[9,'Emre Şahin','Santrafor','']];
+  const data=[['No','İsim Soyisim','Mevki'],[1,'Ali Yılmaz','Kaleci'],[4,'Mehmet Kaya','Stoper'],[10,'Can Demir','Ofansif Ortasaha'],[9,'Emre Şahin','Santrafor']];
   const help=[['Mevki sütununa yazılabilecekler (Türkçe ad veya kısaltma)'],...POSITIONS.map(p=>[p.label+'  ('+p.id+')'])];
   try{
     const wb=XLSX.utils.book_new();
@@ -2316,7 +2323,14 @@ function tmParseSquad(doc){
     const posTxt=(tr.querySelector('.inline-table tr:nth-child(2) td')?.textContent||'').trim()
       || (tr.querySelector('td.rueckennummer')?.getAttribute('title')||'');
     const pi=tmPos(posTxt)||{pos:'CM',gen:'MF'};
-    list.push({num:parseInt(numTxt)||'', name, pos:pi.pos, pos2:'', gen:pi.pos==='GK'?'':pi.gen, profile:a.getAttribute('href')});
+    const o={num:parseInt(numTxt)||'', name, pos:pi.pos, pos2:'', gen:pi.pos==='GK'?'':pi.gen, profile:a.getAttribute('href')};
+    // Ayrıntılı kadro tablosundaki (plus/1) doğum tarihi, uyruk, boy, ayak — profil sayfasında bulunamazsa bunlar kullanılır
+    try{ const cells=[...tr.querySelectorAll(':scope > td')]; cells.forEach(td=>{ const tx=(td.textContent||'').replace(/\s+/g,' ').trim();
+        let m=tx.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})/); if(m&&!o.dob) o.dob=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+        m=tx.match(/^(\d)[,.](\d{2})\s?m$/); if(m&&!o.height) o.height=+(m[1]+m[2]);
+        const f=_norm(tx); if(!o.foot&&/^(SAG|SOL|HER IKISI|IKISI|RECHTS|LINKS|BEIDFUSSIG|RIGHT|LEFT|BOTH)$/.test(f)) o.foot=(/^(SAG|RECHTS|RIGHT)$/.test(f))?'R':(/^(SOL|LINKS|LEFT)$/.test(f))?'L':'B'; });
+      const fl=tr.querySelector('td.zentriert img.flaggenrahmen, img.flaggenrahmen'); if(fl&&!o.nat) o.nat=fl.getAttribute('title')||''; if(!o.nat) delete o.nat; }catch(e){}
+    list.push(o);
   });
   return list;
 }
@@ -2329,8 +2343,11 @@ function posAltsAll(){ if(!_posAlts){ try{ _posAlts=JSON.parse(stGet(POS_ALT_KEY
 // Takımlarımdaki / Kayıtlı Takımlar'daki oyuncunun kullandığı ayak (adıyla bulunur)
 function boardFoot(pl){ try{ if(!pl||!pl.name) return pl&&pl.foot||''; if(pl.foot) return pl.foot; const k=String(pl.name).trim().toLocaleLowerCase('tr'), act=teamActive(); const T=teamsAll('own').slice().sort((a,b)=>((b.id===(act&&act.id))-(a.id===(act&&act.id)))).concat(teamsAll('saved'));
   for(const t of T){ const p=(t.players||[]).find(q=>String(q.name||'').trim().toLocaleLowerCase('tr')===k); if(p&&p.foot) return p.foot; } }catch(e){} return ''; }
-function boardSkillAlts(pl){ try{ if(!pl||!pl.name||!window.plSkillAlts) return []; const k=String(pl.name).trim().toLocaleLowerCase('tr'), act=teamActive(), T=teamsAll('own').slice().sort((a,b)=>((b.id===(act&&act.id))-(a.id===(act&&act.id))));
+function boardSkillAlts(pl){ try{ if(!pl||!pl.name||!window.plSkillAlts) return []; const k=String(pl.name).trim().toLocaleLowerCase('tr'), act=teamActive(), T=teamsAll('own').slice().sort((a,b)=>((b.id===(act&&act.id))-(a.id===(act&&act.id)))).concat(teamsAll('saved'));
   for(const t of T){ const p=(t.players||[]).find(q=>String(q.name||'').trim().toLocaleLowerCase('tr')===k); if(p&&p.posSkill&&typeof p.posSkill==='object') return plSkillAlts(Object.assign({},p,{pos:pl.pos||p.pos})); } }catch(e){} return []; }
+// Bek oynayan kanat bek de oynar: sağ / sol bek yeşilse (ya da ana mevkiyse) kanat beki sarı sayılır (haritada gösterilmez)
+function boardImplicitAlts(pl,alts){ const out=alts.slice(); const g=new Set([pl.pos]); try{ const k=String(pl.name||'').trim().toLocaleLowerCase('tr'); for(const t of teamsAll('own').concat(teamsAll('saved'))){ const p=(t.players||[]).find(q=>String(q.name||'').trim().toLocaleLowerCase('tr')===k); if(p&&p.posSkill){ Object.keys(p.posSkill).forEach(x=>{ if(p.posSkill[x]==='g') g.add(x); }); break; } } }catch(e){}
+  if(g.has('RB')&&out.indexOf('RWB')<0) out.push('RWB'); if(g.has('LB')&&out.indexOf('LWB')<0) out.push('LWB'); return out; }
 function posAltsGet(name){ const k=_altKey(name); return (k && posAltsAll()[k]) || []; }
 function posAltsSet(name, list){
   const k=_altKey(name); if(!k) return;
@@ -2373,7 +2390,7 @@ async function tmSecondPositions(list, progress){
           // Mevki haritası: baş mevki yeşil, yan mevkiler sarı
           const sk={}; sk[p.pos]='g'; sides.forEach(x=>{ if(x&&x!==p.pos&&!sk[x]) sk[x]='y'; }); p.posSkill=sk;
         }
-        try{ Object.assign(p, tmProfileExtras(doc,p.profile)); }catch(e){}
+        try{ const ex=tmProfileExtras(doc,p.profile); Object.keys(ex).forEach(k=>{ if(ex[k]!=null&&ex[k]!=='') p[k]=ex[k]; }); }catch(e){}
         if(p.photoSrc && window.tactechNative.tmFetchImage){ try{ const r=await window.tactechNative.tmFetchImage(p.photoSrc); if(r&&r.ok) p.photo=await tmSmallPhoto(r.dataUrl); }catch(e){} }
         delete p.photoSrc;
       }catch(e){}
@@ -2388,17 +2405,21 @@ async function tmLoadSquad(it){
     const doc=await tmGet('/'+it.slug+'/kader/verein/'+it.id+'/plus/1');
     const list=tmParseSquad(doc);
     if(!list.length){ impMsg('⚠️ "'+it.name+'" için Transfermarkt\'ta kadro bulunamadı.','#ffdd57'); return; }
-    // İkinci mevki için oyuncu profilleri
-    await tmSecondPositions(list,(d,n)=>impMsg('⏳ Oyuncu mevkileri alınıyor... '+d+' / '+n));
-    // Logo ve kulüp renkleri
-    impMsg('🎨 Logo ve kulüp renkleri alınıyor...');
+    // Önceki takımın (örn. kendi takımımızın) logosu kalmasın: yeni takımın logosu bulunamazsa logo boş kalır
+    if(typeof tmCur==='undefined'||!tmCur) { TC[mSide].logo=''; const li=document.getElementById('logo-preview-img'); li.removeAttribute('src'); li.style.display='none'; document.getElementById('logo-hint').style.display='block'; }
+    // Logo, oyuncu profillerinden ve fotoğraflardan ÖNCE alınır (çok sayıda istekten sonra logo isteği başarısız olabiliyor)
+    impMsg('🎨 Logo alınıyor...');
     const style={};
     try{
-      const head=doc.querySelector('.data-header img[src*="/wappen/head/"], .data-header img[data-src*="/wappen/head/"]');
-      const src=head?(head.getAttribute('data-src')||head.getAttribute('src')):('https://tmssl.akamaized.net/images/wappen/head/'+it.id+'.png');
-      const r=await window.tactechNative.tmFetchImage(src);
-      if(r&&r.ok) style.logo=r.dataUrl;
+      const head=doc.querySelector('.data-header img[src*="/wappen/"], .data-header img[data-src*="/wappen/"]');
+      const cand=[]; if(head) cand.push((head.getAttribute('data-src')||head.getAttribute('src')).replace(/\/wappen\/[a-z]+\//,'/wappen/head/'));
+      if(it.crest) cand.push(it.crest.replace(/\/wappen\/[a-z]+\//,'/wappen/head/'));
+      cand.push('https://tmssl.akamaized.net/images/wappen/head/'+it.id+'.png');
+      for(const src of [...new Set(cand)]){ try{ const r=await window.tactechNative.tmFetchImage(src); if(r&&r.ok&&r.dataUrl){ style.logo=r.dataUrl; break; } }catch(e){} }
     }catch(e){}
+    // Oyuncu profilleri: yan mevkiler ve ek bilgiler
+    await tmSecondPositions(list,(d,n)=>impMsg('⏳ Oyuncu bilgileri alınıyor... '+d+' / '+n));
+    impMsg('🎨 Kulüp renkleri alınıyor...');
     try{
       const fd=await tmGet('/'+it.slug+'/datenfakten/verein/'+it.id);
       const cols=[...fd.querySelectorAll('.vereinsfarbe span')].map(sp=>(sp.getAttribute('style')||'').match(/#[0-9a-f]{6}/i)).filter(Boolean).map(m=>m[0].toLowerCase());
@@ -2899,7 +2920,7 @@ function confirmSetup() {
   //  - Sığmayan oyuncu sırayla 2. mevkisine, sonra hafızadaki diğer yan mevkilerine (Transfermarkt) gönderilir
   //  - Hiçbiri boş değilse ana mevkide kalır (oyuncu kaybolmaz)
   const placementPos = new Array(newPlayers.length);
-  const altsOf = pl => [...new Set([...boardSkillAlts(pl), pl.pos2, ...posAltsGet(pl.name)].filter(x=>x && x!==(pl.pos||'CM') && x!=='GK'))];
+  const altsOf = pl => boardImplicitAlts(pl,[...new Set([...boardSkillAlts(pl), pl.pos2, ...posAltsGet(pl.name)].filter(x=>x && x!==(pl.pos||'CM') && x!=='GK'))]).filter(x=>x!==(pl.pos||'CM'));
   const used = {};
   const free = posId => (used[posId]||0) < (POS_LIMIT[posId] ?? 99);
   const take = (i,posId) => { placementPos[i]=posId; used[posId]=(used[posId]||0)+1; };
@@ -2963,6 +2984,41 @@ function confirmSetup() {
   for(let it=0; it<10; it++){ const P=clashes(layout().C); if(!P.length) break; let done=false;
     for(const [a,b] of P){ for(const i of [b,a]){ const o=order.find(x=>x.i===i); if(!o||placementPos[i]==='GK') continue;
         for(const alt of o.alts){ if(!free(alt)) continue; const old=placementPos[i]; used[old]--; take(i,alt); if(clashes(layout().C).length<P.length){ done=true; break; } used[alt]--; take(i,old); }
+        if(done) break; } if(done) break; }
+    if(!done) break; }
+  // Adım 3c: simetri — bir kanatta oyuncu varken karşı kanat boşsa, yan mevkisi uyan bir oyuncu karşıya geçer;
+  // uyan kimse yoksa yalnız kalan kanat oyuncusu yan mevkisindeki merkeze alınır
+  const PAIRS=[['RB','LB'],['RWB','LWB'],['RW','LW']], FLANK=new Set([].concat(...PAIRS));
+  const cntP = pos => order.filter(o=>placementPos[o.i]===pos).length;
+  // Dengesizlik puanı: her kanat çiftinde iki taraf arasındaki oyuncu farkı
+  const imbal = () => PAIRS.reduce((t,[a,b])=>t+Math.abs(cntP(a)-cntP(b)),0);
+  const canPlay = (o,pos) => o.alts.indexOf(pos)>=0;
+  const applyChain = ch => { ch.forEach(([o,to])=>{ used[placementPos[o.i]]--; }); ch.forEach(([o,to])=>{ take(o.i,to); }); };
+  const undoChain = (ch,from) => { ch.forEach(([o,to])=>{ used[to]--; }); ch.forEach(([o],k)=>{ take(o.i,from[k]); }); };
+  // Zincirleme yer değiştirme (en çok 3 oyuncu): boş kanada yan mevkisi uyan oyuncu geçer, onun boşalttığı yere
+  // yan mevkisi uyan başka bir oyuncu geçer… (örn. stoper → sol bek, fazla sağ bek → stoper)
+  for(let guard=0; guard<6 && imbal()>0; guard++){
+    let best=null;
+    const empties=[]; PAIRS.forEach(([a,b])=>{ if(cntP(a)>cntP(b)) empties.push(b); else if(cntP(b)>cntP(a)) empties.push(a); });
+    const movers=order.filter(o=>placementPos[o.i]!=='GK');
+    const tryChain = ch => { const from=ch.map(([o])=>placementPos[o.i]); const b0=imbal(), c0=clashes(layout().C).length;
+      applyChain(ch); const ok=ch.every(([o,to])=>(used[to]||0)<=(POS_LIMIT[to]??99)), b1=imbal(), c1=clashes(layout().C).length; undoChain(ch,from);
+      return ok&&b1<b0&&c1<=c0 ? {ch,score:b1*10+ch.length} : null; };
+    for(const E of empties){
+      for(const A of movers){ if(!canPlay(A,E)) continue; const c1=tryChain([[A,E]]); if(c1&&(!best||c1.score<best.score)) best=c1;
+        const QA=placementPos[A.i];
+        for(const B of movers){ if(B===A||!canPlay(B,QA)) continue; const c2=tryChain([[A,E],[B,QA]]); if(c2&&(!best||c2.score<best.score)) best=c2;
+          const QB=placementPos[B.i];
+          for(const C of movers){ if(C===A||C===B||!canPlay(C,QB)) continue; const c3=tryChain([[A,E],[B,QA],[C,QB]]); if(c3&&(!best||c3.score<best.score)) best=c3; } } } }
+    if(!best) break; applyChain(best.ch); }
+  // Hâlâ dengesizse: yalnız kalan kanat oyuncusu yan mevkisindeki merkeze (üst üste binme olmadan)
+  PAIRS.forEach(([a,b])=>{ [[a,b],[b,a]].forEach(([full,empty])=>{ if(!(cntP(full)===1&&cntP(empty)===0)) return;
+      const lone=order.find(o=>placementPos[o.i]===full); const ctr=lone&&lone.alts.find(x=>!FLANK.has(x)&&x!=='GK'&&free(x));
+      if(ctr){ const before=clashes(layout().C).length; used[full]--; take(lone.i,ctr); if(clashes(layout().C).length>before){ used[ctr]--; take(lone.i,full); } } }); });
+  // simetri sonrası üst üste binme kontrolü (kanatlara dokunmadan)
+  for(let it=0; it<6; it++){ const P=clashes(layout().C); if(!P.length) break; let done=false;
+    for(const [a,b] of P){ for(const i of [b,a]){ const o=order.find(x=>x.i===i); if(!o||placementPos[i]==='GK'||FLANK.has(placementPos[i])) continue;
+        for(const alt of o.alts){ if(FLANK.has(alt)||!free(alt)) continue; const old=placementPos[i]; used[old]--; take(i,alt); if(clashes(layout().C).length<P.length){ done=true; break; } used[alt]--; take(i,old); }
         if(done) break; } if(done) break; }
     if(!done) break; }
   const L3=layout(), placementGroups=L3.G, slotOf=L3.so;
@@ -4965,7 +5021,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function fmtDate(d){ if(!d) return ''; var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(d); return m?m[3]+'.'+m[2]+'.'+m[1]:d; }
   function daysTo(d){ if(!d) return null; var t=new Date(d+'T00:00:00'); if(isNaN(t)) return null; var n=new Date(); n.setHours(0,0,0,0); return Math.round((t-n)/864e5); }
-  function posTxt(p){ return kdPosShort(p.pos)+(p.pos2?' / '+kdPosShort(p.pos2):''); }
+  function posTxt(p){ return kdPosShort(p.pos); }
   function docWarn(p){ var a=[p.licenseEnd,p.healthEnd].map(daysTo).filter(function(x){ return x!=null&&x<=30; }); return a.length?'⚠':''; }
   // Katılım: bu takımın antrenmanlarındaki yoklamalardan
   function attPct(t,pid){ var c=0,n=0; recAll(SESSIONS_KEY).forEach(function(s){ if(s.teamId!==t.id) return; var v=(s.attendance||{})[pid]; if(!v) return; n++; if(v==='came') c++; }); return n?Math.round(c*100/n):null; }
@@ -5506,6 +5562,8 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
 #mgd{position:fixed;inset:0;z-index:2600;background:#0f1a10;color:#e8f5e9;font-family:'DM Sans',sans-serif;display:none;flex-direction:column}
 #mgd.show{display:flex}
 .mgd-auto{font-size:12.5px;color:#7a9a7c;white-space:nowrap}
+.pos2-col{display:none!important}
+.mgd-score.away{flex-direction:row-reverse}.mgd-score.away .mgd-tn{text-align:right}.mgd-score.away .mgd-tn.r{text-align:left}
 .mgd-score{flex:none;display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 20px;border-bottom:1px solid #2a3d2b;background:#141e15}
 .mgd-tn{width:300px;min-width:0}.mgd-tn.r{text-align:right}.mgd-tn b{display:block;font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mgd-tn small{display:block;font-size:12.5px;color:#8fb592;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mgd-sc{width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;flex:none}
@@ -5584,6 +5642,8 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
     $('mgd-us').textContent=t.name||'Takımım'; $('mgd-us-s').textContent=m.home?'İç saha':'Deplasman'; $('mgd-them').textContent=m.opp||'Rakip';
     $('mgd-meta').textContent=GUN[d.getDay()]+' '+d.getDate()+' '+AY[d.getMonth()]+' · '+(TYPES[m.type]||'Lig')+' · 2 × '+(m.halfMin||35)+' dk'+(m.venue?' · '+m.venue:'');
     $('mgd-gus').textContent=sc[0]; $('mgd-gthem').textContent=sc[1];
+    // Deplasmanda ev sahibi (rakip) solda, biz sağda
+    document.querySelector('#mgd .mgd-score').classList.toggle('away',!m.home);
     var G=$('mgd-goals'); G.innerHTML=''; var gl=(m.goals||[]).slice().sort(function(a,b){ return a.min-b.min; });
     if(!gl.length) G.innerHTML='<div class="mgd-empty">Henüz gol girilmedi.</div>';
     gl.forEach(function(g){ var og=g.how==='og', us=mgGoalFor(g)==='us', who=og?'Kendi kalesine · '+(g.team==='us'?(g.scorerId?pname(t,g.scorerId):(t.name||'Takımım')):(g.scorerName||(m.opp||'Rakip'))):(us?(g.scorerId?pname(t,g.scorerId):'?'):(g.scorerName||'Rakip oyuncu'));
@@ -5637,7 +5697,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
   function err(t){ $('mgd-f-err').textContent=t; }
   // Gol
   function goalDlg(id){ var m=M(), t=T(); if(!m||!t) return; var g=id?(m.goals||[]).find(function(x){ return x.id===id; }):null;
-    var d=g||{team:'us',shot:'',how:'',spot:null}, tn=[['us',t.name||'Takımım'],['them',m.opp||'Rakip']];
+    var d=g||{team:'us',shot:'',how:'',spot:null}, tn=[['us',t.name||'Takımım'],['them',m.opp||'Rakip']]; if(!m.home) tn.reverse();
     var box=kdDlgShow('<h3>'+(g?'Golü düzenle':'Gol ekle')+'</h3><div class="kd-grid">'+minField(d.min,total(m))+'<div class="kd-f">Takım'+chips('mgd-f-team',tn,d.team)+'</div>'+
       '<div class="kd-f kd-wide" id="mgd-f-sc-w"></div><div class="kd-f kd-wide" id="mgd-f-as-w"></div>'+
       '<div class="kd-f kd-wide">Vuruş'+chips('mgd-f-shot',[['R','Sağ ayak'],['L','Sol ayak'],['H','Kafa']],d.shot)+'</div>'+
@@ -5665,7 +5725,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
   // Kart (ikinci sarı → otomatik kırmızı; kırmızıda ceza önerisi)
   function cardDlg(id){ var m=M(), t=T(); if(!m||!t) return; var c=id?(m.cards||[]).find(function(x){ return x.id===id; }):null;
     if(c&&c.second){ if(window.mmToast) mmToast('Bu kırmızı kart 2. sarıdan otomatik geldi; sarı kartı silince o da silinir.'); return; }
-    var d=c||{team:'us',color:'Y',reason:''}, tn=[['us',t.name||'Takımım'],['them',m.opp||'Rakip']];
+    var d=c||{team:'us',color:'Y',reason:''}, tn=[['us',t.name||'Takımım'],['them',m.opp||'Rakip']]; if(!m.home) tn.reverse();
     var box=kdDlgShow('<h3>'+(c?'Kartı düzenle':'Kart ekle')+'</h3><div class="kd-grid">'+minField(d.min,total(m))+'<div class="kd-f">Takım'+chips('mgd-f-team',tn,d.team)+'</div>'+
       '<div class="kd-f kd-wide" id="mgd-f-pl-w"></div><div class="kd-f kd-wide">Kart'+chips('mgd-f-col',[['Y','Sarı kart'],['R','Kırmızı kart']],d.color)+'</div>'+
       '<div class="kd-f kd-wide" id="mgd-f-rs-w"></div></div>'+actions(!!c));
@@ -6672,7 +6732,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
    <span class="tm-lbl">Kaleci forması</span><div class="tm-sw" id="tm-c3"></div>
    <span class="tm-lbl">Forma deseni</span><div class="tm-styles" id="tm-styles"></div>
    <span class="tm-lbl" style="margin-top:6px">Kadro (<span id="tm-count">0</span> oyuncu)</span>
-   <table class="tm-tbl"><thead><tr><th style="width:70px">No</th><th>İsim soyisim</th><th style="width:150px">Mevki</th><th style="width:150px">2. mevki</th><th style="width:44px"></th></tr></thead><tbody id="tm-players"></tbody></table>
+   <table class="tm-tbl"><thead><tr><th style="width:70px">No</th><th>İsim soyisim</th><th style="width:150px">Mevki</th><th class="pos2-col" style="width:150px">2. mevki</th><th style="width:44px"></th></tr></thead><tbody id="tm-players"></tbody></table>
    <button class="tm-btn" style="align-self:flex-start" onclick="tmAddRow()">+ Oyuncu ekle</button>
    <details id="tm-left-box" style="display:none;border:1px solid var(--ui-border);border-radius:10px;padding:8px 12px"><summary style="cursor:pointer;font-size:0.85rem;color:#7a9a7c">Ayrılan oyuncular (<span id="tm-left-count">0</span>) · bilgileri saklanır</summary><div id="tm-left" style="display:flex;flex-direction:column;gap:6px;margin-top:8px"></div></details>
    <div id="tm-import-slot"></div>
@@ -6814,7 +6874,7 @@ function tmDrawPreview(){ document.getElementById('tm-preview').innerHTML=makeJe
 function tmPosOpts(sel,empty){ return (empty?'<option value="">—</option>':'')+POSITIONS.map(p=>'<option value="'+p.id+'"'+(p.id===sel?' selected':'')+'>'+p.label+'</option>').join(''); }
 function tmRowEl(pl){
   const tr=document.createElement('tr');
-  tr.innerHTML='<td><input class="tm-in" type="number" min="1" max="99" data-k="num"></td><td><input class="tm-in" data-k="name" placeholder="Oyuncu adı"></td><td><select class="tm-in" data-k="pos">'+tmPosOpts(pl.pos||'CM',false)+'</select></td><td><select class="tm-in" data-k="pos2">'+tmPosOpts(pl.pos2||'',true)+'</select></td><td><button class="tm-del" title="Takımdan ayrıldı (bilgileri saklanır)" aria-label="Takımdan ayrıldı">Ayrıldı</button></td>';
+  tr.innerHTML='<td><input class="tm-in" type="number" min="1" max="99" data-k="num"></td><td><input class="tm-in" data-k="name" placeholder="Oyuncu adı"></td><td><select class="tm-in" data-k="pos">'+tmPosOpts(pl.pos||'CM',false)+'</select></td><td class="pos2-col"><select class="tm-in" data-k="pos2">'+tmPosOpts(pl.pos2||'',true)+'</select></td><td><button class="tm-del" title="Takımdan ayrıldı (bilgileri saklanır)" aria-label="Takımdan ayrıldı">Ayrıldı</button></td>';
   tr.querySelector('[data-k=num]').value=pl.num||''; tr.querySelector('[data-k=name]').value=pl.name||'';
   tr.dataset.pid=pl.pid||('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   tr.dataset.extra=JSON.stringify(Object.fromEntries(Object.entries(pl).filter(([k])=>['num','name','pos','pos2','gen','pid'].indexOf(k)<0)));
