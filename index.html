@@ -436,6 +436,11 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   function once(url,binary){
     var u; try{u=new URL(url);}catch(e){return Promise.resolve({ok:false,error:'Geçersiz adres'});}
     if(u.protocol!=='https:'||TM_HOSTS.indexOf(u.hostname)<0) return Promise.resolve({ok:false,error:'İzin verilmeyen adres'});
+    // Sayfalar (HTML) görünmez tarayıcıda açılır: Transfermarkt doğrudan isteklere bot kontrol sayfası gönderiyor
+    var TW=C.Plugins&&C.Plugins.TmWeb;
+    if(!binary && TW && u.hostname==='www.transfermarkt.com.tr'){
+      return TW.fetch({url:url}).then(function(r){ return (r&&r.ok)?{ok:true,status:200,text:r.text}:{ok:false,error:(r&&r.error)||'Sayfa yüklenemedi'}; });
+    }
     var wait=GAP-(Date.now()-last);
     return new Promise(function(r){setTimeout(r,Math.max(0,wait));}).then(function(){
       last=Date.now();
@@ -2301,6 +2306,15 @@ async function tmSearch(){
       const crest=tr.querySelector('td.suche-vereinswappen img')?.getAttribute('src')||'';
       items.push({slug:m[1],id:m[2],name:a.textContent.replace(/ /g,' ').trim(),league,country,cnt,crest});
     });
+    // Sayfa yapısı değişmişse: sayfadaki tüm kulüp bağlantılarından topla
+    if(!items.length) doc.querySelectorAll('a[href*="/startseite/verein/"]').forEach(a=>{
+      const m=(a.getAttribute('href')||'').match(/^(?:https?:\/\/[^/]+)?\/([^/]+)\/startseite\/verein\/(\d+)/); if(!m||seen.has(m[2])) return;
+      const name=(a.getAttribute('title')||a.textContent||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim(); if(!name||name.length>60) return; seen.add(m[2]);
+      const row=a.closest('tr')||a.parentElement; const im=row&&row.querySelector('img[src*="/wappen/"],img[data-src*="/wappen/"]');
+      items.push({slug:m[1],id:m[2],name,league:'',country:(row&&row.querySelector('img.flaggenrahmen')?.getAttribute('title'))||'',cnt:'',crest:im?(im.getAttribute('data-src')||im.getAttribute('src')):''});
+    });
+    if(!items.length && !doc.querySelector('a[href*="/profil/spieler/"],a[href*="/startseite/verein/"]') && /captcha|access denied|cloudflare|verify you are|unusual traffic|zugriff/i.test(doc.documentElement.textContent||'')){
+      impMsg('⚠️ Transfermarkt şu an istekleri engelliyor (çok sayıda istek). Birkaç dakika bekleyip tekrar dene.','#ffdd57'); return; }
     if(!items.length){impMsg('Sonuç bulunamadı. Takımın adını farklı yaz (ör. "Rizespor", "Galatasaray U19").','#ffdd57');return;}
     items.slice(0,15).forEach(it=>{
       const d=document.createElement('div'); d.className='wiki-item';
@@ -2314,6 +2328,13 @@ async function tmSearch(){
     impMsg('Listeden takımı seç.');
   }catch(e){ impMsg('❌ Transfermarkt\'a ulaşılamadı ('+e.message+'). İnternet bağlantını kontrol et.','#e84040'); }
 }
+// Transfermarkt tarih metni → YYYY-AA-GG ("25 Şub 2005", "25.02.2005", "Feb 25, 2005")
+function tmDate(tx){ tx=String(tx||''); let m=tx.match(/(\d{1,2})[./](\d{1,2})[./](\d{4})/); if(m) return m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  const MO={OCA:1,SUB:2,MAR:3,NIS:4,MAY:5,HAZ:6,TEM:7,AGU:8,EYL:9,EKI:10,KAS:11,ARA:12,JAN:1,FEB:2,APR:4,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12,JAN_:1,MRZ:3,MAI:5,OKT:10,DEZ:12};
+  const n=_norm(tx); m=n.match(/(\d{1,2})\.?\s+([A-Z]{3})[A-Z]*\.?\s+(\d{4})/); if(m&&MO[m[2]]) return m[3]+'-'+String(MO[m[2]]).padStart(2,'0')+'-'+m[1].padStart(2,'0');
+  m=n.match(/([A-Z]{3})[A-Z]*\.?\s+(\d{1,2}),?\s+(\d{4})/); if(m&&MO[m[1]]) return m[3]+'-'+String(MO[m[1]]).padStart(2,'0')+'-'+m[2].padStart(2,'0');
+  return ''; }
+function tmFoot(tx){ const f=_norm(tx).replace(/\s+AYAK$/,'').replace(/\s+FOOT$/,'').trim(); if(/^(SAG|RECHTS|RIGHT)$/.test(f)) return 'R'; if(/^(SOL|LINKS|LEFT)$/.test(f)) return 'L'; if(/^(HER IKISI|IKISI|IKI AYAK|BEIDFUSSIG|BOTH)/.test(f)) return 'B'; return ''; }
 function tmParseSquad(doc){
   const list=[];
   doc.querySelectorAll('table.items > tbody > tr').forEach(tr=>{
@@ -2326,9 +2347,9 @@ function tmParseSquad(doc){
     const o={num:parseInt(numTxt)||'', name, pos:pi.pos, pos2:'', gen:pi.pos==='GK'?'':pi.gen, profile:a.getAttribute('href')};
     // Ayrıntılı kadro tablosundaki (plus/1) doğum tarihi, uyruk, boy, ayak — profil sayfasında bulunamazsa bunlar kullanılır
     try{ const cells=[...tr.querySelectorAll(':scope > td')]; cells.forEach(td=>{ const tx=(td.textContent||'').replace(/\s+/g,' ').trim();
-        let m=tx.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})/); if(m&&!o.dob) o.dob=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');
-        m=tx.match(/^(\d)[,.](\d{2})\s?m$/); if(m&&!o.height) o.height=+(m[1]+m[2]);
-        const f=_norm(tx); if(!o.foot&&/^(SAG|SOL|HER IKISI|IKISI|RECHTS|LINKS|BEIDFUSSIG|RIGHT|LEFT|BOTH)$/.test(f)) o.foot=(/^(SAG|RECHTS|RIGHT)$/.test(f))?'R':(/^(SOL|LINKS|LEFT)$/.test(f))?'L':'B'; });
+        if(!o.dob&&/\(\d{1,2}\)\s*$/.test(tx)){ const d=tmDate(tx); if(d) o.dob=d; }
+        let m=tx.match(/^(\d)[,.](\d{2})\s?m$/); if(m&&!o.height) o.height=+(m[1]+m[2]);
+        if(!o.foot&&tx.length<20){ const f=tmFoot(tx); if(f) o.foot=f; } });
       const fl=tr.querySelector('td.zentriert img.flaggenrahmen, img.flaggenrahmen'); if(fl&&!o.nat) o.nat=fl.getAttribute('title')||''; if(!o.nat) delete o.nat; }catch(e){}
     list.push(o);
   });
@@ -2358,10 +2379,10 @@ function posAltsSet(name, list){
 // Oyuncu profilinden: doğum tarihi, boy, ayak, uyruk, fotoğraf, Transfermarkt numarası
 function tmProfileExtras(doc,profile){
   const ex={source:'tm'}; const id=(profile||'').match(/spieler\/(\d+)/); if(id) ex.tmId=id[1];
-  const bd=doc.querySelector('[itemprop="birthDate"]'); if(bd){ const m=bd.textContent.match(/(\d{1,2})[./](\d{1,2})[./](\d{4})/); if(m) ex.dob=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'); }
+  const bd=doc.querySelector('[itemprop="birthDate"]'); if(bd){ const d=tmDate(bd.textContent); if(d) ex.dob=d; }
   const ht=doc.querySelector('[itemprop="height"]'); if(ht){ const m=ht.textContent.replace(',','.').match(/(\d)\.(\d{2})/); if(m) ex.height=+(m[1]+m[2]); }
   const nt=doc.querySelector('[itemprop="nationality"]'); if(nt){ const v=nt.textContent.replace(/\s+/g,' ').trim(); if(v) ex.nat=v; }
-  doc.querySelectorAll('.info-table__content--regular').forEach(el=>{ if(/^\s*Ayak/i.test(el.textContent)){ const v=_norm((el.nextElementSibling||{}).textContent||''); ex.foot=v.startsWith('SAG')?'R':v.startsWith('SOL')?'L':(v.includes('IKISI')||v.includes('HER'))?'B':undefined; if(!ex.foot) delete ex.foot; } });
+  doc.querySelectorAll('.info-table__content--regular').forEach(el=>{ if(/^\s*Ayak/i.test(el.textContent)){ const f=tmFoot((el.nextElementSibling||{}).textContent||''); if(f) ex.foot=f; } });
   const im=doc.querySelector('img.data-header__profile-image'); const src=im&&(im.getAttribute('data-src')||im.getAttribute('src')); if(src&&!/default/i.test(src)) ex.photoSrc=src;
   return ex; }
 function tmSmallPhoto(url){ return new Promise(res=>{ const im=new Image(); im.onload=()=>{ try{ const S=200,c=document.createElement('canvas'); c.width=c.height=S; const k=Math.max(S/im.width,S/im.height); c.getContext('2d').drawImage(im,(S-im.width*k)/2,(S-im.height*k)/2,im.width*k,im.height*k); res(c.toDataURL('image/jpeg',0.85)); }catch(e){ res(url); } }; im.onerror=()=>res(''); im.src=url; }); }
@@ -2372,7 +2393,7 @@ async function tmSecondPositions(list, progress){
     while(todo.length){
       const p=todo.shift();
       try{
-        const doc=await tmGet(p.profile);
+        let doc; try{ doc=await tmGet(p.profile); }catch(e1){ await new Promise(r=>setTimeout(r,1200)); doc=await tmGet(p.profile); } // bir kez yeniden dene
         const box=doc.querySelector('.detail-position');
         if(box){
           let main=null, side=null; const sides=[];
