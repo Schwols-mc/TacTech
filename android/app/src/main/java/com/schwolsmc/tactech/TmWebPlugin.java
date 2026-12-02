@@ -26,6 +26,7 @@ public class TmWebPlugin extends Plugin {
     private PluginCall cur;
     private String curUrl;
     private long started;
+    private String pendingForm; // TFF kulüp sayfası: yüklenince form gönderilir (JSON)
     private int seq = 0;
     private static final long TIMEOUT_MS = 25000, POLL_MS = 700;
     // Sayfa hazır mı: Transfermarkt içeriği (oyuncu/kulüp bağlantısı, tablo, profil başlığı) ya da arama sonucu yoksa bile arama kutusu
@@ -35,6 +36,11 @@ public class TmWebPlugin extends Plugin {
             "if(window.__ttOld)return '';" +
             "var ok=document.querySelector('a[href*=\"/profil/spieler/\"],a[href*=\"/startseite/verein/\"],table.items,.data-header,.info-table,.vereinsfarbe,form[action*=\"schnellsuche\"],.fiksturListesiTable,span[id$=\"lblTarih\"],a[href*=\"kulupI\"],a[href*=\"kulupi\"]');" +
             "return ok?document.documentElement.outerHTML:'';}catch(e){return '';}})()";
+    }
+
+    // Alanları doldurup düğmeye basar (ASP.NET sayfaları sonucu form gönderimiyle getirir)
+    private static String submitJs(String formJson) {
+        return "(function(f){try{var F=document.forms[0];if(!F)return 0;var c=null;for(var k in f){if(k==='__click'){c=f[k];continue;}var e=F.elements[k];if(e&&!e.tagName&&e.length)e=e[0];if(!e||e.type==='submit'){e=document.createElement('input');e.type='hidden';e.name=k;F.appendChild(e);}e.value=String(f[k]);}window.__ttOld=1;var b=c&&F.elements[c];if(b&&!b.tagName&&b.length)b=b[0];if(b&&b.click)b.click();else F.submit();return 1;}catch(x){return 0;}})(" + formJson + ")";
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -61,12 +67,16 @@ public class TmWebPlugin extends Plugin {
     @PluginMethod
     public void fetch(PluginCall call) {
         final String url = call.getString("url");
+        String form0 = call.getString("form");
+        if (form0 != null) { try { form0 = new org.json.JSONObject(form0).toString(); } catch (Exception e) { call.reject("Geçersiz form"); return; } }
+        final String form = form0;
+        if (form != null && (url == null || !url.startsWith("https://www.tff.org/") || form.length() > 8000 || !form.trim().startsWith("{"))) { call.reject("Geçersiz form"); return; }
         if (url == null || !(url.startsWith("https://www.transfermarkt.com.tr/") || url.startsWith("https://www.tff.org/"))) { call.reject("İzin verilmeyen adres"); return; }
         ui.post(() -> {
             try {
                 ensureWeb();
                 if (cur != null) { JSObject r = new JSObject(); r.put("ok", false); r.put("error", "iptal"); cur.resolve(r); }
-                cur = call; curUrl = url; started = System.currentTimeMillis(); final int my = ++seq;
+                cur = call; curUrl = url; pendingForm = form; started = System.currentTimeMillis(); final int my = ++seq;
                 // Eski sayfayı işaretle: yeni sayfa yüklenene kadar eski içerik okunmaz
                 final boolean[] loaded = {false};
                 Runnable go = () -> { if (my == seq && !loaded[0]) { loaded[0] = true; web.loadUrl(url); } };
@@ -82,7 +92,13 @@ public class TmWebPlugin extends Plugin {
         web.evaluateJavascript(readyJs(curUrl), v -> {
             if (my != seq || cur == null) return;
             String html = decode(v);
-            if (html.length() > 0) { finish(true, html, null); return; }
+            if (html.length() > 0) {
+                if (pendingForm == null) { finish(true, html, null); return; }
+                String f = pendingForm; pendingForm = null; started = System.currentTimeMillis();
+                web.evaluateJavascript(submitJs(f), v2 -> { if (my != seq || cur == null) return; if ("0".equals(v2)) finish(false, "", "Sayfadaki form gönderilemedi"); });
+                ui.postDelayed(() -> poll(my), POLL_MS);
+                return;
+            }
             if (System.currentTimeMillis() - started > TIMEOUT_MS) {
                 // Süre doldu: elde ne varsa gönder (uygulama içeriğe bakıp karar verir)
                 web.evaluateJavascript("document.documentElement?document.documentElement.outerHTML:''", v2 -> finish(true, decode(v2), null));

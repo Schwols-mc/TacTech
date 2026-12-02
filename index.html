@@ -433,13 +433,13 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
   var TM_HOSTS=['www.transfermarkt.com.tr','img.a.transfermarkt.technology','tmssl.akamaized.net','www.tff.org'];
   var GAP=350, last=0, queue=Promise.resolve();
   var UA='Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
-  function once(url,binary){
+  function once(url,binary,form){
     var u; try{u=new URL(url);}catch(e){return Promise.resolve({ok:false,error:'Geçersiz adres'});}
     if(u.protocol!=='https:'||TM_HOSTS.indexOf(u.hostname)<0) return Promise.resolve({ok:false,error:'İzin verilmeyen adres'});
     // Sayfalar (HTML) görünmez tarayıcıda açılır: Transfermarkt doğrudan isteklere bot kontrol sayfası gönderiyor
     var TW=C.Plugins&&C.Plugins.TmWeb;
     if(!binary && TW && (u.hostname==='www.transfermarkt.com.tr'||u.hostname==='www.tff.org')){
-      return TW.fetch({url:url}).then(function(r){ return (r&&r.ok)?{ok:true,status:200,text:r.text}:{ok:false,error:(r&&r.error)||'Sayfa yüklenemedi'}; });
+      return TW.fetch(form?{url:url,form:JSON.stringify(form)}:{url:url}).then(function(r){ return (r&&r.ok)?{ok:true,status:200,text:r.text}:{ok:false,error:(r&&r.error)||'Sayfa yüklenemedi'}; });
     }
     var wait=GAP-(Date.now()-last);
     return new Promise(function(r){setTimeout(r,Math.max(0,wait));}).then(function(){
@@ -455,12 +455,12 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       return {ok:true,status:res.status,text:typeof res.data==='string'?res.data:JSON.stringify(res.data)};
     });
   }
-  function job(url,binary){
-    var j=queue.then(function(){return once(String(url),!!binary);}).catch(function(e){return {ok:false,error:String(e&&e.message||e)};});
+  function job(url,binary,form){
+    var j=queue.then(function(){return once(String(url),!!binary,form||null);}).catch(function(e){return {ok:false,error:String(e&&e.message||e)};});
     queue=j.then(function(){},function(){}); return j;
   }
   window.tactechNative={version:1,platform:'android',
-    tmFetch:function(url){return job(url,false);},
+    tmFetch:function(url,form){return job(url,false,form);},
     tmFetchImage:function(url){return job(url,true);}};
 
   // Dosya kaydetme: Belgeler/TacTech klasörüne yaz, olmazsa paylaşım menüsünü aç
@@ -5446,7 +5446,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
   window.mgPlayed=function(m){ var t=today(); return m.date<t||(m.date===t&&(m.time||'00:00')<=nowHM()); };
   // Gol hangi takımın hanesine: kendi kalesine golde, golü atan oyuncunun takımının karşısına
   window.mgGoalFor=function(g){ return g.how==='og'?(g.team==='us'?'them':'us'):g.team; };
-  window.mgScore=function(m){ var us=0,them=0; (m.goals||[]).forEach(function(g){ if(mgGoalFor(g)==='us') us++; else them++; }); return [us,them]; };
+  window.mgScore=function(m){ var us=0,them=0; (m.goals||[]).forEach(function(g){ if(mgGoalFor(g)==='us') us++; else them++; }); if(m.fs&&m.fs.length===2){ us=Math.max(us,+m.fs[0]||0); them=Math.max(them,+m.fs[1]||0); } return [us,them]; }; // fs: TFF'den gelen maç sonucu (golcüsü bilinmeyen goller)
   window.mgOnDay=function(day){ var t=team(); if(!t) return []; return recAll(MATCHES_KEY).filter(function(m){ return m.teamId===t.id&&m.date===day; }).sort(function(a,b){ return (a.time||'').localeCompare(b.time||''); }); };
   function slotsOf(fm){ var F=(typeof FORMATIONS!=='undefined'&&FORMATIONS[fm])||FORMATIONS['4-4-2']; var lines=fm.split('-').map(Number), out=[{pos:F[0].pos,x:50,y:91}], k=1, L=lines.length;
     var XS={1:[50],2:[70,30],3:[78,50,22],4:[84,62,38,16],5:[88,69,50,31,12]};
@@ -5458,7 +5458,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
   var PORD={GK:0,CB:1,RB:2,LB:3,RWB:4,LWB:5,DM:6,CM:7,AM:8,RW:9,LW:10,ST:11};
   window.mgXiIds=function(m){ return (m.xi||[]).map(function(x){ return typeof x==='string'?x:(x&&x.pid); }).filter(Boolean); };
   function xiList(m){ var L=m.xi||[]; if(L.some(function(x){ return typeof x==='string'||x==null; })){ var S=slotsOf(FORMATIONS[m.formation]?m.formation:'4-3-3'); return L.map(function(pid,i){ return pid?{pid:pid,x:(S[i]||{x:50}).x,y:(S[i]||{y:50}).y}:null; }).filter(Boolean); } return L.filter(function(x){ return x&&x.pid; }).map(function(x){ var ok=isFinite(x.x)&&isFinite(x.y)&&x.x!==null&&x.y!==null; return {pid:x.pid,x:ok?+x.x:50,y:ok?+x.y:50}; }); } // bozuk konum (önceki hata) sahanın ortasına
-  window.mgXiList=xiList;
+  window.mgXiList=xiList; window.mgSlotsOf=slotsOf;
   // Etkin kadro: pasifler görünmez; sakat / cezalı zorla kadro dışı; seçilmeyenler kadro dışında mevki sırasıyla
   function eff(m,t){ var P=(t.players||[]).filter(function(p){ return plStatus(p)!=='passive'; }), byId={}; P.forEach(function(p){ byId[p.pid]=p; });
     var used={}, xi=[], bench=[], out=[];
@@ -5631,10 +5631,10 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
     var k=function(s){ return String(s||'').trim().toLocaleLowerCase('tr'); }, S=teamsAll('saved'), dirty=false;
     items.forEach(function(it){ var o=S.find(function(x){ return k(x.name)===k(it.opp); });
       if(!o){ o={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:it.opp,color:'#4080e8',secColor:'#ffffff',gkColor:'#00c870',jerseyStyle:'solid',players:[],createdAt:Date.now(),updatedAt:Date.now()}; S.push(o); dirty=true; }
-      var m=it.id?recGet(MATCHES_KEY,it.id):null;
-      if(m){ Object.assign(m,{opp:o.name,oppId:o.id,date:it.date,time:it.time||m.time,home:it.home,venue:it.venue||m.venue||''}); if(it.week) m.week=it.week; res.updated++; }
-      else { m={teamId:t.id,seasonId:(vs||cs)&&(vs||cs).id,opp:o.name,oppId:o.id,date:it.date,time:it.time||'',meet:'',home:it.home,venue:it.venue||'',type:'lig',halfMin:35,note:'',xi:[],bench:[],out:{},week:it.week||null,src:it.src||''}; res.added++; }
-      save(m); });
+      var m=it.id?recGet(MATCHES_KEY,it.id):null; if(!m&&it.tffMac) m=recAll(MATCHES_KEY).find(function(x){ return x.teamId===t.id&&x.tffMac===it.tffMac; })||null;
+      if(m){ Object.assign(m,{opp:o.name,oppId:o.id,date:it.date,time:it.time||m.time,home:it.home,venue:it.venue||m.venue||''}); if(it.week) m.week=it.week; if(it.tffMac) m.tffMac=it.tffMac; if(it.fs) m.fs=it.fs; res.updated++; }
+      else { m={teamId:t.id,seasonId:(vs||cs)&&(vs||cs).id,opp:o.name,oppId:o.id,date:it.date,time:it.time||'',meet:'',home:it.home,venue:it.venue||'',type:'lig',halfMin:35,note:'',xi:[],bench:[],out:{},week:it.week||null,src:it.src||''}; if(it.tffMac) m.tffMac=it.tffMac; if(it.fs) m.fs=it.fs; res.added++; }
+      save(m); (res.ids=res.ids||[]).push({id:m.id,tffMac:m.tffMac||''}); });
     if(dirty) teamsSave(S,'saved'); selId=null; mgRender(); return res; };
   $('mg-edit').onclick=function(){ if(selId) mgDlg(selId); };
   $('mg-img').onclick=function(){ var t=team(), m=cur(); if(!t||!m) return; if(!eff(m,t).xi.length){ if(window.mmToast) mmToast('Önce sahaya oyuncu yerleştir'); return; } if(window.mmToast) mmToast('Kadro görseli hazırlanıyor…'); mgLineupPng(t,m); };
@@ -5650,6 +5650,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
     <div class="kd-logo"><span>Tac</span>Tech</div>
     <div class="kd-title" id="mgd-title">Maç detayı</div>
     <div style="flex:1"></div>
+    <button type="button" class="kd-btn" id="mgd-tff">TFF'den al</button>
     <div class="mgd-auto">Değişiklikler otomatik kaydedilir</div>
   </header>
   <div class="mgd-score"><div class="mgd-tn r"><b id="mgd-us"></b><small id="mgd-us-s"></small></div><div class="mgd-sc us" id="mgd-gus">0</div><span class="mgd-dash">–</span><div class="mgd-sc them" id="mgd-gthem">0</div><div class="mgd-tn"><b id="mgd-them"></b><small id="mgd-meta"></small></div></div>
@@ -5748,7 +5749,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
     $('mgd-title').textContent='Maç Günü · '+(t.name||'')+' · Maç detayı';
     $('mgd-us').textContent=t.name||'Takımım'; $('mgd-us-s').textContent=m.home?'İç saha':'Deplasman'; $('mgd-them').textContent=m.opp||'Rakip';
     $('mgd-meta').textContent=GUN[d.getDay()]+' '+d.getDate()+' '+AY[d.getMonth()]+' · '+(TYPES[m.type]||'Lig')+' · 2 × '+(m.halfMin||35)+' dk'+(m.venue?' · '+m.venue:'');
-    $('mgd-gus').textContent=sc[0]; $('mgd-gthem').textContent=sc[1];
+    $('mgd-gus').textContent=sc[0]; $('mgd-gthem').textContent=sc[1]; $('mgd-tff').style.display=(window.tactechNative&&window.tactechNative.tmFetch)?'':'none';
     // Deplasmanda ev sahibi (rakip) solda, biz sağda
     document.querySelector('#mgd .mgd-score').classList.toggle('away',!m.home);
     var G=$('mgd-goals'); G.innerHTML=''; var gl=(m.goals||[]).slice().sort(function(a,b){ return a.min-b.min; });
@@ -5891,6 +5892,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
       mm.subs=(mm.subs||[]).filter(function(q){ return q.id!==id; }).concat([{id:id||nid('u'),min:min,inId:a,outId:b}]); save(mm); kdDlgClose(); render(); };
     if(!s) setTimeout(function(){ var e=$('mgd-f-min'); if(e) e.focus(); },0); }
   $('mgd-back').onclick=mgdClose;
+  $('mgd-tff').onclick=function(){ if(mid&&window.tffDetailForMatch) tffDetailForMatch(mid); };
   $('mgd-add-goal').onclick=function(){ goalDlg(null); }; $('mgd-add-card').onclick=function(){ cardDlg(null); };
   $('mgd-add-susp').onclick=function(){ suspDlg(null); }; $('mgd-add-sub').onclick=function(){ subDlg(null); };
 })();
@@ -6787,6 +6789,7 @@ textarea.ft-in{padding:10px 12px;min-height:80px;resize:vertical}
 .fx-rh{font-size:12px;color:#8fb592;padding-bottom:4px;border-bottom:1px solid #2a3d2b}
 .fx-sm{min-height:44px;font-size:14px;padding:0 8px}
 .fx-sm.bad{border-color:#ff7a6a}
+.fx-det{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:13.5px;color:#c8e6c9}
 .fx-cb{width:40px;height:40px;border-radius:8px;border:2px solid #3d5a40;background:#0f1a10;color:#0e1f10;font-weight:700;cursor:pointer}
 .fx-cb.on{background:#7fff5a;border-color:#7fff5a}
 .fx-wk{font-size:13px;color:#8fb592;text-align:center}
@@ -7142,6 +7145,7 @@ else if (typeof exports === 'object')
   function key(s){ return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/[^a-z0-9çğöşü]+/g,' ').replace(/\s+/g,' ').trim(); }
   function aliasAll(){ try{ return JSON.parse(stGet(ALIAS_KEY)||'{}')||{}; }catch(e){ return {}; } }
   function aliasGet(tid){ return aliasAll()[tid]||{names:[],tff:[]}; }
+  window.fxAliasGet=function(tid){ return aliasGet(tid); };
   function aliasAdd(tid,name,kid){ var A=aliasAll(), a=A[tid]||{names:[],tff:[]}; if(name&&a.names.indexOf(key(name))<0) a.names.push(key(name)); if(kid&&a.tff.indexOf(String(kid))<0) a.tff.push(String(kid)); A[tid]=a; stSet(ALIAS_KEY,JSON.stringify(A)); }
   function pad(n){ return String(n).padStart(2,'0'); }
   // ---------- metin satırlarından maç bulma (Word / PDF) ----------
@@ -7267,7 +7271,7 @@ async function ocrInit(log){
 
   // ---------- TFF ----------
   function native(){ return window.tactechNative&&window.tactechNative.tmFetch; }
-  async function tffGet(url){ var r=await window.tactechNative.tmFetch(url,false); if(!r||!r.ok||!r.text) throw new Error((r&&r.error)||'TFF sayfası açılamadı'); return new DOMParser().parseFromString(r.text,'text/html'); }
+  async function tffGet(url,form){ var r=await window.tactechNative.tmFetch(url,form||null); if(!r||!r.ok||!r.text) throw new Error((r&&r.error)||'TFF sayfası açılamadı'); return new DOMParser().parseFromString(r.text,'text/html'); }
   function kid(a){ var m=(a&&a.getAttribute('href')||'').match(/kulup[iI][dD]=(\d+)/); return m?m[1]:''; }
   function tffGroups(doc){ var G=[], seen={}; doc.querySelectorAll('a[href*="grupID="],a[href*="grupId="],a[href*="grupid="]').forEach(function(a){ var m=(a.getAttribute('href')||'').match(/grupI[dD]=(\d+)/i); if(!m||seen[m[1]]) return; var t=a.textContent.trim(); if(!t||t.length>20) return; seen[m[1]]=1; G.push({id:m[1],label:t}); }); return G; }
   function tffList(doc){ var out=[], wk=null; var T=doc.querySelector('.fiksturListesiTable'); if(!T) return out;
@@ -7277,7 +7281,7 @@ async function ocrInit(log){
       var sc=tds[1].textContent.trim(); out.push({week:wk,home:a1.textContent.trim(),homeId:kid(a1),away:a3.textContent.trim(),awayId:kid(a3),score:/\d+\s*-\s*\d+/.test(sc)?sc.replace(/\s/g,''):null}); });
     return out; }
   function tffWeek(doc){ var out=[]; doc.querySelectorAll('span[id$="lblTarih"]').forEach(function(sp){ var tr=sp.closest('tr'); if(!tr) return; var tm=tr.querySelector('span[id$="lbSaat"]'), a1=tr.querySelector('a[id$="lblTakim1"]'), a2=tr.querySelector('a[id$="lblTakim2"]');
-      var sk=tr.querySelector('a[id$="lblSkor"],span[id$="lblSkor"]'), sc=sk?sk.textContent.replace(/\s/g,''):''; var d=findDate(sp.textContent||''); if(!a1||!a2) return; out.push({date:d&&d.v,time:tm?((findTime(tm.textContent)||{}).v||''):'',homeId:kid(a1),awayId:kid(a2),home:a1.textContent.trim(),away:a2.textContent.trim(),score:/^\d+-\d+$/.test(sc)?sc:null}); }); return out; }
+      var sk=tr.querySelector('a[id$="lblSkor"],span[id$="lblSkor"]'), sc=sk?sk.textContent.replace(/\s/g,''):'', ma=tr.querySelector('a[href*="macID="],a[href*="macId="]'), mac=ma?((ma.getAttribute('href')||'').match(/mac[iI][dD]=(\d+)/)||[])[1]||'':''; var d=findDate(sp.textContent||''); if(!a1||!a2) return; out.push({date:d&&d.v,time:tm?((findTime(tm.textContent)||{}).v||''):'',homeId:kid(a1),awayId:kid(a2),home:a1.textContent.trim(),away:a2.textContent.trim(),score:/^\d+-\d+$/.test(sc)?sc:null,mac:mac}); }); return out; }
   function tffWeeks(doc){ var n=0; doc.querySelectorAll('a[href*="hafta="]').forEach(function(a){ var m=(a.getAttribute('href')||'').match(/hafta=(\d+)/i); if(m) n=Math.max(n,+m[1]); }); return n; }
   function tffUrl(base,grp,hafta){ var u=new URL(base); var keys=[]; u.searchParams.forEach(function(v,k){ keys.push(k); }); keys.forEach(function(k){ if(/^(hafta|grupid)$/i.test(k)) u.searchParams.delete(k); }); if(grp) u.searchParams.set('grupID',grp); if(hafta) u.searchParams.set('hafta',hafta); u.hash=''; return u.toString(); }
   window.fxTff={groups:tffGroups,list:tffList,week:tffWeek,weeks:tffWeeks,url:tffUrl};
@@ -7288,11 +7292,11 @@ async function ocrInit(log){
   function body(){ var b=$('fx-body'); b.innerHTML=''; return b; }
   function msg(t,warn){ var m=$('fx-msg'); m.textContent=t||''; m.style.color=warn?'#ffb4a6':'#8fb592'; }
   function render(){ if(!st) return; msg(''); var B=body(); $('fx-h').textContent='Fikstürü içe aktar'+(st.step==='pick'?' › Takımını seç':st.step==='prev'?' › Önizleme':'');
-    ({src:vSrc,tff:vTff,grp:vGrp,load:vLoad,pick:vPick,prev:vPrev})[st.step](B); }
+    ({src:vSrc,tff:vTff,grp:vGrp,cteam:vCteam,load:vLoad,pick:vPick,prev:vPrev})[st.step](B); }
   function vSrc(B){
     B.appendChild(el('p','fx-p','Fikstür nereden gelecek? Okunan maçları kaydetmeden önce kontrol edip düzeltebilirsin.'));
     var g=el('div','fx-src');
-    var a=btn('fx-card','',function(){ if(!native()){ msg('TFF bağlantısı yalnızca Windows ve tablet uygulamasında çalışır. Burada Word ya da PDF kullanabilirsin.',true); return; } st.step='tff'; render(); }); a.id='fx-s-tff'; a.innerHTML='<b>TFF bağlantısı</b><span>tff.org lig sayfasının bağlantısını yapıştır (2. Lig, 3. Lig, BAL…).</span>'; g.appendChild(a);
+    var a=btn('fx-card','',function(){ if(!native()){ msg('TFF bağlantısı yalnızca Windows ve tablet uygulamasında çalışır. Burada Word ya da PDF kullanabilirsin.',true); return; } st.step='tff'; render(); }); a.id='fx-s-tff'; a.innerHTML='<b>TFF bağlantısı</b><span>tff.org kulüp ya da lig sayfasının bağlantısını yapıştır. Oynanan maçların skoru, kadrosu ve golleri de gelir.</span>'; g.appendChild(a);
     var w=btn('fx-card','',function(){ pickFile('.docx','docx'); }); w.id='fx-s-docx'; w.innerHTML='<b>Word dosyası</b><span>.docx fikstür (tablo ya da satır satır).</span>'; g.appendChild(w);
     var p=btn('fx-card','',function(){ pickFile('.pdf','pdf'); }); p.id='fx-s-pdf'; p.innerHTML='<b>PDF dosyası</b><span>Bilgisayarda hazırlanmış PDF. Taranmış (fotoğraf) PDF okunamaz.</span>'; g.appendChild(p);
     var r=btn('fx-card','',function(){ pickFile('image/*','photo'); }); r.id='fx-s-photo'; r.innerHTML='<b>Fotoğraf</b><span>Fikstürün fotoğrafı ya da ekran görüntüsü. Düz ve net çekilmiş olsun.</span>'; g.appendChild(r);
@@ -7310,11 +7314,11 @@ async function ocrInit(log){
     st.teams=Object.keys(names).map(function(k){ return names[k]; }).sort(function(a,b){ return a.name.localeCompare(b.name,'tr'); });
     var A=aliasGet(st.t.id), auto=st.teams.find(function(x){ return (x.id&&A.tff.indexOf(String(x.id))>=0)||A.names.indexOf(key(x.name))>=0; });
     if(auto){ st.me=auto; return goMine(); } st.step='pick'; render(); }
-  function vTff(B){ B.appendChild(el('p','fx-p','tff.org\'da takımının ligindeki "Puan Cetveli ve Fikstür" sayfasını aç, adres çubuğundaki bağlantıyı kopyala ve buraya yapıştır.'));
+  function vTff(B){ B.appendChild(el('p','fx-p','tff.org\'da kulübünün sayfasını (Kulüp Bilgileri) ya da ligin "Puan Cetveli ve Fikstür" sayfasını aç, adres çubuğundaki bağlantıyı kopyala ve buraya yapıştır.'));
     var i=el('input','fx-in'); i.id='fx-url'; i.placeholder='https://www.tff.org/Default.aspx?pageID=971'; i.value=st.url||''; B.appendChild(i);
     var ac=el('div','fx-acts'); ac.appendChild(btn('kd-btn','Geri',function(){ st.step='src'; render(); })); ac.appendChild(el('div')).style.flex='1';
     var go=btn('kd-btn kd-pri','Fikstürü oku',function(){ var u=i.value.trim(); var ok=false; try{ var x=new URL(u); ok=/(^|\.)tff\.org$/i.test(x.hostname); }catch(e){} if(!ok){ msg('Geçerli bir tff.org bağlantısı yapıştır.',true); return; }
-      st.url=u.replace(/^http:/,'https:').replace('://tff.org','://www.tff.org'); loadTff(null); }); go.id='fx-url-go'; ac.appendChild(go); B.appendChild(ac); setTimeout(function(){ i.focus(); },50); }
+      st.url=u.replace(/^http:/,'https:').replace('://tff.org','://www.tff.org'); var cm=st.url.match(/kulup[iI][dD]=(\d+)/); if(cm&&!/mac[iI][dD]=/i.test(st.url)){ st.club=cm[1]; loadClub(); } else { st.club=null; loadTff(null); } }); go.id='fx-url-go'; ac.appendChild(go); B.appendChild(ac); setTimeout(function(){ i.focus(); },50); }
   // TFF: tam fikstür listesi grubu dikkate almadığı için haftalık sayfalar okunur (tarih, saat, takımlar, skor)
   async function tffWeekRows(w){ st.wc=st.wc||{}; if(st.wc[w]) return st.wc[w]; var R=tffWeek(await tffGet(tffUrl(st.url,st.grp,w))); R.forEach(function(r){ r.week=w; }); st.wc[w]=R; return R; }
   async function loadTff(grp){ st.step='load'; st.prog=null; st.loadTxt='TFF fikstürü okunuyor…'; render();
@@ -7326,6 +7330,29 @@ async function ocrInit(log){
       if(!all.length){ st.step='tff'; render(); msg('TFF sayfasında maç satırı okunamadı.',true); return; }
       st.src='tff'; st.all=all.map(function(m){ return Object.assign({venue:''},m); }); afterRead(); }
     catch(e){ console.error(e); if(!st) return; st.step='tff'; render(); msg('TFF sayfası açılamadı: '+e.message,true); } }
+  // ---- TFF kulüp sayfası: takım (Profesyonel, U14…) seçilir, o takımın tüm maçları gelir ----
+  var CLUBTEAM_KEY='tactech_fx_clubteam_v1';
+  async function loadClub(){ st.step='load'; st.prog=null; st.loadTxt='TFF kulüp sayfası okunuyor…'; render();
+    try{ var doc=await tffGet('https://www.tff.org/Default.aspx?pageId=28&kulupId='+st.club); if(!st) return; var ci=window.tffClub.info(doc);
+      if(!ci||!ci.teams.length){ st.step='tff'; render(); msg('Kulüp sayfasında takım listesi bulunamadı. Bağlantının "Kulüp Bilgileri" sayfası olduğundan emin ol.',true); return; }
+      st.ci=ci; var rem={}; try{ rem=JSON.parse(stGet(CLUBTEAM_KEY)||'{}')[st.t.id]||{}; }catch(e){}
+      var pre=rem.club===st.club&&ci.teams.find(function(x){ return x.v===rem.v; }); if(pre){ loadClubTeam(pre); return; }
+      st.step='cteam'; render(); }
+    catch(e){ console.error(e); if(!st) return; st.step='tff'; render(); msg('TFF sayfası açılamadı: '+e.message,true); } }
+  function vCteam(B){ B.appendChild(el('p','fx-p',(st.ci.club||'Kulüp')+' · Hangi takımın fikstürü alınsın? Seçimin hatırlanır.')); var L=el('div','fx-teams'); L.id='fx-cteams';
+    st.ci.teams.forEach(function(x){ var b=btn('fx-team','',function(){ loadClubTeam(x); }); b.dataset.v=x.v; var m=x.text.match(/\(([^)]*)\)\s*$/); b.appendChild(el('b',null,m?m[1].trim().replace(/\s+/g,' '):x.text)); L.appendChild(b); }); B.appendChild(L);
+    var ac=el('div','fx-acts'); ac.appendChild(btn('kd-btn','Geri',function(){ st.step='tff'; render(); })); B.appendChild(ac); }
+  async function loadClubTeam(tm){ st.step='load'; st.prog=null; st.loadTxt=tm.text.replace(/^.*\(/,'').replace(/\)\s*$/,'')+' fikstürü okunuyor…'; render();
+    try{ var doc=await tffGet('https://www.tff.org/Default.aspx?pageId=28&kulupId='+st.club,window.tffClub.form(st.ci,tm)); if(!st) return; var L=window.tffClub.list(doc,st.club);
+      if(!L.length){ st.step='cteam'; render(); msg('Bu takımın bu sezon TFF\'de maçı yok. Başka bir takım seç.',true); return; }
+      try{ var A=JSON.parse(stGet(CLUBTEAM_KEY)||'{}'); A[st.t.id]={club:st.club,v:tm.v}; stSet(CLUBTEAM_KEY,JSON.stringify(A)); }catch(e){}
+      // listede tarihi olmayan (oynanmamış) maçların tarih, saat ve sahası maç sayfasından
+      var need=L.filter(function(r){ return !r.date||!r.score; }); st.prog=0; render();
+      for(var i=0;i<need.length;i++){ if(!st) return; var r=need[i]; var tl=$('fx-load-t'); if(tl) tl.textContent='Maç tarihleri alınıyor ('+(i+1)+'/'+need.length+')…'; var bf=$('fx-bar'); if(bf) bf.style.width=Math.round(i/need.length*100)+'%';
+        try{ var x=await tffGet('https://www.tff.org/Default.aspx?pageID=29&macID='+r.mac); var R=window.tffMatchParse(x); if(R.date) r.date=R.date; if(R.time) r.time=R.time; if(R.venue) r.venue=R.venue.toLocaleLowerCase('tr').replace(/(^|\s)(\S)/g,function(q,a,b){ return a+b.toLocaleUpperCase('tr'); }); }catch(e){ console.warn('maç',r.mac,e); } }
+      if(!st) return; st.prog=null; st.src='tff'; st.all=L; var me=L.find(function(r){ return r.homeId===st.club; })||L.find(function(r){ return r.awayId===st.club; });
+      st.me={name:me?(me.homeId===st.club?me.home:me.away):st.ci.club,id:st.club,k:'id:'+st.club}; aliasAdd(st.t.id,st.me.name,st.club); st.clubMode=true; goMine(); }
+    catch(e){ console.error(e); if(!st) return; st.step='cteam'; render(); msg('TFF sayfası açılamadı: '+e.message,true); } }
   function vGrp(B){ B.appendChild(el('p','fx-p','Bu ligde birden fazla grup var. Takımının grubunu seç:')); var g=el('div','fx-src'); st.groups.forEach(function(x){ var b=btn('fx-card','',function(){ loadTff(x.id); }); b.dataset.g=x.id; b.innerHTML='<b></b>'; b.querySelector('b').textContent=(/^\d+$/.test(x.label)?(+x.label)+'. Grup':x.label); g.appendChild(b); }); B.appendChild(g); }
   function vLoad(B){ var w=el('div','fx-load'); w.appendChild(el('div','fx-spin')); var t=el('div',null,st.loadTxt||'Okunuyor…'); t.id='fx-load-t'; w.appendChild(t); if(st.prog!=null){ var bar=el('div','fx-bar'); var f=el('i'); f.id='fx-bar'; f.style.width=(st.prog||0)+'%'; bar.appendChild(f); w.appendChild(bar); } B.appendChild(w); }
   function vPick(B){ B.appendChild(el('p','fx-p','Fikstürde '+st.teams.length+' takım bulundu. Hangisi senin takımın ('+(st.t.name||'')+')? Seçimin hatırlanır, sonraki içe aktarmada sorulmaz.'));
@@ -7334,7 +7361,7 @@ async function ocrInit(log){
     s.oninput=fill; fill(); B.appendChild(L); }
   function isMe(name,id){ return st.me.id?String(id)===String(st.me.id):key(name)===key(st.me.name); }
   async function goMine(){ var me=st.all.filter(function(m){ return isMe(m.home,m.homeId)||isMe(m.away,m.awayId); });
-    if(st.src==='tff'){ st.step='load'; st.prog=0; st.loadTxt='Maçlar alınıyor…'; render(); me=[];
+    if(st.src==='tff'&&!st.clubMode){ st.step='load'; st.prog=0; st.loadTxt='Maçlar alınıyor…'; render(); me=[];
       for(var w=1;w<=st.weeks;w++){ if(!st) return; var tl=$('fx-load-t'); if(tl) tl.textContent=w+'. hafta okunuyor ('+w+'/'+st.weeks+')…'; var bf=$('fx-bar'); if(bf) bf.style.width=Math.round((w-1)/st.weeks*100)+'%';
         try{ (await tffWeekRows(w)).forEach(function(m){ if(isMe(m.home,m.homeId)||isMe(m.away,m.awayId)) me.push(Object.assign({venue:''},m)); }); }catch(e){ console.warn('hafta',w,e); } }
       if(!st) return; st.prog=null; }
@@ -7342,8 +7369,8 @@ async function ocrInit(log){
     var have=(window.mgMatches?mgMatches(t.id,cs&&cs.id):[]);
     st.rows=me.map(function(m){ var home=isMe(m.home,m.homeId), opp=home?m.away:m.home;
       var ex=have.find(function(x){ return m.date&&x.date===m.date&&key(x.opp)===key(opp); })||have.find(function(x){ return m.week&&x.week===m.week&&x.src===st.src&&key(x.opp)===key(opp); });
-      return {on:!!m.date,opp:opp,home:home,date:m.date,time:m.time||'',venue:m.venue||'',week:m.week,score:m.score,ex:ex&&ex.id}; }).sort(function(a,b){ return (a.date||'9999').localeCompare(b.date||'9999')||((a.week||0)-(b.week||0)); });
-    st.step='prev'; render(); }
+      var ex2=m.mac&&have.find(function(x){ return x.tffMac===m.mac; }); if(ex2) ex=ex2; return {on:!!m.date,opp:opp,home:home,date:m.date,time:m.time||'',venue:m.venue||'',week:m.week,score:m.score,ex:ex&&ex.id,mac:m.mac||''}; }).sort(function(a,b){ return (a.date||'9999').localeCompare(b.date||'9999')||((a.week||0)-(b.week||0)); });
+    st.det=st.rows.some(function(r){ return r.mac&&r.score; }); st.step='prev'; render(); }
   function vPrev(B){ var R=st.rows;
     if(!R.length){ B.appendChild(el('p','fx-p','Seçtiğin takımın maçı bulunamadı.')); var a0=el('div','fx-acts'); a0.appendChild(btn('kd-btn','Takımı yeniden seç',function(){ st.step='pick'; render(); })); B.appendChild(a0); return; }
     B.appendChild(el('p','fx-p',st.me.name+' · '+R.length+' maç bulundu. Kontrol et, gerekirse düzelt. Tarihi olmayan maçlar işaretsiz gelir.'));
@@ -7360,14 +7387,175 @@ async function ocrInit(log){
       var v=el('input','fx-in fx-sm'); v.value=r.venue; v.placeholder='—'; v.onchange=function(){ r.venue=v.value.trim(); }; row.appendChild(v);
       row.appendChild(el('span','fx-stt '+(r.ex?'up':'new'),(r.ex?'Güncellenecek':'Yeni')+(r.score?' · '+r.score:''))); T.appendChild(row); });
     B.appendChild(T);
-    var n=R.filter(function(r){ return r.on; }).length;
-    var ac=el('div','fx-acts'); ac.appendChild(btn('kd-btn','Takımı değiştir',function(){ var A=aliasAll(); delete A[st.t.id]; stSet(ALIAS_KEY,JSON.stringify(A)); st.step='pick'; render(); }));
+    var done=function(r){ var x=r.ex&&recGet(MATCHES_KEY,r.ex); return !!(x&&x.tffAt); }, n=R.filter(function(r){ return r.on; }).length, nd=R.filter(function(r){ return r.on&&r.mac&&r.score&&!done(r); }).length;
+    if(nd){ var dl=el('div','fx-det'); var dc=btn('fx-cb'+(st.det?' on':''),st.det?'✓':'',function(){ st.det=!st.det; render(); }); dc.id='fx-det'; dl.appendChild(dc); dl.appendChild(el('span',null,'Oynanmış '+nd+' maçın kadrosunu (ilk 11, yedekler), gollerini, kartlarını ve değişikliklerini de TFF\'den al')); B.appendChild(dl); }
+    var ac=el('div','fx-acts'); ac.appendChild(btn('kd-btn','Takımı değiştir',function(){ if(st.clubMode){ try{ var C=JSON.parse(stGet(CLUBTEAM_KEY)||'{}'); delete C[st.t.id]; stSet(CLUBTEAM_KEY,JSON.stringify(C)); }catch(e){} st.clubMode=false; st.step='cteam'; render(); return; } var A=aliasAll(); delete A[st.t.id]; stSet(ALIAS_KEY,JSON.stringify(A)); st.step='pick'; render(); }));
     ac.appendChild(el('div')).style.flex='1'; ac.appendChild(btn('kd-btn','İptal',close));
     var sv=btn('kd-btn kd-pri',n+' maçı fikstüre ekle',function(){ var L=R.filter(function(r){ return r.on; }); if(!L.length){ msg('En az bir maç işaretle.',true); return; }
       var bad=L.find(function(r){ return !r.date||!r.opp; }); if(bad){ msg('İşaretli maçlarda tarih ve rakip dolu olmalı.',true); return; }
-      var res=window.mgImport(L.map(function(r){ return {opp:r.opp,home:r.home,date:r.date,time:r.time,venue:r.venue,week:r.week,src:st.src,id:r.ex}; }));
-      close(); if(window.mmToast) mmToast(res.added+' maç eklendi'+(res.updated?', '+res.updated+' maç güncellendi':'')); }); sv.id='fx-save'; ac.appendChild(sv); B.appendChild(ac); }
+      var res=window.mgImport(L.map(function(r){ return {opp:r.opp,home:r.home,date:r.date,time:r.time,venue:r.venue,week:r.week,src:st.src,id:r.ex,tffMac:r.mac||'',fs:(function(){ var q=/^(\d+)-(\d+)$/.exec(r.score||''); if(!q) return null; return r.home?[+q[1],+q[2]]:[+q[2],+q[1]]; })()}; }));
+      var jobs=(st.det&&nd&&window.tffDetailRun)?(res.ids||[]).filter(function(x,i){ var r=L[i]; return x.tffMac&&r&&r.score&&!done(r); }).map(function(x){ return {id:x.id,mac:x.tffMac}; }):[];
+      var head=res.added+' maç eklendi'+(res.updated?', '+res.updated+' maç güncellendi':'');
+      if(!jobs.length){ close(); if(window.mmToast) mmToast(head); return; }
+      st.step='load'; st.prog=0; st.loadTxt='TFF maç bilgileri okunuyor…'; render();
+      window.tffDetailRun(jobs,function(t,pc){ var tl=$('fx-load-t'); if(tl) tl.textContent=t; var bf=$('fx-bar'); if(bf) bf.style.width=pc+'%'; }).then(function(r){ close(); if(window.mmToast) mmToast(head+(r&&!r.cancel?' · '+r.done+' maçın kadro ve olayları alındı'+(r.empty?' ('+r.empty+' maçta TFF kadro yayınlamamış)':''):'')); })
+        .catch(function(e){ console.error(e); close(); if(window.mmToast) mmToast(head+' · maç bilgileri alınamadı'); }); }); sv.id='fx-save'; ac.appendChild(sv); B.appendChild(ac); }
   $('fx-x').onclick=close;
+})();
+</script>
+<script>
+// ---- TFF MAÇ BİLGİSİ: kulüp sayfası fikstürü + maç sayfasından kadro, gol, kart, değişiklik ----
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var PMAP_KEY='tactech_tff_pmap_v1';
+  var AYLAR=['ocak','şubat','mart','nisan','mayıs','haziran','temmuz','ağustos','eylül','ekim','kasım','aralık'];
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function nid(p){ return (p||'e')+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+  function txt(e){ return e?String(e.textContent||'').replace(/\s+/g,' ').trim():''; }
+  function idOf(a,re){ var m=(a&&a.getAttribute('href')||'').match(re); return m?m[1]:''; }
+  function kul(a){ return idOf(a,/kulup[iI][dD]=(\d+)/); }
+  function kisi(a){ return idOf(a,/kisi[iI][dD]=(\d+)/); }
+  function macOf(a){ return idOf(a,/mac[iI][dD]=(\d+)/); }
+  function norm(s){ return String(s||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ö/g,'o').replace(/ü/g,'u').replace(/â/g,'a').replace(/î/g,'i').replace(/û/g,'u').replace(/[^a-z0-9]+/g,' ').trim(); }
+  function lev(a,b){ if(a===b) return 0; var m=a.length,n=b.length; if(Math.abs(m-n)>2) return 9; var p=[],i,j; for(j=0;j<=n;j++) p[j]=j; for(i=1;i<=m;i++){ var q=[i]; for(j=1;j<=n;j++) q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=q; } return p[n]; }
+  function tit(s){ return String(s||'').toLocaleLowerCase('tr').replace(/(^|[\s\-'])(\S)/g,function(m,a,b){ return a+b.toLocaleUpperCase('tr'); }); }
+
+  // ---------- kulüp sayfası ----------
+  // Takım listesi sayfadaki açılır kutunun başlangıç verisinde; fikstür "Ara" düğmesiyle (form gönderimi) gelir
+  function clubInfo(doc){ var g=doc.querySelector('[id*="grdFikstur"]'), mod=g&&(g.id.match(/m_\d+_\d+/)||[])[0];
+    var ara=[].slice.call(doc.querySelectorAll('input[name$="$bntAra"],input[name$="$btnAra"]')).find(function(i){ return !mod||i.name.indexOf(mod)>=0; });
+    if(!ara) return null; var P=ara.name.replace(/(bntAra|btnAra)$/,''); var cid=(ara.id||'').replace(/(bntAra|btnAra)$/,'')+'cmbTakimlar';
+    var teams=[]; [].slice.call(doc.querySelectorAll('script')).some(function(s){ var t=s.textContent||''; var i=t.indexOf('"'+cid+'"].Initialize('); if(i<0) return false;
+      var a=t.indexOf(',[{',i); var b=t.indexOf('}]);',a); if(a<0||b<0) return false; try{ JSON.parse(t.slice(a+1,b+2)).forEach(function(x,k){ teams.push({v:String(x.Value),text:String(x.Text),idx:k}); }); }catch(e){} return true; });
+    var club=txt(doc.querySelector('[id$="lblKulupAdi"]'))||'';
+    teams=teams.filter(function(x){ return /\(/.test(x.text); });
+    if(!club&&teams.length) club=teams[0].text.replace(/\s*\(.*$/,'');
+    return {P:P,click:ara.name,teams:teams,club:club}; }
+  function clubForm(ci,tm){ var f={}; f[ci.P+'cmbTakimlar_value']=tm.v; f[ci.P+'cmbTakimlar_text']=tm.text; f[ci.P+'cmbTakimlar_Input']=tm.text; f[ci.P+'cmbTakimlar_index']=String(tm.idx); f.__click=ci.click; return f; }
+  function trDate(s){ var m=String(s||'').toLocaleLowerCase('tr').match(/(\d{1,2})\s+([a-zçğıöşü]+)\s+(\d{4})/); if(m){ var k=AYLAR.indexOf(m[2]); if(k>=0) return m[3]+'-'+String(k+1).padStart(2,'0')+'-'+m[1].padStart(2,'0'); }
+    m=String(s||'').match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m?m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0'):''; }
+  function clubList(doc,clubId){ var out=[], seen={}; doc.querySelectorAll('a[href*="macID="],a[href*="macId="],a[href*="macid="]').forEach(function(a){ var mac=macOf(a); if(!mac||seen[mac]) return; var tr=a.closest('tr'); if(!tr) return;
+      var ks=[].slice.call(tr.querySelectorAll('a[href*="ulup"]')); if(ks.length<2) return; seen[mac]=1; var cells=[].slice.call(tr.children);
+      var sc=txt(a).replace(/\s/g,''), d='', org='', wk=null; cells.forEach(function(c){ var t=txt(c); if(!d&&trDate(t)&&!c.querySelector('a')) d=trDate(t); });
+      var c0=txt(cells[0]); if(/^\d{1,2}$/.test(c0)) wk=+c0; org=txt(tr.querySelector('[id$="_org"]'))||txt(cells[cells.length-1]);
+      var h=ks[0], w=ks[ks.length-1]; out.push({mac:mac,week:wk,home:txt(h),homeId:kul(h),away:txt(w),awayId:kul(w),score:/^\d+-\d+$/.test(sc)?sc:null,date:d,time:'',venue:'',org:org}); });
+    return out; }
+
+  // ---------- maç sayfası ----------
+  function side(doc,n){ var q=function(s){ return [].slice.call(doc.querySelectorAll('[id*="grdTakim'+n+'_'+s+'"]')); };
+    var pl=function(rep){ var L=[]; q(rep).forEach(function(e){ if(!/lnkOyuncu$/.test(e.id)) return; var f=doc.getElementById(e.id.replace(/lnkOyuncu$/,'formaNo')); L.push({name:txt(e),kisi:kisi(e),num:f?parseInt(txt(f))||'':''}); }); return L; };
+    var mn=function(s){ var m=String(s||'').match(/(\d+)\s*(?:\+\s*(\d+))?\s*\.?\s*dk/i); return m?+m[1]:null; }; // uzatma dakikası (45+2) devrenin son dakikası sayılır
+    var goals=[]; q('rptGoller').forEach(function(e){ if(!/lblGol$/.test(e.id)) return; var t=txt(e), m=t.match(/^(.*?),\s*(\d+)(?:\s*\+\s*(\d+))?\s*\.?\s*dk\s*(?:\(([^)]*)\))?/i); if(!m) return; goals.push({name:m[1].trim(),kisi:kisi(e),min:+m[2],code:(m[4]||'').trim().toUpperCase()}); });
+    var cards=[]; q('rptKartlar').forEach(function(e){ if(!/lblKart$/.test(e.id)) return; var b=e.id.replace(/lblKart$/,''), img=doc.getElementById(b+'k'), d=doc.getElementById(b+'d'); var src=((img&&img.getAttribute('src'))||'')+' '+((img&&img.getAttribute('alt'))||'');
+      var red=/kirmizi|kırmızı|k%c4%b1rm|red/i.test(src), col=red?'R':'Y'; cards.push({name:txt(e),kisi:kisi(e),min:mn(txt(d)),color:col,second:red&&/sari|sarı/i.test(src)}); });
+    var ev=function(rep,lb,dk){ var L=[]; q(rep).forEach(function(e){ if(!new RegExp(lb+'$').test(e.id)) return; var d=doc.getElementById(e.id.replace(new RegExp(lb+'$'),dk)); L.push({name:txt(e),kisi:kisi(e),min:mn(txt(d))}); }); return L; };
+    var a=doc.querySelector('[id$="lnkTakim'+n+'"]');
+    return {name:txt(a),kulup:kul(a),xi:pl('rptKadrolar'),bench:pl('rptYedekler'),goals:goals,cards:cards,outs:ev('rptCikanlar','lblCikan','oc'),ins:ev('rptGirenler','lblGiren','og')}; }
+  function matchParse(doc){ var g=function(s){ return txt(doc.querySelector('[id$="'+s+'"]')); };
+    var tr=g('lblTarih'), d=tr.match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/), t=tr.match(/(\d{1,2}):(\d{2})/);
+    var s1=g('lblTakim1Skor'), s2=g('dtMacBilgisi_Label12')||g('lblTakim2Skor');
+    var r={date:d?d[3]+'-'+d[2].padStart(2,'0')+'-'+d[1].padStart(2,'0'):'',time:t?t[1].padStart(2,'0')+':'+t[2]:'',venue:g('lnkStad').replace(/\s*-\s*.*$/,''),org:g('lblOrganizasyonAdi'),
+      score:(/^\d+$/.test(s1)&&/^\d+$/.test(s2))?[+s1,+s2]:null,t1:side(doc,1),t2:side(doc,2)};
+    r.has=!!(r.t1.xi.length||r.t2.xi.length); return r; }
+
+  // ---------- oyuncu eşleştirme ----------
+  function pmapAll(){ try{ return JSON.parse(stGet(PMAP_KEY)||'{}')||{}; }catch(e){ return {}; } }
+  function pmapSet(tid,k,pid){ if(!k) return; var A=pmapAll(), a=A[tid]||{}; if(pid) a[k]=pid; else delete a[k]; A[tid]=a; stSet(PMAP_KEY,JSON.stringify(A)); }
+  function matchPlayer(t,x,pm){ var P=(t.players||[]).filter(function(p){ return p.name; }); if(x.kisi&&pm[x.kisi]&&P.some(function(p){ return p.pid===pm[x.kisi]; })) return pm[x.kisi];
+    var n=norm(x.name), T=n.split(' '); if(!n) return null;
+    var uniq=function(L){ return L.length===1?L[0].pid:null; };
+    var r=uniq(P.filter(function(p){ return norm(p.name)===n; })); if(r) return r;
+    // ikinci isim eksik/fazla: tüm kelimeleri diğerinde var ve soyadı aynı
+    r=uniq(P.filter(function(p){ var Q=norm(p.name).split(' '); if(Q.length<2||T.length<2) return false; var sub=function(a,b){ return a.every(function(w){ return b.indexOf(w)>=0; }); }; return Q[Q.length-1]===T[T.length-1]&&(sub(Q,T)||sub(T,Q)); })); if(r) return r;
+    // tek harf hatası
+    r=uniq(P.filter(function(p){ var q=norm(p.name); return q.length>5&&lev(q.replace(/ /g,''),n.replace(/ /g,''))<=1; })); if(r) return r;
+    // forma numarası + soyadı benzer
+    if(x.num!==''&&x.num!=null) { r=uniq(P.filter(function(p){ var Q=norm(p.name).split(' '); return String(p.num)===String(x.num)&&lev(Q[Q.length-1],T[T.length-1])<=2; })); if(r) return r; }
+    return null; }
+
+  // ---------- maça uygula ----------
+  var LINE={GK:0,RB:1,RWB:1,CB:1,LB:1,LWB:1,DM:2,CM:2,AM:2,RM:2,LM:2,RW:3,LW:3,ST:3,CF:3}, SIDE={RB:0,RWB:0,RW:0,RM:0,CB:1,DM:1,CM:1,AM:1,ST:1,CF:1,GK:1,LB:2,LWB:2,LW:2,LM:2};
+  function xiPlace(t,pids){ var byId={}; (t.players||[]).forEach(function(p){ byId[p.pid]=p; }); var L=[[],[],[],[]];
+    pids.forEach(function(pid){ var p=byId[pid]||{}; var l=LINE[p.pos]; if(l==null) l=2; L[l].push(pid); });
+    if(L[0].length>1){ L[2]=L[2].concat(L[0].slice(1)); L[0]=L[0].slice(0,1); }
+    var lines=[L[1],L[2],L[3]].filter(function(x){ return x.length; }); if(!lines.length) return pids.map(function(pid){ return {pid:pid,x:50,y:50}; });
+    var fm=lines.map(function(x){ return x.length; }).join('-'), S=window.mgSlotsOf?mgSlotsOf(fm):null;
+    var ord=L[0].concat.apply(L[0],lines.map(function(x){ return x.slice().sort(function(a,b){ var p=byId[a]||{}, q=byId[b]||{}; return (SIDE[p.pos]!=null?SIDE[p.pos]:1)-(SIDE[q.pos]!=null?SIDE[q.pos]:1); }); }));
+    return ord.map(function(pid,i){ var s=S&&S[L[0].length?i:i+1]; return {pid:pid,x:s?s.x:50,y:s?s.y:50}; }); }
+  // plan: TFF verisinden maça yazılacakları hazırla (eşleşmeyenler ayrıca listelenir)
+  function plan(m,t,R){ var A=(window.fxAliasGet&&fxAliasGet(t.id))||{tff:[]}, pm=pmapAll()[t.id]||{};
+    var us=(A.tff.indexOf(R.t1.kulup)>=0)?1:(A.tff.indexOf(R.t2.kulup)>=0)?2:(m.home?1:2);
+    var U=us===1?R.t1:R.t2, O=us===1?R.t2:R.t1, miss=[];
+    var map=function(x){ var pid=matchPlayer(t,x,pm); if(!pid&&!miss.some(function(y){ return (y.kisi&&y.kisi===x.kisi)||y.name===x.name; })) miss.push(x); return pid; };
+    U.xi.forEach(map); U.bench.forEach(map);
+    return {m:m,t:t,R:R,us:us,U:U,O:O,miss:miss}; }
+  function apply(pl,extra){ var m=recGet(MATCHES_KEY,pl.m.id), t=pl.t, R=pl.R, U=pl.U, O=pl.O; if(!m) return null; var pm=(pmapAll()[t.id]||{});
+    var pid=function(x){ if(!x) return null; var k=x.kisi&&extra[x.kisi]; if(k==='-') return null; return k||matchPlayer(t,x,pm); };
+    var xi=[], bench=[]; U.xi.forEach(function(x){ var p=pid(x); if(p&&xi.indexOf(p)<0) xi.push(p); }); U.bench.forEach(function(x){ var p=pid(x); if(p&&xi.indexOf(p)<0&&bench.indexOf(p)<0) bench.push(p); });
+    var byKisi={}; U.xi.concat(U.bench).forEach(function(x){ if(x.kisi) byKisi[x.kisi]=pid(x); });
+    var P=function(x){ return x.kisi&&byKisi[x.kisi]!==undefined?byKisi[x.kisi]:pid(x); };
+    var goals=[], cards=[], subs=[], maxMin=0;
+    var ourOk=U.xi.length>0;
+    [[U,'us'],[O,'them']].forEach(function(z){ var S=z[0], tm=z[1]; if(tm==='us'&&!ourOk) return;
+      S.goals.forEach(function(g){ maxMin=Math.max(maxMin,g.min||0); var og=/^(KK|K|OG|KKG)$/.test(g.code); var x={id:nid('g'),min:g.min||1,team:og?(tm==='us'?'them':'us'):tm,how:og?'og':(g.code==='P'?'pen':'open'),shot:og?'':(g.code==='H'?'H':''),spot:null,src:'tff'};
+        if(x.team==='us'){ x.scorerId=P(g)||''; } else x.scorerName=tit(g.name); goals.push(x); });
+      S.cards.forEach(function(c){ maxMin=Math.max(maxMin,c.min||0); var x={id:nid('c'),min:c.min||1,team:tm,color:c.color,reason:c.second?'2. sarı kart':'',src:'tff'}; if(tm==='us'){ x.playerId=P(c); if(!x.playerId) return; } else x.playerName=tit(c.name); cards.push(x); }); });
+    // değişiklikler: aynı dakikada çıkan/giren sırayla eşlenir
+    var outs=U.outs.slice().sort(function(a,b){ return (a.min||0)-(b.min||0); }), ins=U.ins.slice().sort(function(a,b){ return (a.min||0)-(b.min||0); }), used={};
+    outs.forEach(function(o){ var i=ins.findIndex(function(x,k){ return !used[k]&&x.min===o.min; }); if(i<0) return; used[i]=1; maxMin=Math.max(maxMin,o.min||0); var a=P(ins[i]), b=P(o); if(a&&b) subs.push({id:nid('u'),min:o.min||1,inId:a,outId:b,src:'tff'}); });
+    if(!ourOk){ goals=goals.concat((m.goals||[]).filter(function(g){ return mgGoalFor(g)==='us'&&g.how!=='og'; })); cards=cards.concat((m.cards||[]).filter(function(c){ return c.team==='us'; })); }
+    if(ourOk){ m.xi=xiPlace(t,xi); m.bench=bench; m.subs=subs; } m.goals=goals; m.cards=cards; m.tffMac=m.tffMac||pl.mac||'';
+    if(R.score) m.fs=pl.us===1?[R.score[0],R.score[1]]:[R.score[1],R.score[0]];
+    if(R.date&&!m.date) m.date=R.date; if(R.time&&!m.time) m.time=R.time; if(R.venue&&!m.venue) m.venue=tit(R.venue);
+    if(maxMin>2*(m.halfMin||35)+10) m.halfMin=45;
+    m.tffAt=Date.now(); recPut(MATCHES_KEY,m,'m');
+    // rakip kadrosu: kayıtlı rakip takıma eksik oyuncuları ekle
+    try{ var S=teamsAll('saved'), o=S.find(function(x){ return x.id===m.oppId; }); if(o){ var ch=false; o.players=o.players||[];
+      O.xi.concat(O.bench).forEach(function(x){ var nm=tit(x.name); if(!nm||o.players.some(function(p){ return norm(p.name)===norm(nm); })) return; o.players.push({pid:nid('p'),num:x.num||'',name:nm,pos:'',pos2:'',gen:'',addedAt:Date.now(),status:'active'}); ch=true; });
+      if(ch){ o.updatedAt=Date.now(); teamsSave(S,'saved'); } } }catch(e){ console.warn(e); }
+    return {xi:xi.length,bench:bench.length,goals:goals.length,cards:cards.length,subs:subs.length,score:R.score,us:pl.us}; }
+
+  // ---------- akış: maçları oku → eşleşmeyenleri sor → uygula ----------
+  async function fetchMatch(mac){ var r=await window.tactechNative.tmFetch('https://www.tff.org/Default.aspx?pageID=29&macID='+mac); if(!r||!r.ok||!r.text) throw new Error((r&&r.error)||'TFF maç sayfası açılamadı'); return matchParse(new DOMParser().parseFromString(r.text,'text/html')); }
+  // jobs: [{id (maç kaydı), mac}] ; prog(text) ; bitince özet döner
+  window.tffDetailRun=async function(jobs,prog){ var plans=[], fail=0, empty=0;
+    for(var i=0;i<jobs.length;i++){ var j=jobs[i], m=recGet(MATCHES_KEY,j.id); if(!m) continue; var t=teamFind(m.teamId,'own'); if(!t) continue;
+      if(prog) prog('TFF maç bilgisi okunuyor ('+(i+1)+'/'+jobs.length+')…',Math.round(i/jobs.length*100));
+      try{ var R=await fetchMatch(j.mac); if(!R.has){ empty++; if(R.score||R.date){ m.tffMac=j.mac; if(R.score){ var A0=(window.fxAliasGet&&fxAliasGet(t.id))||{tff:[]}, u1=A0.tff.indexOf(R.t1.kulup)>=0?true:A0.tff.indexOf(R.t2.kulup)>=0?false:!!m.home; m.fs=u1?[R.score[0],R.score[1]]:[R.score[1],R.score[0]]; } recPut(MATCHES_KEY,m,'m'); } continue; } var p=plan(m,t,R); p.mac=j.mac; plans.push(p); }catch(e){ console.warn(e); fail++; } }
+    var miss=[], seen={}; plans.forEach(function(p){ p.miss.forEach(function(x){ var k=x.kisi||('n:'+x.name); if(seen[k]) return; seen[k]=1; miss.push(Object.assign({t:p.t},x)); }); });
+    var extra=miss.length?await askMap(miss):{};
+    if(extra===null) return {cancel:true};
+    Object.keys(extra).forEach(function(k){ var t=(miss.find(function(x){ return x.kisi===k; })||{}).t; if(t&&extra[k]&&extra[k]!=='-') pmapSet(t.id,k,extra[k]); });
+    var res=plans.map(function(p){ return apply(p,extra); }).filter(Boolean);
+    if(window.mgRender) mgRender(); if(window.mgdRender) mgdRender();
+    return {done:res.length,empty:empty,fail:fail,res:res}; };
+  // Eşleşmeyen TFF oyuncuları için seçim penceresi
+  function askMap(miss){ return new Promise(function(done){ var t=miss[0].t, P=(t.players||[]).filter(function(p){ return plStatus(p)!=='passive'; }).sort(function(a,b){ return String(a.name).localeCompare(String(b.name),'tr'); });
+      var opt='<option value="-">Takımda yok / atla</option>'+P.map(function(p){ return '<option value="'+esc(p.pid)+'">'+esc((p.num!==''&&p.num!=null?p.num+' · ':'')+p.name)+'</option>'; }).join('');
+      var box=kdDlgShow('<h3>TFF oyuncularını eşleştir</h3><p style="font-size:13px;color:#8fb592;margin:0 0 10px">Bu oyuncular kadronda bulunamadı. Kim olduklarını seç; seçimin hatırlanır, sonraki maçlarda sorulmaz.</p>'+
+        '<div id="tffd-map" style="display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow-y:auto">'+miss.map(function(x,i){ return '<label style="display:flex;align-items:center;gap:10px;font-size:13.5px"><span style="flex:1;min-width:0">'+(x.num!==''&&x.num!=null?esc(x.num)+' · ':'')+esc(tit(x.name))+'</span><select data-i="'+i+'" style="width:230px;min-height:40px">'+opt+'</select></label>'; }).join('')+'</div>'+
+        '<div class="kd-acts"><button type="button" class="kd-btn" id="tffd-cancel">İptal</button><div style="flex:1"></div><button type="button" class="kd-btn kd-pri" id="tffd-ok">Kaydet</button></div>');
+      $('tffd-cancel').onclick=function(){ kdDlgClose(); done(null); };
+      $('tffd-ok').onclick=function(){ var r={}; box.querySelectorAll('#tffd-map select').forEach(function(s){ var x=miss[+s.dataset.i]; r[x.kisi||('n:'+x.name)]=s.value; }); kdDlgClose(); done(r); }; }); }
+  // Maç detayından tek maç
+  window.tffDetailForMatch=async function(id){ var m=recGet(MATCHES_KEY,id); if(!m) return;
+    if(!(window.tactechNative&&window.tactechNative.tmFetch)){ if(window.mmToast) mmToast('TFF bilgisi yalnızca Windows ve tablet uygulamasında alınabilir'); return; }
+    var mac=m.tffMac; if(!mac){ mac=await askLink(); if(!mac) return; }
+    var hasData=(m.goals||[]).length||(m.cards||[]).length||(m.subs||[]).length;
+    if(hasData&&!confirm('Bu maçın gol, kart, değişiklik ve kadro bilgileri TFF\'deki bilgilerle değiştirilecek. Devam edilsin mi?')) return;
+    if(window.mmToast) mmToast('TFF maç sayfası okunuyor…');
+    try{ var r=await tffDetailRun([{id:id,mac:mac}]); if(r.cancel) return;
+      if(r.fail){ if(window.mmToast) mmToast('TFF maç sayfası açılamadı. İnternet bağlantını kontrol et.'); return; }
+      if(!r.done){ if(window.mmToast) mmToast(r.empty?'TFF\'de bu maçın kadrosu yayınlanmamış':'Maç bilgisi alınamadı'); return; }
+      var x=r.res[0]; if(window.mmToast) mmToast('TFF\'den alındı: ilk 11 ('+x.xi+'), yedek ('+x.bench+'), '+x.goals+' gol, '+x.cards+' kart, '+x.subs+' değişiklik'); }
+    catch(e){ console.error(e); if(window.mmToast) mmToast('TFF bilgisi alınamadı: '+e.message); } };
+  function askLink(){ return new Promise(function(done){ kdDlgShow('<h3>TFF maç bağlantısı</h3><p style="font-size:13px;color:#8fb592;margin:0 0 10px">tff.org\'da bu maçın "Maç Detayları" sayfasını aç ve adres çubuğundaki bağlantıyı yapıştır.</p><input id="tffd-url" class="fx-in" style="width:100%;box-sizing:border-box" placeholder="https://www.tff.org/Default.aspx?pageID=29&macID=…"><div id="tffd-err" style="color:#ffb4a6;font-size:12.5px;min-height:16px;margin-top:6px"></div>'+
+      '<div class="kd-acts"><button type="button" class="kd-btn" id="tffd-c">İptal</button><div style="flex:1"></div><button type="button" class="kd-btn kd-pri" id="tffd-o">Bilgileri al</button></div>');
+      setTimeout(function(){ var i=$('tffd-url'); if(i) i.focus(); },50);
+      $('tffd-c').onclick=function(){ kdDlgClose(); done(null); };
+      $('tffd-o').onclick=function(){ var v=$('tffd-url').value.trim(), m=v.match(/tff\.org\/.*mac[iI][dD]=(\d+)/i); if(!m){ $('tffd-err').textContent='Bağlantıda macID bulunamadı. Maç detayları sayfasının bağlantısını yapıştır.'; return; } kdDlgClose(); done(m[1]); }; }); }
+  window.tffClub={info:clubInfo,form:clubForm,list:clubList,date:trDate};
+  window.tffMatchParse=matchParse; window.tffMatchPlayer=matchPlayer; window.tffPlan=plan; window.tffApply=apply;
 })();
 </script>
 <!-- OYUNCU PROFİLİ (her modülden açılan ortak ekran) -->

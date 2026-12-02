@@ -48,25 +48,44 @@ function tmWindow() {
   tmWin.on('closed', () => { tmWin = null; });
   return tmWin;
 }
-async function tmFetchPage(url) {
+// TFF kulüp sayfası gibi sonuçları bir düğmeyle (form gönderimiyle) gelen sayfalar için:
+// sayfa yüklenince alanlar doldurulur, düğmeye basılır ve gelen yeni sayfa okunur
+function tmSubmitJs(form) {
+  return "(function(f){try{var F=document.forms[0];if(!F)return 0;var c=null;for(var k in f){if(k==='__click'){c=f[k];continue;}var e=F.elements[k];if(e&&!e.tagName&&e.length)e=e[0];if(!e||e.type==='submit'){e=document.createElement('input');e.type='hidden';e.name=k;F.appendChild(e);}e.value=String(f[k]);}window.__ttOld=1;var b=c&&F.elements[c];if(b&&!b.tagName&&b.length)b=b[0];if(b&&b.click)b.click();else F.submit();return 1;}catch(x){return 0;}})(" + JSON.stringify(form) + ")";
+}
+function tmFormOk(form) {
+  if (!form) return true;
+  if (typeof form !== 'object' || Array.isArray(form)) return false;
+  const ks = Object.keys(form); if (ks.length > 40) return false;
+  return ks.every(k => typeof k === 'string' && k.length < 200 && ['string', 'number'].indexOf(typeof form[k]) >= 0 && String(form[k]).length < 400);
+}
+async function tmFetchPage(url, form) {
   let u;
   try { u = new URL(url); } catch (e) { return { ok: false, error: 'Geçersiz adres' }; }
   if (u.protocol !== 'https:' || ['www.transfermarkt.com.tr','www.tff.org'].indexOf(u.hostname) < 0) return { ok: false, error: 'İzin verilmeyen adres' };
   const w = tmWindow();
   // Eski sayfayı işaretle: yeni sayfa yüklenene kadar eski içerik okunmaz
   if (w.webContents.getURL()) { try { await Promise.race([w.webContents.executeJavaScript('window.__ttOld=1', true), new Promise(r => setTimeout(r, 1500))]); } catch (e) {} }
+  if (!tmFormOk(form)) return { ok: false, error: 'Geçersiz form' };
+  if (form && u.hostname !== 'www.tff.org') return { ok: false, error: 'İzin verilmeyen adres' };
   try { w.webContents.loadURL(url).catch(() => {}); } catch (e) {}
-  const t0 = Date.now();
+  let t0 = Date.now(), pending = form || null;
   while (Date.now() - t0 < 25000) {
     await new Promise(r => setTimeout(r, 700));
     if (w.isDestroyed()) return { ok: false, error: 'Pencere kapandı' };
-    try { const html = await w.webContents.executeJavaScript(tmReadyJs(url), true); if (html) return { ok: true, status: 200, text: html }; } catch (e) {}
+    try { const html = await w.webContents.executeJavaScript(tmReadyJs(url), true);
+      if (html) {
+        if (!pending) return { ok: true, status: 200, text: html };
+        const js = tmSubmitJs(pending); pending = null; t0 = Date.now();
+        let ok = 1; try { ok = await Promise.race([w.webContents.executeJavaScript(js, true), new Promise(r => setTimeout(() => r(1), 3000))]); } catch (e) { ok = 1; } // gönderim sayfayı değiştirirken yanıt kaybolabilir
+        if (!ok) return { ok: false, error: 'Sayfadaki form gönderilemedi' };
+      } } catch (e) {}
   }
   try { const html = await w.webContents.executeJavaScript("document.documentElement?document.documentElement.outerHTML:''", true); if (html) return { ok: true, status: 200, text: html }; } catch (e) {}
   return { ok: false, error: 'Sayfa yüklenemedi' };
 }
-ipcMain.handle('tm-fetch', (e, url, binary) => {
-  const job = tmQueue.then(() => (binary ? tmFetchOnce(String(url), true) : tmFetchPage(String(url)))).catch(err => ({ ok: false, error: String(err && err.message || err) }));
+ipcMain.handle('tm-fetch', (e, url, binary, form) => {
+  const job = tmQueue.then(() => (binary ? tmFetchOnce(String(url), true) : tmFetchPage(String(url), form || null))).catch(err => ({ ok: false, error: String(err && err.message || err) }));
   tmQueue = job.then(() => {}, () => {});
   return job;
 });

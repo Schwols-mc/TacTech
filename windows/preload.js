@@ -2,7 +2,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 contextBridge.exposeInMainWorld('tactechNative', {
   version: 1,
-  tmFetch: (url) => ipcRenderer.invoke('tm-fetch', url, false),
+  tmFetch: (url, form) => ipcRenderer.invoke('tm-fetch', url, false, form || null),
   tmFetchImage: (url) => ipcRenderer.invoke('tm-fetch', url, true),
   google: {
     platform: 'windows',
