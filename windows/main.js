@@ -126,7 +126,10 @@ ipcMain.handle('g-signout', async ()=>{ const t=gLoad(); try{ if(t&&t.refresh_to
 ipcMain.handle('g-fetch', async (e, url, opts)=>{
   try{
     const u=new URL(String(url)); if(u.protocol!=='https:'||u.hostname!=='www.googleapis.com') return {ok:false,status:0,error:'İzin verilmeyen adres'};
-    const tok=await gAccessToken(); if(!tok) return {ok:false,status:401,error:'Giriş yapılmamış'};
+    // Oturum yenileme hatası "çevrimdışı" sanılmasın: bağlantı hatası değilse yeniden giriş gerekir (401)
+    let tok=null;
+    try{ tok=await gAccessToken(); }catch(te){ const m=String(te&&te.message||te); return /net::ERR|ENOTFOUND|ECONN|ETIMEDOUT|EAI_AGAIN/i.test(m)?{ok:false,status:0,error:m}:{ok:false,status:401,error:'reauth: '+m}; }
+    if(!tok) return {ok:false,status:401,error:'Giriş yapılmamış'};
     const o=opts||{}; const headers=Object.assign({},o.headers||{},{Authorization:'Bearer '+tok});
     const res=await net.fetch(u.toString(),{method:o.method||'GET',headers,body:o.body});
     return {ok:res.ok,status:res.status,text:await res.text()};

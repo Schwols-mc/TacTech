@@ -5457,7 +5457,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
   // İlk 11: [{pid,x,y}] (eski kayıtlar: diziliş + pid listesi → diziliş noktalarına çevrilir)
   var PORD={GK:0,CB:1,RB:2,LB:3,RWB:4,LWB:5,DM:6,CM:7,AM:8,RW:9,LW:10,ST:11};
   window.mgXiIds=function(m){ return (m.xi||[]).map(function(x){ return typeof x==='string'?x:(x&&x.pid); }).filter(Boolean); };
-  function xiList(m){ var L=m.xi||[]; if(L.some(function(x){ return typeof x==='string'||x==null; })){ var S=slotsOf(FORMATIONS[m.formation]?m.formation:'4-3-3'); return L.map(function(pid,i){ return pid?{pid:pid,x:(S[i]||{x:50}).x,y:(S[i]||{y:50}).y}:null; }).filter(Boolean); } return L.filter(function(x){ return x&&x.pid; }).map(function(x){ return {pid:x.pid,x:x.x,y:x.y}; }); }
+  function xiList(m){ var L=m.xi||[]; if(L.some(function(x){ return typeof x==='string'||x==null; })){ var S=slotsOf(FORMATIONS[m.formation]?m.formation:'4-3-3'); return L.map(function(pid,i){ return pid?{pid:pid,x:(S[i]||{x:50}).x,y:(S[i]||{y:50}).y}:null; }).filter(Boolean); } return L.filter(function(x){ return x&&x.pid; }).map(function(x){ var ok=isFinite(x.x)&&isFinite(x.y)&&x.x!==null&&x.y!==null; return {pid:x.pid,x:ok?+x.x:50,y:ok?+x.y:50}; }); } // bozuk konum (önceki hata) sahanın ortasına
   window.mgXiList=xiList;
   // Etkin kadro: pasifler görünmez; sakat / cezalı zorla kadro dışı; seçilmeyenler kadro dışında mevki sırasıyla
   function eff(m,t){ var P=(t.players||[]).filter(function(p){ return plStatus(p)!=='passive'; }), byId={}; P.forEach(function(p){ byId[p.pid]=p; });
@@ -5524,6 +5524,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
     var fi=xi.findIndex(function(x){ return x.pid===pid; }), from=fi>=0?'xi':bench.indexOf(pid)>=0?'bench':'out';
     var toast=function(t){ if(window.mmToast) mmToast(t); };
     if(to.z==='out'&&from==='out') return;
+    if(to.z==='xi'&&!(to.onPid&&to.onPid!==pid)&&!(isFinite(to.x)&&isFinite(to.y))){ mgRender(); return; } // konum yoksa hiçbir şey yapma
     if(to.z==='xi'){ var cx=Math.max(4,Math.min(96,to.x)), cy=Math.max(3,Math.min(97,to.y)), oi=to.onPid&&to.onPid!==pid?xi.findIndex(function(x){ return x.pid===to.onPid; }):-1;
       if(oi>=0){ var occ=xi[oi];
         if(from==='xi'){ var a=xi[fi]; var tx=a.x, ty=a.y; a.x=occ.x; a.y=occ.y; occ.x=tx; occ.y=ty; }
@@ -5546,7 +5547,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
     try{ src.setPointerCapture(id); }catch(_){}
     var gh=null;
     function over(x,y){ var g=gh; if(g) g.style.display='none'; var el=document.elementFromPoint(x,y); if(g) g.style.display=''; return el; }
-    function tgt(el,x,y){ if(!el) return null; var s=el.closest('.mg-slot'); if(s&&s.dataset.pid) return {z:'xi',onPid:s.dataset.pid,el:s}; var pc=el.closest('#mg-pitch'); if(pc){ var r=pc.getBoundingClientRect(); return {z:'xi',x:(x-r.left)/r.width*100,y:(y-r.top)/r.height*100,el:pc}; } var bi=el.closest('#mg-bench .mg-it'); if(bi) return {z:'bench',before:bi.dataset.pid,el:$('mg-bench')}; var z=el.closest('.mg-drop'); if(z) return {z:z.dataset.zone,el:z}; return null; }
+    function tgt(el,x,y){ if(!el) return null; var s=el.closest('.mg-slot'); if(s&&s.dataset.pid&&s.dataset.pid!==pid) return {z:'xi',onPid:s.dataset.pid,el:s}; var pc=el.closest('#mg-pitch'); if(pc){ var r=pc.getBoundingClientRect(); return {z:'xi',x:(x-r.left)/r.width*100,y:(y-r.top)/r.height*100,el:pc}; } var bi=el.closest('#mg-bench .mg-it'); if(bi) return {z:'bench',before:bi.dataset.pid,el:$('mg-bench')}; var z=el.closest('.mg-drop'); if(z) return {z:z.dataset.zone,el:z}; return null; }
     var lastEl=null;
     function mv(ev){ if(ev.pointerId!==id||!drag) return; if(!drag.moved&&Math.hypot(ev.clientX-p0.x,ev.clientY-p0.y)<8) return;
       if(!drag.moved){ if(forcedOut){ return; } drag.moved=true; var g=document.createElement('div'); g.className='mg-ghost'; g.innerHTML=(src.querySelector('.mg-jw')||src).outerHTML; document.body.appendChild(g); drag.ghost=g; gh=g; src.style.opacity='.4'; }
@@ -8264,7 +8265,7 @@ function tmLoadIntoModal(id,kind){
     Object.keys(M.tomb).forEach(k=>{ if(stGet(k)!=null) rawDel(k); });
     rawSet(META,JSON.stringify(M.meta)); rawSet(TOMB,JSON.stringify(M.tomb)); rawSet(TTOMB,JSON.stringify(M.teamTomb));
   }
-  async function api(url,opts){ const r=await G().fetch(url,opts); if(!r.ok){ const e=new Error(r.status===0?'İnternet bağlantısı yok':(r.status===401||r.status===403?'Google izni yenilenmeli':'Drive hatası ('+r.status+')')); e.status=r.status; throw e; } return r.text; }
+  async function api(url,opts){ const r=await G().fetch(url,opts); if(!r.ok){ const e=new Error(r.status===0?'İnternet bağlantısı yok'+(r.error?' ('+r.error+')':''):(r.status===401||r.status===403?'Google izni yenilenmeli':'Drive hatası ('+r.status+')')); e.status=r.status; throw e; } return r.text; }
   async function findFile(){ const q=encodeURIComponent("name='"+FILE+"'"); const t=await api(API+'/drive/v3/files?spaces=appDataFolder&fields=files(id,modifiedTime)&q='+q); const f=(JSON.parse(t).files||[])[0]; return f?f.id:null; }
   async function syncNow(){
     if(!G()||!state.signedIn) return;
@@ -8297,7 +8298,7 @@ function tmLoadIntoModal(id,kind){
     if(!G()){ box.innerHTML='<span style="font-size:12px;color:#7a9a7c">Google ile giriş Windows ve Android uygulamasında çalışır.</span>'; return; }
     if(!state.signedIn){ box.innerHTML='<button class="tm-btn" onclick="ttGoogleSignIn()">Google ile giriş</button><span style="font-size:12px;color:#7a9a7c">Giriş yapınca bütün kayıtların Google Drive\'ına kaydedilir ve cihazların arasında eşitlenir.</span>'; return; }
     const last=+stGet(LAST)||0; const lt=last?new Date(last).toLocaleString('tr-TR'):'henüz yok';
-    const st={syncing:'↻ Eşitleniyor...',ok:'✓ Eşitlendi',offline:'⚠ Çevrimdışı, internet gelince eşitlenecek',error:'❌ '+(state.msg==='reauth'?'Oturum yenilenemedi. Aşağıdan yeniden giriş yap.':state.msg)}[state.status]||'';
+    const st={syncing:'↻ Eşitleniyor...',ok:'✓ Eşitlendi',offline:'⚠ Çevrimdışı, internet gelince eşitlenecek'+(state.msg&&state.msg!=='reauth'?' ('+state.msg+')':''),error:'❌ '+(state.msg==='reauth'?'Oturum yenilenemedi. Aşağıdan yeniden giriş yap.':state.msg)}[state.status]||'';
     box.innerHTML='<div style="font-size:14px"><b></b><br><span style="font-size:12px;color:#7a9a7c"></span></div><span style="font-size:12px"></span><div style="display:flex;gap:8px;flex-wrap:wrap">'+(state.msg==='reauth'?'<button class="tm-btn" onclick="ttGoogleSignIn()">Yeniden giriş yap</button>':'')+'<button class="tm-btn" onclick="ttSyncNow()">↻ Şimdi eşitle</button><button class="tm-btn" onclick="ttGoogleSignOut()" style="color:#e06060">Çıkış yap</button></div>';
     box.querySelector('b').textContent=(state.user&&state.user.name)||'';
     box.querySelector('div span').textContent=(state.user&&state.user.email)||'';
