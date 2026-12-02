@@ -4864,6 +4864,67 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
 .mm-on .mm-tt{color:#fff}
 .mm-ds{font-size:15px}
 .mm-on .mm-ds{color:#a3c4a6}
+.mm-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px;padding:20px 32px;box-sizing:border-box}
+.mm-panels{flex:1;min-height:0;display:flex;gap:16px}
+.mm-pn{min-width:0;border-radius:20px;background:#182019;border:2px solid #7fff5a;padding:16px 20px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box;color:#c8e6c9;font-family:inherit;text-align:left}
+.mm-pn.mm-pn-btn{cursor:pointer}
+.mm-pn-h{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:28px}
+.mm-pn-k{font-size:12px;font-weight:600;letter-spacing:1.5px;color:#8fb592}
+.mm-pn-open{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#7fff5a;background:none;border:none;font-family:inherit;cursor:pointer;min-height:40px;padding:0 4px}
+.mm-days{font-size:13px;font-weight:600;color:#0e1f10;background:#7fff5a;border-radius:99px;padding:5px 12px;white-space:nowrap}
+.mm-vs{display:flex;align-items:center;justify-content:center;gap:16px;min-width:0}
+.mm-vs-t{display:flex;align-items:center;gap:10px;min-width:0;flex:1}.mm-vs-t:last-child{justify-content:flex-end;text-align:right}
+.mm-vs-t b{font-size:17px;line-height:1.2;color:#fff;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-width:0;overflow-wrap:anywhere}
+.mm-crest{width:42px;height:42px;border-radius:50%;background:#1d2e1f;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;color:#7fff5a}
+.mm-crest img{width:100%;height:100%;object-fit:contain}
+.mm-vs-m{font-size:14px;color:#8fb592;text-align:center;white-space:nowrap}
+.mm-pitch{position:relative;flex:1;min-height:120px;border-radius:14px;background:#2f6b34;border:2px solid #4f8f52;overflow:hidden}
+.mm-pitch i{position:absolute;border:2px solid rgba(255,255,255,.5);pointer-events:none}
+.mm-pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;pointer-events:none}
+.mm-pl span{width:32px;height:32px;border-radius:50%;background:#7fff5a;color:#0e1f10;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:700 13px 'DM Sans',sans-serif}
+.mm-pl.gk span{background:#ffdd57}
+.mm-pl em{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.5);border-radius:4px;padding:1px 5px;white-space:nowrap;max-width:84px;overflow:hidden;text-overflow:ellipsis}
+.mm-pn-f{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:#8fb592}
+.mm-pn-f span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#8fb592;font-size:15px;text-align:center;border-radius:14px;background:#0f1a10;border:1.5px dashed #2a3d2b;padding:16px}
+.mm-cta{min-height:48px;padding:0 20px;border-radius:12px;border:2px dashed #7fff5a;background:#16241a;color:#fff;font:600 15px 'DM Sans',sans-serif;cursor:pointer}
+.mm-wk-nav{display:flex;align-items:center;gap:8px;min-width:0}
+.mm-wk-nav b{font-size:16px;color:#fff;white-space:nowrap}
+.mm-sq{width:40px;height:40px;border-radius:10px;border:1.5px solid #2a3d2b;background:none;color:#c8e6c9;font-size:18px;cursor:pointer;flex:none}
+.mm-week{flex:1;min-height:0;display:flex;gap:6px}
+.mm-day{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;border-radius:12px;background:#0f1a10;border:1.5px solid #2a3d2b;padding:6px;cursor:pointer;font-family:inherit;color:#c8e6c9;text-align:left;overflow:hidden}
+.mm-day.today{background:#14231a;border-color:#7fff5a}
+.mm-dh{border-radius:8px;text-align:center;padding:3px 0}
+.mm-day.today .mm-dh{background:#7fff5a;color:#0e1f10}
+.mm-dh b{display:block;font-size:13px}.mm-dh span{font-size:12px}
+.mm-ev{border-radius:9px;background:#1d2d1f;border:1.5px solid #3d5a40;padding:6px;display:flex;flex-direction:column;gap:1px;cursor:pointer;font-family:inherit;text-align:left;color:#c8e6c9;width:100%;box-sizing:border-box}
+.mm-ev small{font-size:11px;color:#8fb592;line-height:1.25}
+.mm-ev b{font-size:12px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-ev.mt{background:#7fff5a;border-color:#7fff5a;color:#0e1f10}
+.mm-ev.mt small,.mm-ev.mt b{color:#0e1f10}
+.mm-more{font-size:11px;color:#8fb592;text-align:center}
+.mm-legend{display:flex;gap:16px;align-items:center;font-size:12px;color:#8fb592}
+.mm-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.mm-strip{flex:none;display:flex;gap:14px;height:120px;padding:0!important;overflow:visible!important}
+.mm-strip .mm-card{flex:1;min-width:0;flex-direction:row;align-items:center;gap:16px;padding:14px 18px;border-radius:18px}
+.mm-strip .mm-ic{width:76px;height:76px;border-radius:20px;flex:none}
+.mm-strip .mm-ic svg{width:44px;height:44px}
+.mm-strip .mm-tt{margin-top:0;font-size:18px;display:block}
+.mm-strip .mm-ds{font-size:14px;display:block}
+.mm-strip .mm-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.mm-strip .mm-tag{top:10px;right:12px}
+.mm-card.mm-inpanel{display:none!important}
+#screen-menu.mm-personal .mm-teamstrip{display:none!important}
+.mm-dr-add{min-height:48px;border-radius:12px;border:2px dashed #7fff5a;background:#16241a;color:#fff;font:600 15px 'DM Sans',sans-serif;cursor:pointer;flex:none}
+.mm-dr-list{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.mm-dr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;border:1.5px solid #2a3d2b;background:#0f1a10;color:#c8e6c9;text-align:left;font-family:inherit;cursor:pointer;min-height:56px;flex:none}
+.mm-dr canvas{width:56px;height:35px;border-radius:6px;flex:none;background:#1f5f2a}
+.mm-dr b{display:block;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm-dr small{font-size:12px;color:#8fb592}
+.mm-dr .mm-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.mm-board{position:relative;flex:1;min-height:120px;border-radius:14px;overflow:hidden;background:#2f6b34;border:2px solid #4f8f52}
+.mm-board canvas{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:1100px){.mm-body{padding:14px 16px}.mm-strip .mm-ic{width:60px;height:60px}.mm-strip .mm-ds{display:none}.mm-vs-t b{max-width:130px}.mm-pl em{display:none}}
 /* Hesap ve Ayarlar: dokunma alanları en az 48 px */
 #settings-overlay button,#settings-overlay .tm-btn,#settings-overlay .qe-confirm{min-height:48px}
 #settings-overlay label{min-height:48px;box-sizing:border-box}
@@ -4895,11 +4956,13 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
 <div id="mm-teamslot"></div>
 <div class="mm-right">
 <button type="button" class="mm-ib" data-act="saved" title="Kayıtlı Takımlar (rakip ve diğer takımlar)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"></path><path d="M8.5 9l3 6 3-6"></path></svg>Kayıtlı Takımlar</button>
-<button type="button" class="mm-ib mm-gbtn" id="mm-google" onclick="ttAccountClick()">Google ile giriş</button>
+<button type="button" class="mm-ib mm-acc" id="mm-google" onclick="ttAccountClick()" title="Hesap ve Ayarlar" aria-label="Hesap ve Ayarlar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg></button>
 
 </div>
 </header>
-<div class="mm-grid"><button type="button" class="mm-card mm-on" data-go="tahta"><span class="mm-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"></rect><path d="M12 4v16"></path><circle cx="12" cy="12" r="3"></circle><path d="M2 9h3v6H2"></path><path d="M22 9h-3v6h3"></path></svg></span><span class="mm-tt">Taktik Tahtası</span><span class="mm-ds">Diziliş, çizim ve animasyon</span></button><button type="button" class="mm-card mm-on" data-go="antrenman" data-soon="Antrenman Planlayıcı"><span class="mm-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"></rect><path d="M3 9.5h18"></path><path d="M8 2.5v4"></path><path d="M16 2.5v4"></path><path d="M7.5 14h3"></path><path d="M13.5 14h3"></path><path d="M7.5 17.5h3"></path></svg></span><span class="mm-tt">Antrenman Planlayıcı</span><span class="mm-ds">Drill, seans, yoklama</span></button><button type="button" class="mm-card mm-soon" data-soon="Maç Günü" data-teamonly="1"><span class="mm-tag">YAKINDA</span><span class="mm-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2"></path><path d="M10 2.5h4"></path></svg></span><span class="mm-tt">Maç Günü</span><span class="mm-ds">Kadro görseli, olaylar, dakika</span></button><button type="button" class="mm-card mm-soon" data-soon="Rakip ve Scout"><span class="mm-tag">YAKINDA</span><span class="mm-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path><path d="M8.5 11h5"></path></svg></span><span class="mm-tt">Rakip ve Scout</span><span class="mm-ds">Rapor şablonları, PDF</span></button><button type="button" class="mm-card mm-soon" data-soon="Fiziksel Testler" data-teamonly="1"><span class="mm-tag">YAKINDA</span><span class="mm-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3.5l2.5-6 4 12 2.5-6H21"></path></svg></span><span class="mm-tt">Fiziksel Testler</span><span class="mm-ds">Sprint, sıçrama, asimetri</span></button><button type="button" class="mm-card mm-soon" data-soon="Video Analiz"><span class="mm-tag">YAKINDA</span><span class="mm-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="13" height="13" rx="2"></rect><path d="M15.5 10l6-3.5v11l-6-3.5"></path></svg></span><span class="mm-tt">Video Analiz</span><span class="mm-ds">Etiketleme ve klipler</span></button></div>
+<div class="mm-body"><div class="mm-panels" id="mm-panels"></div>
+<div class="mm-grid mm-strip"><button type="button" class="mm-card mm-on mm-teamstrip" data-go="tahta"><span class="mm-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1"></rect><path d="M12 4v16"></path><circle cx="12" cy="12" r="3"></circle><path d="M2 9h3v6H2"></path><path d="M22 9h-3v6h3"></path></svg></span><span class="mm-txt"><span class="mm-tt">Taktik Tahtası</span><span class="mm-ds">Diziliş, çizim ve animasyon</span></span></button><button type="button" class="mm-card mm-on mm-inpanel" data-go="antrenman" data-soon="Antrenman Planlayıcı"><span class="mm-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"></rect><path d="M3 9.5h18"></path><path d="M8 2.5v4"></path><path d="M16 2.5v4"></path><path d="M7.5 14h3"></path><path d="M13.5 14h3"></path><path d="M7.5 17.5h3"></path></svg></span><span class="mm-txt"><span class="mm-tt">Antrenman Planlayıcı</span><span class="mm-ds">Drill, seans, yoklama</span></span></button><button type="button" class="mm-card mm-soon mm-inpanel" data-soon="Maç Günü" data-teamonly="1"><span class="mm-tag">YAKINDA</span><span class="mm-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 2"></path><path d="M10 2.5h4"></path></svg></span><span class="mm-txt"><span class="mm-tt">Maç Günü</span><span class="mm-ds">Kadro görseli, olaylar, dakika</span></span></button><button type="button" class="mm-card mm-soon mm-teamstrip" data-soon="Fiziksel Testler" data-teamonly="1"><span class="mm-tag">YAKINDA</span><span class="mm-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3.5l2.5-6 4 12 2.5-6H21"></path></svg></span><span class="mm-txt"><span class="mm-tt">Fiziksel Testler</span><span class="mm-ds">Sprint, sıçrama, asimetri</span></span></button><button type="button" class="mm-card mm-soon" data-soon="Video Analiz"><span class="mm-tag">YAKINDA</span><span class="mm-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="13" height="13" rx="2"></rect><path d="M15.5 10l6-3.5v11l-6-3.5"></path></svg></span><span class="mm-txt"><span class="mm-tt">Video Analiz</span><span class="mm-ds">Etiketleme ve klipler</span></span></button></div>
+</div>
 </section>
 <!-- ANTRENMAN PLANLAYICI: takvim ekranı -->
 <section id="screen-ap" aria-label="Antrenman Planlayıcı">
@@ -5395,6 +5458,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
   var PORD={GK:0,CB:1,RB:2,LB:3,RWB:4,LWB:5,DM:6,CM:7,AM:8,RW:9,LW:10,ST:11};
   window.mgXiIds=function(m){ return (m.xi||[]).map(function(x){ return typeof x==='string'?x:(x&&x.pid); }).filter(Boolean); };
   function xiList(m){ var L=m.xi||[]; if(L.some(function(x){ return typeof x==='string'||x==null; })){ var S=slotsOf(FORMATIONS[m.formation]?m.formation:'4-3-3'); return L.map(function(pid,i){ return pid?{pid:pid,x:(S[i]||{x:50}).x,y:(S[i]||{y:50}).y}:null; }).filter(Boolean); } return L.filter(function(x){ return x&&x.pid; }).map(function(x){ return {pid:x.pid,x:x.x,y:x.y}; }); }
+  window.mgXiList=xiList;
   // Etkin kadro: pasifler görünmez; sakat / cezalı zorla kadro dışı; seçilmeyenler kadro dışında mevki sırasıyla
   function eff(m,t){ var P=(t.players||[]).filter(function(p){ return plStatus(p)!=='passive'; }), byId={}; P.forEach(function(p){ byId[p.pid]=p; });
     var used={}, xi=[], bench=[], out=[];
@@ -6527,6 +6591,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
   window.mmToast=function(msg){ var t=document.getElementById('mm-toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},1800); };
   window.openScreen=function(name){
     try{
+      if(window.currentScreen==='tahta' && name!=='tahta' && window.boardSaveLast) boardSaveLast(); // tahtanın son hali saklanır
       if(name!=='tahta' && window.drcActive && drcActive() && !window._drcLeaving) drcForceExit();
       var ap=document.getElementById('screen-ap'), kd=document.getElementById('screen-kd'), mg=document.getElementById('screen-mg');
       if(name==='kadro' && !(window.kdOpen && kdOpen())) return;
@@ -6577,6 +6642,8 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
     mmApplyHidden();
     if(window.apMenuCard) apMenuCard();
     if(window.mgMenuCard) mgMenuCard();
+    menu.classList.toggle('mm-personal',personal);
+    try{ if(window.mmRenderPanels) mmRenderPanels(); }catch(e){ console.error(e); }
   }
   // Ayarlardan gizlenen modül kartları (Taktik Tahtası gizlenemez)
   var MM_HID_KEY='tactech_hidden_mods_v1';
@@ -6590,7 +6657,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
     document.querySelectorAll('#screen-menu [data-soon]').forEach(function(c){
       var nm=c.getAttribute('data-soon'), t=c.querySelector('.mm-tt'); var lbl=document.createElement('label'); lbl.className='set-mod';
       var sp=document.createElement('span'); sp.textContent=t?t.textContent:nm; var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=h.indexOf(nm)<0; cb.setAttribute('data-mod',nm);
-      cb.onchange=function(){ var a=mmHidden().filter(function(x){return x!==nm;}); if(!cb.checked) a.push(nm); stSet(MM_HID_KEY,JSON.stringify(a)); mmApplyHidden(); mmToast((t?t.textContent:nm)+(cb.checked?' menüde görünüyor':' menüden gizlendi')); };
+      cb.onchange=function(){ var a=mmHidden().filter(function(x){return x!==nm;}); if(!cb.checked) a.push(nm); stSet(MM_HID_KEY,JSON.stringify(a)); mmApplyHidden(); try{ if(window.mmRenderPanels) mmRenderPanels(); }catch(e){} mmToast((t?t.textContent:nm)+(cb.checked?' menüde görünüyor':' menüden gizlendi')); };
       lbl.appendChild(sp); lbl.appendChild(cb); box.appendChild(lbl);
     });
   }
@@ -8098,6 +8165,24 @@ function tmLoadIntoModal(id,kind){
   };
 })();
 </script>
+<style>
+#tt-login{position:fixed;inset:0;z-index:90000;background:#0f1a10;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#c8e6c9;font-family:'DM Sans',sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+#tt-login.show{display:flex}
+#tt-login svg.lg{width:min(220px,40vw);height:auto}
+#tt-login h1{margin:0;font-family:'Times New Roman',serif;font-size:42px;letter-spacing:1px;color:#fff;font-weight:700}
+#tt-login h1 span{color:#7fff5a}
+#tt-login p{margin:0;max-width:440px;font-size:16px;line-height:1.5;color:#a3c4a6}
+#tt-login-btn{min-height:56px;padding:0 28px;border-radius:14px;border:none;background:#fff;color:#1f1f1f;font:600 17px 'DM Sans',sans-serif;display:flex;align-items:center;gap:12px;cursor:pointer}
+#tt-login-btn:disabled{opacity:.6;cursor:default}
+#tt-login-msg{min-height:22px;font-size:14px;color:#ffdd57}
+</style>
+<div id="tt-login" role="dialog" aria-modal="true" aria-labelledby="tt-login-h">
+  <svg class="lg" viewBox="60 130 390 255" aria-hidden="true"><path fill-rule="evenodd" fill="#639267" d="M162.2 373.8 L159.1 373.5 L156.7 371.2 L152.0 363.0 L133.9 337.5 L132.4 332.2 L133.0 330.2 L134.8 328.7 L148.0 332.1 L150.2 331.3 L151.5 329.0 L152.0 230.2 L153.1 220.8 L158.2 204.0 L166.2 190.5 L171.8 186.0 L178.9 178.0 L183.0 174.5 L197.0 166.7 L212.8 164.3 L220.5 161.8 L240.0 162.0 L249.0 160.7 L250.0 159.2 L249.8 155.8 L245.9 145.0 L247.5 142.0 L249.5 141.6 L259.9 147.5 L279.5 163.3 L284.7 166.5 L285.9 170.0 L285.8 174.0 L284.9 175.8 L255.8 198.0 L249.0 201.2 L246.2 200.6 L245.4 199.0 L249.6 188.2 L250.4 181.5 L249.0 179.5 L227.0 178.8 L210.8 180.6 L203.8 182.9 L193.5 188.4 L179.2 198.9 L174.5 211.7 L170.5 219.5 L169.2 234.2 L169.6 328.8 L171.0 331.2 L174.8 332.5 L179.0 330.0 L185.5 328.2 L188.0 333.5 L187.0 337.5 L182.2 341.8 L180.0 347.9 L173.8 355.5 L164.0 372.2 L162.2 373.8Z"/><path fill-rule="evenodd" fill="#639267" d="M109.8 214.5 L73.8 214.5 L70.8 213.6 L68.3 211.5 L66.6 208.8 L65.7 204.2 L66.2 169.0 L67.5 165.7 L72.8 162.2 L79.8 161.8 L151.8 161.3 L179.4 162.8 L178.5 164.5 L172.5 167.5 L162.0 178.2 L159.2 179.8 L146.5 178.8 L117.0 178.8 L104.8 179.9 L92.0 179.0 L85.2 180.6 L83.5 183.0 L82.0 189.5 L83.8 195.2 L86.0 196.7 L109.0 197.9 L115.0 197.2 L143.8 197.2 L147.7 198.2 L145.5 207.0 L142.5 211.5 L130.8 214.0 L116.0 213.6 L109.8 214.5Z"/><path fill-rule="evenodd" fill="#639267" d="M352.8 375.3 L350.8 375.0 L349.1 373.5 L346.4 368.0 L341.8 361.8 L338.1 353.5 L330.5 345.5 L325.6 337.2 L324.9 332.8 L326.5 327.7 L330.8 328.7 L336.5 331.8 L341.2 331.2 L342.7 329.2 L343.7 319.5 L343.1 309.5 L343.4 238.0 L344.7 232.8 L345.6 221.5 L349.8 212.8 L356.6 205.5 L360.2 203.1 L366.8 199.9 L373.8 198.3 L386.2 197.8 L387.3 198.2 L387.6 199.8 L386.4 206.5 L384.4 212.0 L381.2 214.1 L370.8 215.9 L367.2 217.9 L362.0 226.0 L360.8 231.0 L360.8 320.8 L361.6 329.2 L362.5 330.7 L364.5 331.1 L378.2 328.5 L380.5 330.2 L380.9 332.8 L378.3 338.8 L374.2 343.2 L355.1 373.5 L352.8 375.3Z"/><path fill-rule="evenodd" fill="#639267" d="M330.0 377.0 L312.8 375.8 L308.7 373.8 L307.3 354.5 L308.4 344.2 L310.2 340.8 L313.5 340.4 L315.8 341.9 L320.1 350.2 L324.5 355.5 L328.7 363.8 L334.5 370.7 L335.6 373.5 L335.4 375.0 L330.0 377.0Z"/><path fill-rule="evenodd" fill="#ffffff" d="M324.2 314.0 L321.4 313.8 L309.2 309.2 L307.4 306.2 L307.5 226.5 L307.9 219.0 L310.4 209.0 L314.7 199.2 L321.8 188.2 L332.4 177.5 L345.8 169.0 L356.5 164.5 L366.8 162.2 L405.1 161.0 L405.7 159.2 L404.9 155.2 L399.0 137.8 L399.1 135.8 L400.5 135.6 L441.2 166.4 L445.3 169.8 L445.7 171.8 L400.2 206.9 L399.0 206.1 L399.4 203.0 L405.5 183.5 L405.4 181.0 L403.8 179.9 L373.5 179.8 L362.2 181.7 L348.7 188.0 L342.0 193.2 L336.5 199.1 L332.0 205.3 L329.6 210.2 L326.7 218.8 L325.5 225.5 L325.4 312.0 L324.2 314.0Z"/><path fill-rule="evenodd" fill="#ffffff" d="M314.8 179.8 L299.5 179.5 L299.7 177.5 L306.2 172.7 L307.2 171.0 L306.2 169.2 L298.6 163.2 L298.6 162.0 L333.0 161.4 L335.2 162.1 L334.8 163.8 L324.0 171.6 L316.8 178.8 L314.8 179.8Z"/><path fill-rule="evenodd" fill="#ffffff" d="M190.5 314.1 L188.2 313.8 L187.5 312.0 L187.4 232.2 L188.8 223.0 L195.2 211.0 L199.3 206.2 L205.8 201.4 L210.5 199.3 L218.8 197.3 L232.3 197.0 L233.5 198.2 L233.4 200.5 L228.5 214.1 L217.2 216.4 L212.5 218.7 L208.4 223.5 L206.1 228.2 L205.4 232.8 L205.2 307.2 L203.8 309.2 L190.5 314.1Z"/><path fill-rule="evenodd" fill="#ffffff" d="M296.2 215.0 L255.8 215.0 L253.5 213.8 L269.0 201.0 L275.2 197.1 L302.2 197.1 L303.3 199.2 L300.5 208.2 L298.4 213.8 L296.2 215.0Z"/><path fill-rule="evenodd" fill="#ffffff" d="M203.5 377.8 L177.2 378.0 L175.7 377.5 L175.0 376.2 L201.4 333.8 L204.5 330.7 L205.4 332.5 L205.5 375.2 L204.9 377.0 L203.5 377.8Z"/></svg>
+  <h1 id="tt-login-h"><span>Tac</span>Tech</h1>
+  <p>Devam etmek için Google hesabınla giriş yap. Kayıtların Google Drive'ında saklanır ve cihazların arasında eşitlenir. Giriş bir kez yapılır.</p>
+  <button type="button" id="tt-login-btn" onclick="ttLoginClick()"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google ile giriş</button>
+  <div id="tt-login-msg" role="status"></div>
+</div>
 <!-- GOOGLE İLE GİRİŞ + DRIVE EŞİTLEME -->
 <script>
 // ---- Android: Google girişi (Capacitor SocialLogin eklentisi) ----
@@ -8116,8 +8201,12 @@ function tmLoadIntoModal(id,kind){
     token:async()=>{ try{
         if(tok && Date.now()<tokExp) return {ok:true,token:tok};
         await init();
-        try{ const a=await SL.getAuthorizationCode({provider:'google'}); if(a&&a.accessToken){ tok=a.accessToken; tokExp=Date.now()+50*60*1000; return {ok:true,token:tok}; } }catch(e){}
-        const r=await SL.login({provider:'google',options:{scopes:[DRIVE]}}); keep(r); return tok?{ok:true,token:tok}:{ok:false,error:'Token alınamadı'};
+        const code=async()=>{ try{ const a=await SL.getAuthorizationCode({provider:'google'}); const t=a&&a.accessToken; if(t&&typeof t==='string'){ tok=t; tokExp=Date.now()+50*60*1000; return true; } }catch(e){} return false; };
+        // 1) saklanan oturumdan, 2) oturumu yenileyerek, 3) daha önce izin verilmiş hesapla sessiz giriş. Giriş penceresi kendiliğinden açılmaz.
+        if(await code()) return {ok:true,token:tok};
+        try{ await SL.refresh({provider:'google',options:{scopes:[DRIVE]}}); if(await code()) return {ok:true,token:tok}; }catch(e){}
+        try{ const r=await SL.login({provider:'google',options:{scopes:[DRIVE],style:'bottom',filterByAuthorizedAccounts:true,autoSelectEnabled:true}}); keep(r); if(tok) return {ok:true,token:tok}; }catch(e){}
+        return {ok:false,error:'reauth'};
       }catch(e){ return {ok:false,error:String(e&&e.message||e)}; } },
     signOut:async()=>{ try{ await init(); await SL.logout({provider:'google'}); }catch(e){} tok=null; try{ localStorage.removeItem(UKEY); }catch(e){} return {ok:true}; },
     fetch:async(url,opts)=>{ try{
@@ -8138,7 +8227,7 @@ function tmLoadIntoModal(id,kind){
   const META='tactech_sync_meta', TOMB='tactech_sync_tomb', TTOMB='tactech_sync_teamtomb', LAST='tactech_sync_last';
   const TEAMKEYS=listKeys();
   // Eşitlenmeyen, cihaza özel kayıtlar
-  const syncable=k=>!!k && (k.indexOf('tactech_')===0||k.indexOf('taktik_squad_')===0) && k.indexOf('tactech_sync_')!==0 && k.indexOf('tactech_g_')!==0 && k.indexOf('tactech_mig_')!==0 && k!=='tactech_splash_off' && k!==ACTIVE_TEAM_KEY;
+  const syncable=k=>!!k && (k.indexOf('tactech_')===0||k.indexOf('taktik_squad_')===0) && k.indexOf('tactech_sync_')!==0 && k.indexOf('tactech_g_')!==0 && k.indexOf('tactech_mig_')!==0 && k!=='tactech_splash_off' && k!=='tactech_board_last_v1' && k!==ACTIVE_TEAM_KEY;
   const J=(k,d)=>{ try{ return JSON.parse(stGet(k)||'')||d; }catch(e){ return d; } };
   const rawSet=stSet, rawDel=stDel;
   let state={signedIn:false,user:null,status:'off',msg:''}, timer=null, running=false, again=false;
@@ -8190,7 +8279,7 @@ function tmLoadIntoModal(id,kind){
       await api(API+'/upload/drive/v3/files/'+id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});
       rawSet(LAST,String(Date.now())); setStatus('ok');
       if(window.mmRefresh) mmRefresh();
-    }catch(e){ console.error('Eşitleme:',e); setStatus(e.status===0?'offline':'error',String(e.message||e)); }
+    }catch(e){ console.error('Eşitleme:',e); const re=/reauth|izni yenilenmeli/.test(String(e.message||e)); setStatus((e.status===0||(re&&navigator.onLine===false))?'offline':'error',re?'reauth':String(e.message||e)); }
     finally{ running=false; if(again){ again=false; syncSoon(); } }
   }
   function syncSoon(){ if(!state.signedIn) return; clearTimeout(timer); timer=setTimeout(syncNow,5000); }
@@ -8202,33 +8291,41 @@ function tmLoadIntoModal(id,kind){
       if(state.signedIn){ const ic={syncing:'↻',ok:'✓',offline:'⚠',error:'!'}[state.status]||'✓';
         btn.className='mm-ib mm-acc'; btn.title=(state.user&&state.user.email||'')+' · '+({syncing:'Eşitleniyor',ok:'Drive ile eşitlendi',offline:'Çevrimdışı, internet gelince eşitlenecek',error:'Eşitleme hatası: '+state.msg}[state.status]||'');
         btn.innerHTML='<span class="mm-av">'+initials(state.user)+'</span><span class="mm-badge mm-b-'+state.status+'">'+ic+'</span>'; }
-      else { btn.className='mm-ib mm-gbtn'; btn.title='Google hesabınla giriş yap; verilerin Google Drive\'ında saklanır'; btn.textContent='Google ile giriş'; }
+      else { btn.className='mm-ib mm-acc'; btn.title='Hesap ve Ayarlar'; btn.setAttribute('aria-label','Hesap ve Ayarlar'); btn.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>'; }
     }
     const box=document.getElementById('set-account'); if(!box) return;
     if(!G()){ box.innerHTML='<span style="font-size:12px;color:#7a9a7c">Google ile giriş Windows ve Android uygulamasında çalışır.</span>'; return; }
     if(!state.signedIn){ box.innerHTML='<button class="tm-btn" onclick="ttGoogleSignIn()">Google ile giriş</button><span style="font-size:12px;color:#7a9a7c">Giriş yapınca bütün kayıtların Google Drive\'ına kaydedilir ve cihazların arasında eşitlenir.</span>'; return; }
     const last=+stGet(LAST)||0; const lt=last?new Date(last).toLocaleString('tr-TR'):'henüz yok';
-    const st={syncing:'↻ Eşitleniyor...',ok:'✓ Eşitlendi',offline:'⚠ Çevrimdışı, internet gelince eşitlenecek',error:'❌ '+state.msg}[state.status]||'';
-    box.innerHTML='<div style="font-size:14px"><b></b><br><span style="font-size:12px;color:#7a9a7c"></span></div><span style="font-size:12px"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="tm-btn" onclick="ttSyncNow()">↻ Şimdi eşitle</button><button class="tm-btn" onclick="ttGoogleSignOut()" style="color:#e06060">Çıkış yap</button></div>';
+    const st={syncing:'↻ Eşitleniyor...',ok:'✓ Eşitlendi',offline:'⚠ Çevrimdışı, internet gelince eşitlenecek',error:'❌ '+(state.msg==='reauth'?'Oturum yenilenemedi. Aşağıdan yeniden giriş yap.':state.msg)}[state.status]||'';
+    box.innerHTML='<div style="font-size:14px"><b></b><br><span style="font-size:12px;color:#7a9a7c"></span></div><span style="font-size:12px"></span><div style="display:flex;gap:8px;flex-wrap:wrap">'+(state.msg==='reauth'?'<button class="tm-btn" onclick="ttGoogleSignIn()">Yeniden giriş yap</button>':'')+'<button class="tm-btn" onclick="ttSyncNow()">↻ Şimdi eşitle</button><button class="tm-btn" onclick="ttGoogleSignOut()" style="color:#e06060">Çıkış yap</button></div>';
     box.querySelector('b').textContent=(state.user&&state.user.name)||'';
     box.querySelector('div span').textContent=(state.user&&state.user.email)||'';
     box.children[1].textContent=st+' · Son eşitleme: '+lt;
   }
   window.ttSyncNow=function(){ clearTimeout(timer); syncNow(); };
-  window.ttGoogleSignIn=async function(){
-    if(!G()){ if(window.mmToast) mmToast('Google ile giriş Windows ve Android uygulamasında çalışır'); return; }
-    if(window.mmToast) mmToast(G().platform==='windows'?'Tarayıcıda Google girişi açılıyor...':'Google girişi açılıyor...');
+  window.ttGoogleSignIn=async function(fromLogin){
+    if(!G()){ if(window.mmToast) mmToast('Google ile giriş Windows ve Android uygulamasında çalışır'); return false; }
+    if(!fromLogin&&window.mmToast) mmToast(G().platform==='windows'?'Tarayıcıda Google girişi açılıyor...':'Google girişi açılıyor...');
     const r=await G().signIn();
-    if(!r||!r.ok){ if(window.mmToast) mmToast('Giriş yapılamadı'+(r&&r.error?': '+r.error:'')); return; }
-    state.signedIn=true; state.user=r.user; renderAccount(); if(window.mmAcctRefresh) mmAcctRefresh(); if(window.mmToast) mmToast('Giriş yapıldı: '+(r.user&&r.user.email||'')); syncNow();
+    if(!r||!r.ok){ const t='Giriş yapılamadı'+(r&&r.error?': '+r.error:''); if(fromLogin){ const m=document.getElementById('tt-login-msg'); if(m) m.textContent=t; } else if(window.mmToast) mmToast(t); return false; }
+    state.signedIn=true; state.user=r.user; loginShow(false); renderAccount(); if(window.mmAcctRefresh) mmAcctRefresh(); if(window.mmToast) mmToast('Giriş yapıldı: '+(r.user&&r.user.email||'')); syncNow();
+    return true;
   };
-  window.ttGoogleSignOut=async function(){ if(G()) await G().signOut(); state.signedIn=false; state.user=null; state.status='off'; renderAccount(); if(window.mmAcctRefresh) mmAcctRefresh(); if(window.mmToast) mmToast('Çıkış yapıldı. Kayıtların bu cihazda duruyor.'); };
+  window.ttGoogleSignOut=async function(){ if(G()) await G().signOut(); state.signedIn=false; state.user=null; state.status='off'; renderAccount(); if(window.mmAcctRefresh) mmAcctRefresh(); if(window.closeSettings) closeSettings(); loginShow(true); if(window.mmToast) mmToast('Çıkış yapıldı. Kayıtların bu cihazda duruyor.'); };
   window.ttAccountClick=function(){ openSettings(); }; // hesap ve ayarlar tek pencerede
   window.ttAccountRender=function(){ renderAccount(); if(window.mmAcctRefresh) mmAcctRefresh(); };
+  // Giriş zorunlu (Windows ve Android uygulaması): oturum yoksa giriş ekranı; tarayıcı sürümü girişsiz açılır
+  function loginShow(on,msg){ const L=document.getElementById('tt-login'); if(!L) return; L.classList.toggle('show',!!on); const m=document.getElementById('tt-login-msg'); if(m) m.textContent=msg||''; const b=document.getElementById('tt-login-btn'); if(b) b.disabled=false; }
+  window.ttLoginShown=function(){ const L=document.getElementById('tt-login'); return !!(L&&L.classList.contains('show')); };
+  window.ttLoginClick=async function(){ const b=document.getElementById('tt-login-btn'); if(b) b.disabled=true; const m=document.getElementById('tt-login-msg'); if(m) m.textContent=G()&&G().platform==='windows'?'Tarayıcıda Google girişi açılıyor...':'Google girişi açılıyor...';
+    const ok=await window.ttGoogleSignIn(true); if(!ok){ if(b) b.disabled=false; } };
   window.addEventListener('load',async function(){
     renderAccount();
     if(!G()) return;
-    try{ const s=await G().status(); if(s&&s.signedIn){ state.signedIn=true; state.user=s.user; renderAccount(); setTimeout(syncNow,3000); } }catch(e){}
+    let s=null; try{ s=await G().status(); }catch(e){}
+    if(s&&s.signedIn){ state.signedIn=true; state.user=s.user; renderAccount(); if(window.mmAcctRefresh) mmAcctRefresh(); setTimeout(syncNow,3000); }
+    else loginShow(true);
   });
   window.addEventListener('online',()=>{ if(state.signedIn) syncSoon(); });
 })();
@@ -8263,5 +8360,201 @@ function tmLoadIntoModal(id,kind){
   <div class="pm-sec" id="pm-ruler"><span class="pm-l">Saydamlık <b id="pm-rla-v"></b></span><input type="range" id="pm-rla" min="0" max="100" step="5" oninput="pathMenuSet('la',this.value/100)"><span class="pm-hint">%0'da çizgi görünmez, yalnızca mesafe yazısı kalır.</span></div>
   <div class="ctx-item del" onclick="pathMenuDelete()">🗑️ Sil</div>
 </div>
+
+<!-- ANA MENÜ PANELLERİ: takım modunda Maç Günü + haftalık antrenman, kişisel modda tahta + driller -->
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var GN=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'], AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  var wkOff=0, lastTeam=null;
+  function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function toMin(t){ var m=/^(\d{1,2}):(\d{2})$/.exec(t||''); return m?(+m[1])*60+(+m[2]):null; }
+  function hidden(name){ var c=document.querySelector('#screen-menu [data-soon="'+name+'"]'); return !!(c&&c.classList.contains('mm-hidden')); }
+  var ARROW='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>';
+  var SHIELD='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"></path><path d="M8.5 9l3 6 3-6"></path></svg>';
+  function head(k,onOpen,extra,goAttr){
+    var h=el('div','mm-pn-h'); var l=el('span',null); l.style.cssText='display:flex;align-items:center;gap:12px;min-width:0'; l.appendChild(el('span','mm-pn-k',k)); h.appendChild(l);
+    var r=el('span',null); r.style.cssText='display:flex;align-items:center;gap:10px'; if(extra) r.appendChild(extra);
+    var o=el('button','mm-pn-open'); o.type='button'; o.innerHTML='Aç'+ARROW; o.setAttribute('aria-label',k.split(' ·')[0]+' aç');
+    if(goAttr) o.setAttribute('data-go',goAttr); // menünün ortak tıklama işleyicisi açar
+    else if(onOpen) o.onclick=function(e){ e.stopPropagation(); onOpen(); };
+    r.appendChild(o); h.appendChild(r); return h; }
+  function crest(logo){ var c=el('span','mm-crest'); if(logo){ var im=el('img'); im.src=logo; im.alt=''; c.appendChild(im); } else c.innerHTML=SHIELD; return c; }
+  function pitchLines(box){
+    ['left:50%;top:0;bottom:0;border-width:0 0 0 2px','left:50%;top:50%;width:70px;height:70px;transform:translate(-50%,-50%);border-radius:50%','left:-2px;top:22%;width:14%;height:56%;border-left:none','right:-2px;top:22%;width:14%;height:56%;border-right:none']
+      .forEach(function(css){ var i=el('i'); i.style.cssText=css; box.appendChild(i); }); }
+  function shortName(n){ n=String(n||'').trim(); var p=n.split(/\s+/); return p.length>1?p[p.length-1]:n; }
+  function onKey(node,fn){ node.onkeydown=function(e){ if(e.target!==node) return; if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fn(); } }; }
+
+  // ---- Maç Günü paneli: sıradaki maç ve seçilen 11 ----
+  function nextMatch(t){
+    if(!window.mgMatches) return null;
+    var cs=(window.teamCurSeason&&teamCurSeason(t))||null, L=mgMatches(t.id,cs&&cs.id), k=ymd(new Date());
+    return L.find(function(m){ return m.date>k||(m.date===k&&!(window.mgPlayed&&mgPlayed(m))); })||null; }
+  function matchPanel(t){
+    var m=nextMatch(t), P=el('div','mm-pn mm-pn-btn'); P.id='mm-p-match'; P.style.flex='1'; P.setAttribute('role','button'); P.tabIndex=0; P.setAttribute('aria-label','Maç Günü\'nü aç');
+    var go=function(){ openScreen('mac'); if(m&&window.mgSelect) mgSelect(m.id); };
+    P.onclick=go; onKey(P,go);
+    var badge=null;
+    if(m){ var a=new Date(), p=m.date.split('-'), d=new Date(+p[0],+p[1]-1,+p[2]); var n=Math.round((d-new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+      badge=el('span','mm-days',n<=0?'Bugün':n===1?'Yarın':n+' gün kaldı'); }
+    P.appendChild(head('MAÇ GÜNÜ · SIRADAKİ MAÇ',go,badge));
+    if(!m){ var e=el('div','mm-empty'); e.appendChild(el('span',null,'Yaklaşan maç yok.')); var b=el('button','mm-cta','+ Maç ekle'); b.type='button'; e.appendChild(b); P.appendChild(e); return P; }
+    var opp=(m.oppId&&window.teamFind)?teamFind(m.oppId,'saved'):null;
+    var vs=el('div','mm-vs'), A=el('span','mm-vs-t'); A.appendChild(crest(t.logo)); A.appendChild(el('b',null,t.name||'Takımım'));
+    var q=m.date.split('-'), dd=new Date(+q[0],+q[1]-1,+q[2]), mid=el('span','mm-vs-m');
+    mid.appendChild(document.createTextNode(['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][dd.getDay()]+' '+dd.getDate()+' '+AY[dd.getMonth()]+(m.time?' · '+m.time:'')));
+    mid.appendChild(el('br')); mid.appendChild(document.createTextNode(m.home===false?'Deplasman':'İç saha'));
+    var B=el('span','mm-vs-t'); B.appendChild(el('b',null,m.opp||'Rakip')); B.appendChild(crest(opp&&opp.logo));
+    vs.appendChild(A); vs.appendChild(mid); vs.appendChild(B); P.appendChild(vs);
+    var xi=(window.mgXiList?mgXiList(m):[]).filter(function(x){ return x&&x.pid; });
+    if(!xi.length){ var e2=el('div','mm-empty'); e2.appendChild(el('span',null,'Bu maç için ilk 11 henüz seçilmedi.')); var b2=el('button','mm-cta','Kadroyu belirle'); b2.type='button'; e2.appendChild(b2); P.appendChild(e2); }
+    else { var pt=el('div','mm-pitch'); pitchLines(pt);
+      // Maç Günü'ndeki dikey saha (kaleci altta) yatay çevrilir: kaleci solda
+      xi.forEach(function(x){ var pl=window.teamPlayer?teamPlayer(t,x.pid):null; if(!pl) return; var d=el('div','mm-pl'+(pl.pos==='GK'?' gk':''));
+        d.style.left=Math.max(5,Math.min(95,100-(+x.y||50)))+'%'; d.style.top=Math.max(8,Math.min(92,(+x.x||50)))+'%';
+        d.appendChild(el('span',null,(pl.num!=null&&pl.num!=='')?String(pl.num):'•')); d.appendChild(el('em',null,shortName(pl.name))); pt.appendChild(d); });
+      P.appendChild(pt); }
+    var f=el('div','mm-pn-f'); f.appendChild(el('span',null,xi.length?'Maç Günü\'nde seçilen '+xi.length+' oyuncu':'')); f.appendChild(el('span',null,m.venue?'📍 '+m.venue:'')); P.appendChild(f);
+    return P;
+  }
+
+  // ---- Antrenman paneli: haftalık takvim ----
+  function weekPanel(){
+    var P=el('div','mm-pn'); P.id='mm-p-week'; P.style.flex='1.15';
+    P.appendChild(head('ANTRENMAN PLANLAYICI',null,null,'antrenman'));
+    var t0=new Date(); t0=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate());
+    var mon=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-((t0.getDay()+6)%7)+wkOff*7), days=[];
+    for(var i=0;i<7;i++) days.push(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i));
+    var nav=el('div','mm-wk-nav');
+    var pv=el('button','mm-sq','‹'); pv.type='button'; pv.setAttribute('aria-label','Önceki hafta'); pv.onclick=function(){ wkOff--; render(); };
+    var nx=el('button','mm-sq','›'); nx.type='button'; nx.setAttribute('aria-label','Sonraki hafta'); nx.onclick=function(){ wkOff++; render(); };
+    var e6=days[6], rng=days[0].getMonth()===e6.getMonth()?days[0].getDate()+'–'+e6.getDate()+' '+AY[e6.getMonth()]:days[0].getDate()+' '+AY[days[0].getMonth()]+' – '+e6.getDate()+' '+AY[e6.getMonth()];
+    nav.appendChild(pv); nav.appendChild(el('b',null,rng)); nav.appendChild(nx);
+    if(wkOff!==0){ var tb=el('button','mm-pn-open','Bu hafta'); tb.type='button'; tb.onclick=function(){ wkOff=0; render(); }; nav.appendChild(tb); }
+    P.appendChild(nav);
+    var W=el('div','mm-week'), tk=ymd(t0);
+    days.forEach(function(d,i){
+      var k=ymd(d), c=el('div','mm-day'+(k===tk?' today':'')); c.setAttribute('role','button'); c.tabIndex=0; c.dataset.date=k;
+      c.setAttribute('aria-label',d.getDate()+' '+AY[d.getMonth()]+': antrenmanı aç ya da ekle');
+      var h=el('div','mm-dh'); h.appendChild(el('b',null,GN[i])); h.appendChild(el('span',null,String(d.getDate()))); c.appendChild(h);
+      var openDay=function(){ openScreen('antrenman'); if(window.dpOpen) dpOpen(k); };
+      c.onclick=openDay; onKey(c,openDay);
+      var ev=[];
+      (window.mgOnDay?mgOnDay(k):[]).forEach(function(m){ ev.push({t:toMin(m.time)||0,m:m}); });
+      (window.sesOnDay?sesOnDay(k):[]).forEach(function(s){ ev.push({t:toMin(s.start)||0,s:s}); });
+      ev.sort(function(a,b){ return a.t-b.t; });
+      ev.slice(0,3).forEach(function(x){
+        var b=el('button','mm-ev'+(x.m?' mt':'')); b.type='button';
+        if(x.m){ b.appendChild(el('small',null,'⚽ MAÇ · '+(x.m.time||''))); b.appendChild(el('b',null,'vs '+(x.m.opp||'Rakip')));
+          b.onclick=function(e){ e.stopPropagation(); openScreen('mac'); if(window.mgSelect) mgSelect(x.m.id); }; }
+        else { var s=x.s, dur=(toMin(s.end)||0)-(toMin(s.start)||0); b.appendChild(el('small',null,(s.start||'')+(dur>0?' · '+dur+' dk':'')));
+          var tg=(window.sesTags?sesTags(s):[])[0], T=(window.DRILL_TAGS||{})[tg]; b.appendChild(el('b',null,T?T.n.replace(' antrenman',''):'Antrenman')); if(T) b.style.borderLeft='4px solid '+T.c;
+          b.onclick=function(e){ e.stopPropagation(); openScreen('antrenman'); if(window.dpOpen) dpOpen(k,{sesId:s.id}); }; }
+        c.appendChild(b); });
+      if(ev.length>3) c.appendChild(el('div','mm-more','+'+(ev.length-3)));
+      W.appendChild(c); });
+    P.appendChild(W);
+    var lg=el('div','mm-legend'); lg.innerHTML='<span><i style="background:#7fff5a"></i>Maç günü</span><span><i style="background:#1d2d1f;border:1.5px solid #3d5a40"></i>Antrenman</span><span style="margin-left:auto">Bir güne dokun → antrenmanı aç / ekle</span>';
+    P.appendChild(lg);
+    return P;
+  }
+
+  // ---- Kişisel mod: tahta önizlemesi ve driller ----
+  function boardPanel(){
+    var P=el('div','mm-pn mm-pn-btn'); P.id='mm-p-board'; P.style.flex='3'; P.setAttribute('role','button'); P.tabIndex=0; P.setAttribute('aria-label','Taktik Tahtası\'nı aç');
+    P.setAttribute('data-go','tahta'); onKey(P,function(){ openScreen('tahta'); });
+    P.appendChild(head('TAKTİK TAHTASI',null,null,null));
+    var bx=el('div','mm-board'); bx.id='mm-board'; P.appendChild(bx);
+    P.appendChild(el('div','mm-pn-f','Tahtada en son ne bırakıldıysa burada görünür'));
+    setTimeout(function(){ try{ if(window.mmBoardPreview) mmBoardPreview(bx); }catch(e){ console.error(e); } },0);
+    return P;
+  }
+  function drillsPanel(){
+    var P=el('div','mm-pn'); P.id='mm-p-drills'; P.style.flex='1'; P.style.padding='16px';
+    P.appendChild(head('DRİLLERİM',null,null,'antrenman'));
+    var add=el('button','mm-dr-add','+ Drill ekle'); add.type='button'; add.onclick=function(){ openScreen('antrenman'); if(window.drcNew) drcNew(null); }; P.appendChild(add);
+    var L=el('div','mm-dr-list');
+    var D=(window.drDrills?drDrills():[]).slice().sort(function(a,b){ return (b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0); });
+    if(!D.length) L.appendChild(el('div','mm-empty','Henüz drill yok.'));
+    D.slice(0,30).forEach(function(d){
+      var b=el('button','mm-dr'); b.type='button';
+      var cv=el('canvas'); cv.width=160; cv.height=100; try{ if(window.drDrawThumb) drDrawThumb(cv,d); }catch(e){} b.appendChild(cv);
+      var tx=el('span',null); tx.style.minWidth='0'; tx.appendChild(el('b',null,d.name||'Adsız drill'));
+      var sm=el('small'), T=(window.DRILL_TAGS||{})[d.tag];
+      if(T){ var dot=el('span','mm-dot'); dot.style.background=T.c; sm.appendChild(dot); sm.appendChild(document.createTextNode(T.n.replace(' antrenman',''))); } else sm.textContent='Etiketsiz';
+      tx.appendChild(sm); b.appendChild(tx);
+      b.onclick=function(){ openScreen('antrenman'); if(window.drEditDrill) drEditDrill(d.id); };
+      L.appendChild(b); });
+    P.appendChild(L); return P;
+  }
+
+  function render(){
+    var box=$('mm-panels'); if(!box) return; box.innerHTML='';
+    var t=(typeof teamActive==='function'&&teamActive())||null;
+    if((t&&t.id)!==lastTeam){ wkOff=0; lastTeam=t&&t.id; }
+    if(t){ var a=!hidden('Maç Günü'), b=!hidden('Antrenman Planlayıcı');
+      if(a) box.appendChild(matchPanel(t)); if(b) box.appendChild(weekPanel());
+      box.style.display=(a||b)?'':'none'; }
+    else { box.style.display=''; box.appendChild(boardPanel()); if(!hidden('Antrenman Planlayıcı')) box.appendChild(drillsPanel()); }
+  }
+  window.mmRenderPanels=render;
+})();
+</script>
+
+<!-- TAHTANIN SON HALİ: tahtadan çıkınca cihazda saklanır, açılışta geri gelir; menüde önizlemesi gösterilir -->
+<script>
+(function(){
+  var KEY='tactech_board_last_v1';
+  function inDrill(){ try{ return !!(window.drcActive&&drcActive()); }catch(e){ return false; } }
+  function hasContent(){ return players.length||equip.length||allPaths.length||ball||links.length; }
+  // Tahta durumunu kaydet (drill oluşturucuda değilken, tam sahada)
+  window.boardSaveLast=function(){
+    try{
+      if(inDrill()||pitchMode!=='full'||!pitchW||!pitchH) return;
+      if(!hasContent()){ stDel(KEY); return; }
+      var W=pitchW,H=pitchH, n=function(p){ return p?{x:p.x/W,y:p.y/H}:p; };
+      var paths=allPaths.map(function(p){ var o=JSON.parse(JSON.stringify(p)); if(o.from) o.from=n(o.from); if(o.to) o.to=n(o.to); if(Array.isArray(o.points)) o.points=o.points.map(n); return o; });
+      var d={v:1,players:players.map(function(p){ var o=Object.assign({},p); delete o._dropAnim; return o; }),ball:ball?Object.assign({},ball):null,
+        equip:equip.map(function(it){ return Object.assign({},it); }),links:JSON.parse(JSON.stringify(links)),swapped:!!goalsSwapped,tc:JSON.parse(JSON.stringify(TC)),paths:paths};
+      stSet(KEY,JSON.stringify(d));
+    }catch(e){ console.error('Tahta kaydedilemedi',e); }
+  };
+  // Açılışta: tahta boşsa son hali geri yükle
+  function restore(){
+    try{
+      if(hasContent()||inDrill()) return;
+      var d=JSON.parse(stGet(KEY)||'null'); if(!d||!Array.isArray(d.players)) return;
+      if(!pitchW||!pitchH) resizePitch();
+      var W=pitchW,H=pitchH, dn=function(p){ return p?{x:p.x*W,y:p.y*H}:p; };
+      if(d.tc){ ['home','away'].forEach(function(sd){ if(d.tc[sd]){ TC[sd]=d.tc[sd]; updateBadge(sd); renderBench(sd); } }); }
+      players=d.players; ball=d.ball||null;
+      equip=(d.equip||[]).filter(function(it){ return EQ_TYPES[it.type]; }); eqSel=null;
+      equip.forEach(function(it){ var k=+String(it.id).slice(1); if(k>=_eqSeq) _eqSeq=k+1; });
+      links=Array.isArray(d.links)?d.links:[]; goalsSwapped=!!d.swapped;
+      allPaths=(d.paths||[]).map(function(o){ if(o.from) o.from=dn(o.from); if(o.to) o.to=dn(o.to); if(Array.isArray(o.points)) o.points=o.points.map(dn); return o; });
+      redrawCanvas(); renderPlayers(); updateStatus();
+    }catch(e){ console.error('Tahta geri yüklenemedi',e); }
+  }
+  // Menüdeki önizleme: PNG çıktısıyla aynı sahne çizicisi
+  window.mmBoardPreview=async function(box){
+    if(!box||!box.isConnected) return;
+    var bw=box.clientWidth, bh=box.clientHeight; if(!bw||!bh||!pitchW||!pitchH) return;
+    if(!hasContent()){ return; }
+    var k=Math.min(bw/pitchW,bh/pitchH), w=Math.round(pitchW), h=Math.round(pitchH);
+    var assets=await loadSceneAssets(1); if(!box.isConnected) return;
+    var cv=document.createElement('canvas'), dpr=Math.min(2,window.devicePixelRatio||1);
+    cv.width=Math.round(w*k*dpr); cv.height=Math.round(h*k*dpr);
+    cv.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:'+Math.round(w*k)+'px;height:'+Math.round(h*k)+'px';
+    var ctx=cv.getContext('2d'); ctx.scale(k*dpr,k*dpr); renderScene(ctx,w,h,assets);
+    box.innerHTML=''; box.appendChild(cv);
+  };
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'&&window.currentScreen==='tahta') boardSaveLast(); });
+  window.addEventListener('pagehide',function(){ if(window.currentScreen==='tahta') boardSaveLast(); });
+  window.addEventListener('beforeunload',function(){ if(window.currentScreen==='tahta') boardSaveLast(); });
+  if(document.readyState==='complete') setTimeout(restore,0); else window.addEventListener('load',function(){ setTimeout(restore,0); });
+})();
+</script>
 </body>
 </html>
