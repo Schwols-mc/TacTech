@@ -29,10 +29,13 @@ public class TmWebPlugin extends Plugin {
     private int seq = 0;
     private static final long TIMEOUT_MS = 25000, POLL_MS = 700;
     // Sayfa hazır mı: Transfermarkt içeriği (oyuncu/kulüp bağlantısı, tablo, profil başlığı) ya da arama sonucu yoksa bile arama kutusu
-    private static final String READY_JS =
-        "(function(){try{if(document.readyState!=='complete')return '';" +
-        "var ok=document.querySelector('a[href*=\"/profil/spieler/\"],a[href*=\"/startseite/verein/\"],table.items,.data-header,.info-table,.vereinsfarbe,form[action*=\"schnellsuche\"]');" +
-        "return ok?document.documentElement.outerHTML:'';}catch(e){return '';}})()";
+    // Sayfa hazır mı: istenen adres yüklendi ve Transfermarkt / TFF içeriği göründü (önceki sayfa yanlışlıkla okunmasın)
+    private static String readyJs(String target) {
+        return "(function(){try{if(document.readyState!=='complete')return '';" +
+            "if(window.__ttOld)return '';" +
+            "var ok=document.querySelector('a[href*=\"/profil/spieler/\"],a[href*=\"/startseite/verein/\"],table.items,.data-header,.info-table,.vereinsfarbe,form[action*=\"schnellsuche\"],.fiksturListesiTable,span[id$=\"lblTarih\"],a[href*=\"kulupI\"],a[href*=\"kulupi\"]');" +
+            "return ok?document.documentElement.outerHTML:'';}catch(e){return '';}})()";
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     private void ensureWeb() {
@@ -58,13 +61,17 @@ public class TmWebPlugin extends Plugin {
     @PluginMethod
     public void fetch(PluginCall call) {
         final String url = call.getString("url");
-        if (url == null || !url.startsWith("https://www.transfermarkt.com.tr/")) { call.reject("İzin verilmeyen adres"); return; }
+        if (url == null || !(url.startsWith("https://www.transfermarkt.com.tr/") || url.startsWith("https://www.tff.org/"))) { call.reject("İzin verilmeyen adres"); return; }
         ui.post(() -> {
             try {
                 ensureWeb();
                 if (cur != null) { JSObject r = new JSObject(); r.put("ok", false); r.put("error", "iptal"); cur.resolve(r); }
                 cur = call; curUrl = url; started = System.currentTimeMillis(); final int my = ++seq;
-                web.loadUrl(url);
+                // Eski sayfayı işaretle: yeni sayfa yüklenene kadar eski içerik okunmaz
+                final boolean[] loaded = {false};
+                Runnable go = () -> { if (my == seq && !loaded[0]) { loaded[0] = true; web.loadUrl(url); } };
+                web.evaluateJavascript("window.__ttOld=1", v0 -> go.run());
+                ui.postDelayed(go, 1000); // işaretleme yanıt vermezse yine de yükle
                 ui.postDelayed(() -> poll(my), POLL_MS);
             } catch (Exception e) { finish(false, "", String.valueOf(e.getMessage())); }
         });
@@ -72,7 +79,7 @@ public class TmWebPlugin extends Plugin {
 
     private void poll(final int my) {
         if (my != seq || cur == null) return;
-        web.evaluateJavascript(READY_JS, v -> {
+        web.evaluateJavascript(readyJs(curUrl), v -> {
             if (my != seq || cur == null) return;
             String html = decode(v);
             if (html.length() > 0) { finish(true, html, null); return; }

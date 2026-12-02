@@ -36,7 +36,9 @@ async function tmFetchOnce(url, binary) {
 // Transfermarkt doğrudan isteklere bot kontrol sayfası gönderiyor: sayfalar gizli, gerçek bir tarayıcı penceresinde açılır,
 // doğrulama kendiliğinden geçer ve hazır sayfanın HTML'i döndürülür. Resimler eskisi gibi doğrudan indirilir.
 let tmWin = null, mainWin = null;
-const TM_READY_JS = "(function(){try{if(document.readyState!=='complete')return '';var ok=document.querySelector('a[href*=\"/profil/spieler/\"],a[href*=\"/startseite/verein/\"],table.items,.data-header,.info-table,.vereinsfarbe,form[action*=\"schnellsuche\"]');return ok?document.documentElement.outerHTML:'';}catch(e){return '';}})()";
+function tmReadyJs(target) {
+  return "(function(){try{if(document.readyState!=='complete')return '';if(window.__ttOld)return '';var ok=document.querySelector('a[href*=\"/profil/spieler/\"],a[href*=\"/startseite/verein/\"],table.items,.data-header,.info-table,.vereinsfarbe,form[action*=\"schnellsuche\"],.fiksturListesiTable,span[id$=\"lblTarih\"],a[href*=\"kulupI\"],a[href*=\"kulupi\"]');return ok?document.documentElement.outerHTML:'';}catch(e){return '';}})()";
+}
 function tmWindow() {
   if (tmWin && !tmWin.isDestroyed()) return tmWin;
   tmWin = new BrowserWindow({ show: false, width: 1280, height: 900, webPreferences: { partition: 'persist:tm', javascript: true, images: false, contextIsolation: true, nodeIntegration: false, sandbox: true } });
@@ -49,14 +51,16 @@ function tmWindow() {
 async function tmFetchPage(url) {
   let u;
   try { u = new URL(url); } catch (e) { return { ok: false, error: 'Geçersiz adres' }; }
-  if (u.protocol !== 'https:' || u.hostname !== 'www.transfermarkt.com.tr') return { ok: false, error: 'İzin verilmeyen adres' };
+  if (u.protocol !== 'https:' || ['www.transfermarkt.com.tr','www.tff.org'].indexOf(u.hostname) < 0) return { ok: false, error: 'İzin verilmeyen adres' };
   const w = tmWindow();
+  // Eski sayfayı işaretle: yeni sayfa yüklenene kadar eski içerik okunmaz
+  if (w.webContents.getURL()) { try { await Promise.race([w.webContents.executeJavaScript('window.__ttOld=1', true), new Promise(r => setTimeout(r, 1500))]); } catch (e) {} }
   try { w.webContents.loadURL(url).catch(() => {}); } catch (e) {}
   const t0 = Date.now();
   while (Date.now() - t0 < 25000) {
     await new Promise(r => setTimeout(r, 700));
     if (w.isDestroyed()) return { ok: false, error: 'Pencere kapandı' };
-    try { const html = await w.webContents.executeJavaScript(TM_READY_JS, true); if (html) return { ok: true, status: 200, text: html }; } catch (e) {}
+    try { const html = await w.webContents.executeJavaScript(tmReadyJs(url), true); if (html) return { ok: true, status: 200, text: html }; } catch (e) {}
   }
   try { const html = await w.webContents.executeJavaScript("document.documentElement?document.documentElement.outerHTML:''", true); if (html) return { ok: true, status: 200, text: html }; } catch (e) {}
   return { ok: false, error: 'Sayfa yüklenemedi' };
