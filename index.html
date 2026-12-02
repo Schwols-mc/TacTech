@@ -2202,8 +2202,17 @@ function rowsToPlayers(rows){
 // Transfermarkt'tan gelen ek bilgiler (doğum tarihi, boy, ayak, uyruk, fotoğraf, mevki haritası): kadro penceresinden takım kaydedilince kullanılır
 const _TM_EXTRA_KEYS=['dob','height','nat','foot','photo','tmId','source','posSkill'];
 let _tmExtraByName={};
+// Transfermarkt ek bilgileri (doğum tarihi, boy, uyruk, ayak) oyuncu adına göre kalıcı saklanır: takım kaydedilmese de tahtadan açılan profilde görünür
+const TM_EX_KEY='tactech_tmExtra_v1', _TM_EX_SAVE=['dob','height','nat','foot','tmId'];
+let _tmExAll=null;
+function tmExtraAll(){ if(!_tmExAll){ try{ _tmExAll=JSON.parse(stGet(TM_EX_KEY)||'{}')||{}; }catch(e){ _tmExAll={}; } } return _tmExAll; }
+function tmExtraSave(list){ try{ const m=tmExtraAll(); let ch=false; (list||[]).forEach(p=>{ const k=_altKey(p&&p.name); if(!k) return; const e={}; _TM_EX_SAVE.forEach(f=>{ if(p[f]!=null&&p[f]!=='') e[f]=p[f]; }); if(!Object.keys(e).length) return; e.t=Date.now(); m[k]=e; ch=true; });
+    if(!ch) return; const ks=Object.keys(m); if(ks.length>800) ks.sort((a,b)=>(m[a].t||0)-(m[b].t||0)).slice(0,ks.length-800).forEach(k=>delete m[k]); stSet(TM_EX_KEY,JSON.stringify(m)); }catch(e){} }
+function tmExtraGet(name){ const k=_altKey(name); const e=Object.assign({},(k&&tmExtraAll()[k])||{}); delete e.t; const mem=_tmExtraByName[String(name||'').trim().toLowerCase()]; if(mem&&mem.photo) e.photo=mem.photo; if(Object.keys(e).length) e.source='tm'; return e; }
+window.tmExtraGet=tmExtraGet;
 function importPlayerList(list, teamName, source, style){
   _tmExtraByName={}; (list||[]).forEach(p=>{ const e={}; _TM_EXTRA_KEYS.forEach(k=>{ if(p[k]!=null&&p[k]!=='') e[k]=p[k]; }); if(Object.keys(e).length&&p.name) _tmExtraByName[String(p.name).trim().toLowerCase()]=e; });
+  tmExtraSave(list);
   if(!list.length){ impMsg('❌ Oyuncu bulunamadı. Sütunları kontrol et: No | İsim Soyisim | Mevki','#e84040'); return; }
   if(teamName && !document.getElementById('modal-team-name').value.trim())
     document.getElementById('modal-team-name').value=teamName;
@@ -6211,7 +6220,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
       for(var i=0;i<cands.length;i++){ var T=cands[i][1], L=(T.players||[]).concat(T.left||[]);
         var q=L.find(function(x){ return b.name&&norm(x.name)===norm(b.name); })||(!b.name&&L.find(function(x){ return b.num&&+x.num===+b.num; }));
         if(q) return {kind:cands[i][0],teamId:T.id,pid:q.pid,p:q,team:T,full:cands[i][0]==='own'&&!!act&&act.id===T.id&&!teamIsPersonal()}; }
-      return {kind:'board',p:{num:b.num,name:b.name,pos:b.pos,pos2:b.pos2},team:{name:ref.teamName||''},full:false}; }
+      return {kind:'board',p:Object.assign((window.tmExtraGet&&b.name)?tmExtraGet(b.name):{},{num:b.num,name:b.name,pos:b.pos,pos2:b.pos2}),team:{name:ref.teamName||''},full:false}; }
     return null;
   }
   window.pfOpen=function(ref){ var r=resolve(ref); if(!r){ if(window.mmToast) mmToast('Oyuncu bulunamadı'); return false; } cur=r; tab='sezon'; $('screen-pf').classList.add('show'); render(); return true; };

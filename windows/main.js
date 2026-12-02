@@ -33,8 +33,36 @@ async function tmFetchOnce(url, binary) {
   }
   return { ok: true, status: res.status, text: await res.text() };
 }
+// Transfermarkt doğrudan isteklere bot kontrol sayfası gönderiyor: sayfalar gizli, gerçek bir tarayıcı penceresinde açılır,
+// doğrulama kendiliğinden geçer ve hazır sayfanın HTML'i döndürülür. Resimler eskisi gibi doğrudan indirilir.
+let tmWin = null, mainWin = null;
+const TM_READY_JS = "(function(){try{if(document.readyState!=='complete')return '';var ok=document.querySelector('a[href*=\"/profil/spieler/\"],a[href*=\"/startseite/verein/\"],table.items,.data-header,.info-table,.vereinsfarbe,form[action*=\"schnellsuche\"]');return ok?document.documentElement.outerHTML:'';}catch(e){return '';}})()";
+function tmWindow() {
+  if (tmWin && !tmWin.isDestroyed()) return tmWin;
+  tmWin = new BrowserWindow({ show: false, width: 1280, height: 900, webPreferences: { partition: 'persist:tm', javascript: true, images: false, contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  tmWin.webContents.setUserAgent(chromeUA());
+  tmWin.webContents.setAudioMuted(true);
+  tmWin.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  tmWin.on('closed', () => { tmWin = null; });
+  return tmWin;
+}
+async function tmFetchPage(url) {
+  let u;
+  try { u = new URL(url); } catch (e) { return { ok: false, error: 'Geçersiz adres' }; }
+  if (u.protocol !== 'https:' || u.hostname !== 'www.transfermarkt.com.tr') return { ok: false, error: 'İzin verilmeyen adres' };
+  const w = tmWindow();
+  try { w.webContents.loadURL(url).catch(() => {}); } catch (e) {}
+  const t0 = Date.now();
+  while (Date.now() - t0 < 25000) {
+    await new Promise(r => setTimeout(r, 700));
+    if (w.isDestroyed()) return { ok: false, error: 'Pencere kapandı' };
+    try { const html = await w.webContents.executeJavaScript(TM_READY_JS, true); if (html) return { ok: true, status: 200, text: html }; } catch (e) {}
+  }
+  try { const html = await w.webContents.executeJavaScript("document.documentElement?document.documentElement.outerHTML:''", true); if (html) return { ok: true, status: 200, text: html }; } catch (e) {}
+  return { ok: false, error: 'Sayfa yüklenemedi' };
+}
 ipcMain.handle('tm-fetch', (e, url, binary) => {
-  const job = tmQueue.then(() => tmFetchOnce(String(url), !!binary)).catch(err => ({ ok: false, error: String(err && err.message || err) }));
+  const job = tmQueue.then(() => (binary ? tmFetchOnce(String(url), true) : tmFetchPage(String(url)))).catch(err => ({ ok: false, error: String(err && err.message || err) }));
   tmQueue = job.then(() => {}, () => {});
   return job;
 });
@@ -72,7 +100,7 @@ function gSignIn(){
         gTok={access_token:j.access_token,expires_at:Date.now()+(j.expires_in-60)*1000,refresh_token:j.refresh_token||(gLoad()&&gLoad().refresh_token),user:userFromIdToken(j.id_token||'')};
         gSave(); page('Giriş tamam. Bu sekmeyi kapatıp TacTech\'e dönebilirsin.');
         finish({ok:true,user:gTok.user});
-        const w=BrowserWindow.getAllWindows()[0]; if(w){ if(w.isMinimized()) w.restore(); w.focus(); }
+        const w=mainWin; if(w&&!w.isDestroyed()){ if(w.isMinimized()) w.restore(); w.focus(); }
       }catch(e){ page('Giriş tamamlanamadı: '+String(e.message||e)); finish({ok:false,error:String(e.message||e)}); }
     });
     const finish=(r)=>{ if(done) return; done=true; clearTimeout(to); setTimeout(()=>server.close(),500); resolve(r); };
@@ -115,6 +143,9 @@ function createWindow() {
     show: false,
     webPreferences: { contextIsolation: true, sandbox: true, preload: path.join(__dirname, 'preload.js') }
   });
+  mainWin = win;
+  // Ana pencere kapanınca gizli Transfermarkt penceresi de kapanır (uygulama arka planda açık kalmasın)
+  win.on('closed', () => { mainWin = null; if (tmWin && !tmWin.isDestroyed()) tmWin.destroy(); });
   Menu.setApplicationMenu(null);
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
   win.once('ready-to-show', () => { win.maximize(); win.show(); });
@@ -131,7 +162,7 @@ function createWindow() {
 
 if (!app.requestSingleInstanceLock()) { app.quit(); }
 else {
-  app.on('second-instance', () => { const w = BrowserWindow.getAllWindows()[0]; if (w) { if (w.isMinimized()) w.restore(); w.focus(); } });
+  app.on('second-instance', () => { const w = mainWin; if (w && !w.isDestroyed()) { if (w.isMinimized()) w.restore(); w.focus(); } });
   app.whenReady().then(createWindow);
   app.on('window-all-closed', () => app.quit());
 }
