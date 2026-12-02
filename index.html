@@ -6177,6 +6177,568 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
   }
 })();
 </script>
+<!-- FİZİKSEL TESTLER (yalnızca takım modunda) -->
+<section id="screen-ft" aria-label="Fiziksel Testler">
+  <header class="kd-head">
+    <button type="button" class="kd-home" id="ft-back" aria-label="Ana menü"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8f5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg></button>
+    <div class="kd-logo"><span>Tac</span>Tech</div>
+    <div class="kd-title" id="ft-title">Fiziksel Testler</div>
+    <div style="flex:1"></div>
+    <div id="ft-hacts" style="display:flex;gap:8px;align-items:center"></div>
+    <div class="ft-chip" id="ft-team"></div>
+  </header>
+  <div class="ft-body" id="ft-body"></div>
+</section>
+<style>
+#screen-ft{position:fixed;inset:0;z-index:2500;background:#0f1a10;color:#e8f5e9;font-family:'DM Sans',sans-serif;display:none;flex-direction:column;touch-action:manipulation}
+#screen-ft.show{display:flex}
+.ft-chip{height:34px;padding:0 12px;border-radius:17px;background:#1d3320;border:1px solid #3d5a40;display:flex;align-items:center;gap:8px;font-size:13px;color:#7fff5a;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis;flex:none}
+.ft-chip::before{content:'';width:8px;height:8px;border-radius:50%;background:#7fff5a;flex:none}
+.ft-body{flex:1;min-height:0;display:flex;gap:12px;padding:14px 20px;box-sizing:border-box}
+.ft-pn{background:#182019;border:1px solid #2a3d2b;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-height:0;box-sizing:border-box}
+.ft-ph{display:flex;align-items:center;gap:10px}
+.ft-ph h2{margin:0;font-size:16px;font-weight:700}
+.ft-ph small{display:block;font-size:11.5px;color:#8fb592}
+.ft-scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.ft-scroll>*{flex:none}
+.ft-cat{font-size:11.5px;font-weight:700;color:#8fb592;letter-spacing:.6px;margin-top:6px}
+.ft-test{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:9px;background:#141e15;border:1px solid #2a3d2b;color:#e8f5e9;font-family:inherit;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.ft-test b{display:block;font-size:14px}.ft-test small{font-size:11.5px;color:#8fb592}
+.ft-lr{height:22px;padding:0 8px;border-radius:11px;background:#1c2a1d;color:#9fb8d8;font-size:11px;font-weight:600;display:flex;align-items:center;flex:none}
+.ft-ses{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:10px;background:#141e15;border:1px solid #2a3d2b;color:#e8f5e9;font-family:inherit;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.ft-ses.open{border-color:#6a5a2a}
+.ft-date{width:58px;flex:none;text-align:center;border-right:1px solid #2a3d2b;padding-right:12px}
+.ft-date b{display:block;font-size:22px;line-height:1}.ft-date span{font-size:12px;color:#8fb592}
+.ft-st{height:22px;padding:0 9px;border-radius:11px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;background:#1d3320;color:#7fff5a}
+.ft-ses.open .ft-st{background:#3a3320;color:#ffdd57}
+.ft-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ft-tags span{height:24px;padding:0 9px;border-radius:12px;background:#1c2a1d;color:#c8e6c9;font-size:12px;display:flex;align-items:center}
+.ft-hint{font-size:12px;color:#7a9a7c}
+.ft-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#a3c4a6}
+.ft-empty h2{margin:0;font-size:24px;color:#fff}
+.ft-empty p{margin:0;max-width:520px;line-height:1.5}
+.ft-steps{display:flex;gap:12px;margin-top:8px}
+.ft-steps div{width:180px;padding:12px;border-radius:10px;background:#182019;border:1px solid #2a3d2b;font-size:13px;text-align:left}
+.ft-steps b{display:block;color:#7fff5a;font-size:18px}
+/* form */
+.ft-form{flex:1;min-width:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.ft-form>*{flex:none}
+.ft-f label.l{display:block;font-size:12px;color:#8fb592;margin-bottom:6px;font-weight:600}
+.ft-in{width:100%;min-height:48px;box-sizing:border-box;border-radius:10px;border:1.5px solid #2a3d2b;background:#141e15;color:#fff;font:16px 'DM Sans',sans-serif;padding:0 12px;outline:none}
+.ft-in:focus{border-color:#7fff5a}
+textarea.ft-in{padding:10px 12px;min-height:80px;resize:vertical}
+.ft-seg{display:flex;flex-wrap:wrap;gap:6px}
+.ft-seg button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid #2a3d2b;background:#141e15;color:#c8e6c9;font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+.ft-seg button.on{border-color:#7fff5a;background:#1d3320;color:#7fff5a}
+.ft-seg button:disabled{opacity:.4;cursor:default}
+.ft-row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ft-prev{width:340px;flex:none}
+.ft-err{color:#ff7a6a;font-size:13px;min-height:18px}
+.ft-acts{display:flex;gap:10px;align-items:center}
+.ft-del{color:#ff7a6a!important;border-color:#5a2a2a!important}
+/* oyuncu / test seçimi */
+.ft-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.ft-pk{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 10px;border-radius:9px;border:1.5px solid #2a3d2b;background:#141e15;color:#e8f5e9;font:14px 'DM Sans',sans-serif;cursor:pointer;text-align:left}
+.ft-pk.on{border-color:#7fff5a;background:#1d3320}
+.ft-pk i{font-style:normal;width:22px;height:22px;border-radius:6px;border:2px solid #3d5a40;display:flex;align-items:center;justify-content:center;font-size:14px;color:#0e1f10;flex:none}
+.ft-pk.on i{background:#7fff5a;border-color:#7fff5a}
+.ft-pk small{color:#ff9c6a;font-size:11px;margin-left:auto}
+.ft-no{width:28px;height:28px;border-radius:50%;background:#2f7de1;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none}
+.ft-tabs{display:flex;gap:8px;flex:none;overflow-x:auto}
+.ft-tab{flex:1;min-width:150px;min-height:52px;padding:0 14px;border-radius:10px;border:1px solid #2a3d2b;background:#182019;color:#e8f5e9;font-family:inherit;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer}
+.ft-tab span{flex:1;min-width:0}.ft-tab b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ft-tab small{font-size:11.5px;color:#8fb592}
+.ft-tab em{font-style:normal;font-size:12.5px;font-weight:700;color:#ffdd57;white-space:nowrap}.ft-tab em.ok{color:#7fff5a}
+.ft-tab.on{background:#1d3320;border-color:#7fff5a}.ft-tab.on b{color:#7fff5a}
+.ft-erow{display:flex;align-items:center;gap:8px;padding:5px 4px;border-bottom:1px solid #1f2d20}
+.ft-erow.sel{background:#1a261b}
+.ft-ehead{font-size:12px;color:#8fb592;min-height:30px;padding:0 4px;border-bottom:1px solid #2a3d2b;flex:none}
+.ft-ename{width:200px;flex:none;display:flex;align-items:center;gap:8px;min-width:0;font-size:14px}
+.ft-eside{width:36px;flex:none;font-size:12px;font-weight:700;color:#9fb8d8}
+.ft-ecell-h{width:84px;flex:none;text-align:center}
+.ft-ecell{width:84px;height:40px;flex:none;border-radius:8px;border:1px solid #2a3d2b;background:#0f1a10;color:#e8f5e9;font:600 14px 'DM Sans',sans-serif;cursor:pointer}
+.ft-ecell.on{border:2px solid #7fff5a;background:#1d3320}
+.ft-ecell.x{color:#8fb592}
+.ft-sp{flex:1}
+.ft-eres{width:110px;flex:none;text-align:right;font-size:15px;font-weight:700;color:#7fff5a;min-height:40px;display:flex;align-items:center;justify-content:flex-end}
+.ft-ehead .ft-eres{font-size:12px;font-weight:400;color:#8fb592;min-height:0}
+.ft-easym{width:120px;flex:none;display:flex;justify-content:flex-end}
+.ft-asym{height:24px;padding:0 9px;border-radius:12px;background:#1c2a1d;color:#c8e6c9;font-size:12px;font-weight:700;display:inline-flex;align-items:center;white-space:nowrap}
+.ft-asym.hi{background:#3a2b1c;color:#f0892c}
+.ft-kdisp{height:64px;border-radius:10px;background:#0f1a10;border:2px solid #7fff5a;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;gap:8px}
+.ft-kdisp b{font-size:30px}.ft-kdisp span{font-size:15px;color:#8fb592}
+.ft-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ft-keys button{height:54px;border-radius:10px;border:1px solid #2a3d2b;background:#1c2a1d;color:#e8f5e9;font:600 22px 'DM Sans',sans-serif;cursor:pointer}
+.ft-kskip{flex:1;height:48px;border-radius:10px;border:1px solid #2a3d2b;background:#141e15;color:#c8e6c9;font:600 13px 'DM Sans',sans-serif;cursor:pointer}
+.ft-knext{flex:1.4;height:48px;border-radius:10px;border:none;background:#7fff5a;color:#0e1f10;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+.ft-kfin{min-height:48px;border-radius:10px;background:#1c2a1d;border:1px solid #3d5a40;color:#7fff5a;font:700 14px 'DM Sans',sans-serif;cursor:pointer;flex:none}
+.ft-rt{flex:1;min-height:0;display:flex;flex-direction:column;overflow-x:auto}
+.ft-rrow{display:flex;align-items:stretch;gap:6px;border-bottom:1px solid #1f2d20;min-width:max-content}
+.ft-rhead{border-bottom:1px solid #2a3d2b;flex:none}
+.ft-rname{width:200px;flex:none;display:flex;align-items:center;gap:8px;min-width:0;font-size:14px;padding:4px;box-sizing:border-box}
+.ft-rpl{background:none;border:none;color:#e8f5e9;font:600 14px 'DM Sans',sans-serif;cursor:pointer;text-align:left;min-height:52px}
+.ft-rc{width:150px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;box-sizing:border-box;text-align:center;border-radius:8px;margin:3px 0}
+.ft-rc b{font-size:15px}.ft-rc small{font-size:11px;color:#8fb592}
+.ft-rsort{background:none;border:none;color:#e8f5e9;font-family:inherit;cursor:pointer;min-height:48px}
+.ft-rsort.on b{color:#7fff5a}
+.ft-rv.top{background:#1d3320}.ft-rv.low{background:#3a2b1c}.ft-rv.na b{color:#5a7a5c}
+.ft-as{font-size:11px;color:#9fb8d8}.ft-as.hi{color:#f0892c;font-weight:700}
+.ft-chg{font-size:11.5px;font-weight:700;color:#8fb592}.ft-chg.up{color:#7fff5a}.ft-chg.dn{color:#f0892c}
+.ft-ravg{flex:none;border-top:1px solid #3d5a40;border-bottom:none}.ft-ravg .ft-rname{font-weight:700;color:#8fb592}
+.ft-chart{flex:1;min-height:180px;background:#0f1a10;border:1px solid #22331f;border-radius:10px;padding:8px;box-sizing:border-box}
+.ft-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;align-items:center}
+.ft-legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ft-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:none}
+.ft-sum div{background:#141e15;border:1px solid #2a3d2b;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.ft-sum small{font-size:11.5px;color:#8fb592}.ft-sum b{font-size:15px}
+.ft-psum{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:#141e15;border:1px solid #2a3d2b;border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:13px;color:#c8e6c9}
+.ft-psum b{color:#7fff5a;font-size:14px}.ft-psum .hi{color:#f0892c;font-weight:700}
+.ft-plist{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.ft-prow{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 12px;border-radius:10px;border:1px solid #2a3d2b;background:#141e15;color:#e8f5e9;font-family:inherit;text-align:left;cursor:pointer;width:100%;box-sizing:border-box}
+.ft-pc1{flex:1;min-width:0}.ft-pc1 b{display:block;font-size:14px}.ft-pc1 small{font-size:11.5px;color:#8fb592}
+.ft-pc2{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:13px;width:150px;flex:none}.ft-pc2 small{font-size:11.5px;color:#8fb592}
+.ft-spark{width:120px;height:36px;flex:none}
+.ap-blk.ft{background:#16283d!important;border-color:#4f9dff!important;color:#cfe3ff}
+.ap-ms.ft{color:#9fc7ff}
+.mm-ev.ft{border-color:#4f9dff;background:#16283d}
+@media (max-width:1100px){.ft-pc2{width:112px}.ft-spark{width:80px}.ft-pc1{min-width:0}.ft-prow{gap:8px}}
+@media (max-width:1100px){.ft-ename{width:150px}.ft-ecell,.ft-ecell-h{width:64px}.ft-eres{width:84px}.ft-easym{width:100px}}
+@media (max-width:1100px){.ft-body{padding:10px 12px}.ft-prev{width:280px}#ft-hacts .kd-btn span{display:none}}
+</style>
+<script>
+(function(){
+  var $=function(id){ return document.getElementById(id); };
+  var TESTS_KEY='tactech_tests_v1', TS_KEY='tactech_test_sessions_v1';
+  var AY=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+  var view={v:'main'};
+  function team(){ return (typeof teamActive==='function')?teamActive():null; }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function el(tag,cls,txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function btn(cls,txt,fn){ var b=el('button',cls,txt); b.type='button'; if(fn) b.onclick=fn; return b; }
+  function toast(t){ if(window.mmToast) mmToast(t); }
+  function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  // ---- veri ----
+  function tests(t){ t=t||team(); if(!t) return []; return recAll(TESTS_KEY).filter(function(x){ return x.teamId===t.id&&!x.deleted; }).sort(function(a,b){ return (a.cat||'').localeCompare(b.cat||'','tr')||(a.name||'').localeCompare(b.name||'','tr'); }); }
+  function testGet(id){ return recGet(TESTS_KEY,id); }
+  function sessions(t){ t=t||team(); if(!t) return []; return recAll(TS_KEY).filter(function(s){ return s.teamId===t.id; }).sort(function(a,b){ return (b.date+(b.time||'')).localeCompare(a.date+(a.time||'')); }); }
+  function sesGet(id){ return recGet(TS_KEY,id); }
+  window.ftTests=tests; window.ftSessions=sessions; window.ftTestGet=testGet; window.ftSesGet=sesGet;
+  // ---- hesaplar ----
+  function num(v){ if(v==null||v===''||v==='x') return null; var n=parseFloat(String(v).replace(',','.')); return isFinite(n)?n:null; }
+  function better(T,a,b){ return T.dir==='low'?a<b:a>b; }            // a, b'den iyi mi
+  function result(T,arr){ var n=(arr||[]).map(num).filter(function(x){ return x!=null; }); if(!n.length) return null;
+    if(T.rule==='avg'&&T.tries>1) return n.reduce(function(s,x){ return s+x; },0)/n.length; return T.dir==='low'?Math.min.apply(null,n):Math.max.apply(null,n); }
+  function sides(T){ return T.side==='lr'?['R','L']:['T']; }
+  // Oyuncunun bir testteki sonucu: {v (sıralama değeri), R, L, asym, weak}
+  function pRes(S,T,pid){ var m=((S.meas||{})[T.id]||{})[pid]||{};
+    if(T.side!=='lr'){ var v=result(T,m.T); return v==null?null:{v:v}; }
+    var R=result(T,m.R), L=result(T,m.L); if(R==null&&L==null) return null;
+    var o={R:R,L:L,v:R==null?L:L==null?R:(better(T,R,L)?R:L)};
+    if(R!=null&&L!=null){ var strong=o.v; o.asym=strong?Math.abs(R-L)/Math.abs(strong)*100:0; o.weak=better(T,R,L)?'sol':'sağ'; }
+    return o; }
+  function fmt(T,v){ if(v==null) return '–'; return v.toFixed(T.dec||0).replace('.',','); }
+  function filled(S,T,pid){ var m=((S.meas||{})[T.id]||{})[pid]; if(!m) return false; return sides(T).every(function(sd){ var a=m[sd]||[]; for(var i=0;i<T.tries;i++){ if(a[i]==null||a[i]==='') return false; } return true; }); }
+  window.ftCalc={num:num,better:better,result:result,pRes:pRes,fmt:fmt,filled:filled,sides:sides};
+  function testMeta(T){ return (T.unit||'')+' · '+(T.dir==='low'?'düşük iyi':'yüksek iyi')+' · '+T.tries+' deneme'+(T.tries>1?(T.rule==='avg'?', ortalaması':', en iyisi'):''); }
+  // ---- ekran ----
+  window.ftOpen=function(){ var t=team(); if(!t) return false; view={v:'main'}; render(); return true; };
+  window.ftIsView=function(){ return view.v; };
+  window.ftBack=function(){ if(!$('screen-ft').classList.contains('show')) return false; if(view.v==='main') return false;
+    if(view.v==='res'&&view.from==='entry'){ view={v:'entry',sid:view.sid}; } else view={v:'main'}; render(); return true; };
+  window.ftGo=function(v){ view=v; render(); };
+  $('ft-back').onclick=function(){ if(!ftBack()) openScreen('menu'); };
+  function hacts(list){ var h=$('ft-hacts'); h.innerHTML=''; (list||[]).forEach(function(b){ h.appendChild(b); }); }
+  function headBtn(svg,txt,fn){ var b=btn('kd-btn',null,fn); b.innerHTML=svg+'<span>'+txt+'</span>'; b.style.display='flex'; b.style.alignItems='center'; b.style.gap='8px'; return b; }
+  var IC_DEV='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7fff5a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"></path></svg>';
+  var IC_XL='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7fff5a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>';
+  function render(){
+    var t=team(); if(!t) return; $('ft-team').textContent=t.name||'Takım';
+    var B=$('ft-body'); B.innerHTML=''; B.scrollTop=0; B.style.flexDirection='';
+    $('ft-back').setAttribute('aria-label',view.v==='main'?'Ana menü':'Geri');
+    $('ft-back').innerHTML=view.v==='main'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8f5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8f5e9" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>';
+    var R=window['ftV_'+view.v]; if(R) R(B,t); else ftV_main(B,t);
+  }
+  window.ftRender=function(){ if($('screen-ft').classList.contains('show')) render(); };
+  // ---- ana ekran ----
+  window.ftV_main=function(B,t){
+    $('ft-title').textContent='Fiziksel Testler';
+    var T=tests(t);
+    hacts(T.length?[headBtn(IC_DEV,'Gelişim',function(){ ftGo({v:'dev'}); }),headBtn(IC_XL,'Excel\'e aktar',function(){ ftGo({v:'xl'}); })]:[]);
+    if(!T.length){ var E=el('div','ft-empty'); E.innerHTML='<h2>Henüz test tanımlamadın</h2><p>Fiziksel Testler hazır bir test listesiyle gelmez. Uyguladığın testleri kendin oluşturursun: adı, birimi, deneme sayısı ve hangi değerin daha iyi olduğu.</p>';
+      E.appendChild(btn('kd-btn kd-pri','+ İlk testini oluştur',function(){ ftGo({v:'test'}); }));
+      var st=el('div','ft-steps'); st.innerHTML='<div><b>1</b>Testi oluştur</div><div><b>2</b>Test oturumu aç, oyuncuları seç</div><div><b>3</b>Sonuçları gir, gelişimi izle</div>'; E.appendChild(st);
+      B.appendChild(E); return; }
+    var L=el('div','ft-pn'); L.style.width='360px'; L.style.flex='none';
+    var h=el('div','ft-ph'); h.innerHTML='<div><h2>Testlerim</h2><small>'+T.length+' test</small></div><div style="flex:1"></div>'; h.appendChild(btn('kd-btn kd-pri','+ Test oluştur',function(){ ftGo({v:'test'}); })); L.appendChild(h);
+    var sc=el('div','ft-scroll'), last=null;
+    T.forEach(function(x){ var c=(x.cat||'Diğer').toLocaleUpperCase('tr'); if(c!==last){ sc.appendChild(el('div','ft-cat',c)); last=c; }
+      var b=btn('ft-test',null,function(){ ftGo({v:'test',id:x.id}); }); b.dataset.tid=x.id;
+      var tx=el('span'); tx.style.flex='1'; tx.style.minWidth='0'; tx.appendChild(el('b',null,x.name)); tx.appendChild(el('small',null,testMeta(x))); b.appendChild(tx);
+      if(x.side==='lr') b.appendChild(el('span','ft-lr','Sağ / Sol')); sc.appendChild(b); });
+    L.appendChild(sc); B.appendChild(L);
+    var Rp=el('div','ft-pn'); Rp.style.flex='1'; Rp.style.minWidth='0';
+    var h2=el('div','ft-ph'); h2.innerHTML='<div><h2>Test oturumları</h2><small>Her oturum bir test günü: tarih, seçilen testler ve oyuncular</small></div><div style="flex:1"></div>'; h2.appendChild(btn('kd-btn kd-pri','+ Yeni oturum',function(){ ftGo({v:'ses'}); })); Rp.appendChild(h2);
+    var sc2=el('div','ft-scroll'), S=sessions(t);
+    if(!S.length) sc2.appendChild(el('div','ft-hint','Henüz oturum yok. "+ Yeni oturum" ile ilk test gününü oluştur.'));
+    S.forEach(function(s){ var open=s.status!=='done'; var b=btn('ft-ses'+(open?' open':''),null,function(){ ftGo(open?{v:'entry',sid:s.id}:{v:'res',sid:s.id}); }); b.dataset.sid=s.id;
+      var p=s.date.split('-'); var dt=el('div','ft-date'); dt.appendChild(el('b',null,String(+p[2]))); dt.appendChild(el('span',null,AY[+p[1]-1]+' '+p[0].slice(2))); b.appendChild(dt);
+      var mid=el('div'); mid.style.flex='1'; mid.style.minWidth='0'; var nm=el('div'); nm.style.cssText='display:flex;align-items:center;gap:8px;flex-wrap:wrap'; nm.appendChild(el('b',null,s.name||'Test oturumu')); nm.appendChild(el('span','ft-st',open?'Devam ediyor':'Tamamlandı')); mid.appendChild(nm);
+      var tg=el('div','ft-tags'); (s.testIds||[]).forEach(function(id){ var x=testGet(id); if(x) tg.appendChild(el('span',null,x.name)); }); mid.appendChild(tg); b.appendChild(mid);
+      var rt=el('div'); rt.style.cssText='text-align:right;flex:none'; var np=(s.playerIds||[]).length;
+      var doneT=(s.testIds||[]).filter(function(id){ var x=testGet(id); return x&&(s.playerIds||[]).every(function(pid){ return filled(s,x,pid); }); }).length;
+      rt.appendChild(el('div',null,np+' oyuncu'+(open?' · '+doneT+'/'+(s.testIds||[]).length+' test tamam':''))); var a=el('small',null,open?'Girişe devam →':'Sonuçları gör →'); a.style.color='#8fb592'; rt.appendChild(a); b.appendChild(rt);
+      sc2.appendChild(b); });
+    Rp.appendChild(sc2); Rp.appendChild(el('div','ft-hint','Tamamlanan oturuma dokununca sonuçlar, devam edene dokununca veri girişi açılır.')); B.appendChild(Rp);
+  };
+  // ---- test oluştur / düzenle ----
+  var UNITS=['sn','cm','m','kg','tekrar','seviye'];
+  window.ftV_test=function(B,t){
+    var T0=view.id?testGet(view.id):null; var f=Object.assign({name:'',cat:'',unit:'sn',dec:2,dir:'low',side:'one',tries:2,rule:'best',note:''},T0||{});
+    if(view.draft) f=view.draft; view.draft=f;
+    $('ft-title').textContent='Fiziksel Testler › '+(T0?'Testi düzenle':'Test oluştur'); hacts([]);
+    var cats=[]; tests(t).forEach(function(x){ if(x.cat&&cats.indexOf(x.cat)<0) cats.push(x.cat); });
+    var F=el('div','ft-pn ft-form'); F.id='ft-tform';
+    function field(lbl,node){ var d=el('div','ft-f'); var l=el('label','l',lbl); d.appendChild(l); d.appendChild(node); return d; }
+    function seg(opts,val,fn,dis){ var s=el('div','ft-seg'); opts.forEach(function(o){ var b=btn(o[0]===val?'on':'',o[1],function(){ fn(o[0]); }); b.dataset.v=o[0]; if(dis&&dis(o[0])) b.disabled=true; s.appendChild(b); }); return s; }
+    var rerender=function(){ render(); };
+    var nm=el('input','ft-in'); nm.id='ft-t-name'; nm.value=f.name; nm.placeholder='Örn. 20 m sprint'; nm.maxLength=60; nm.oninput=function(){ f.name=nm.value; prev(); };
+    F.appendChild(field('Test adı',nm));
+    var cs=el('div','ft-seg'); cs.id='ft-t-cat'; cats.forEach(function(c){ var b=btn(c===f.cat?'on':'',c,function(){ f.cat=c; rerender(); }); cs.appendChild(b); });
+    var nc=el('input','ft-in'); nc.id='ft-t-newcat'; nc.placeholder='+ Yeni kategori'; nc.style.width='200px'; nc.style.minHeight='44px'; if(f.cat&&cats.indexOf(f.cat)<0) nc.value=f.cat; nc.oninput=function(){ f.cat=nc.value.trim(); cs.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); }); prev(); }; cs.appendChild(nc);
+    F.appendChild(field('Kategori',cs));
+    var r2=el('div','ft-row2');
+    var uw=el('div'); var us=seg(UNITS.map(function(u){ return [u,u]; }).concat([['__other','Diğer']]),UNITS.indexOf(f.unit)>=0?f.unit:'__other',function(v){ if(v==='__other'){ f.unit=''; f._other=true; } else { f.unit=v; f._other=false; } rerender(); }); us.id='ft-t-unit'; uw.appendChild(us);
+    if(f._other||UNITS.indexOf(f.unit)<0){ var uo=el('input','ft-in'); uo.id='ft-t-unito'; uo.placeholder='Birim yaz (örn. km/sa)'; uo.value=f.unit; uo.style.marginTop='6px'; uo.maxLength=12; uo.oninput=function(){ f.unit=uo.value.trim(); prev(); }; uw.appendChild(uo); }
+    r2.appendChild(field('Birim',uw));
+    var ds=seg([[0,'0'],[1,'0,0'],[2,'0,00']],f.dec,function(v){ f.dec=v; rerender(); }); ds.id='ft-t-dec'; r2.appendChild(field('Ondalık basamak',ds)); F.appendChild(r2);
+    var dr=seg([['high','Yüksek değer iyi'],['low','Düşük değer iyi']],f.dir,function(v){ f.dir=v; rerender(); }); dr.id='ft-t-dir'; F.appendChild(field('Hangi değer daha iyi',dr));
+    var sd=seg([['one','Tek değer'],['lr','Sağ ve sol ayrı']],f.side,function(v){ f.side=v; rerender(); }); sd.id='ft-t-side'; F.appendChild(field('Ölçüm',sd));
+    var r3=el('div','ft-row2');
+    var tr=seg([[1,'1'],[2,'2'],[3,'3'],[4,'4'],[5,'5']],f.tries,function(v){ f.tries=v; rerender(); }); tr.id='ft-t-tries'; r3.appendChild(field('Deneme sayısı',tr));
+    var ru=seg([['best','En iyi deneme'],['avg','Ortalama']],f.tries>1?f.rule:'best',function(v){ f.rule=v; rerender(); },function(){ return f.tries<2; }); ru.id='ft-t-rule'; r3.appendChild(field('Sonuç olarak alınacak',ru)); F.appendChild(r3);
+    var nt=el('textarea','ft-in'); nt.id='ft-t-note'; nt.value=f.note||''; nt.placeholder='Protokol, mesafe, ekipman… (isteğe bağlı)'; nt.oninput=function(){ f.note=nt.value; }; F.appendChild(field('Açıklama / protokol',nt));
+    var er=el('div','ft-err'); er.id='ft-t-err'; F.appendChild(er);
+    var ac=el('div','ft-acts');
+    if(T0){ var del=btn('kd-btn ft-del','Testi sil',function(){ if(!del.dataset.armed){ del.dataset.armed='1'; del.textContent='Emin misin? Tekrar bas'; setTimeout(function(){ if(del.isConnected){ delete del.dataset.armed; del.textContent='Testi sil'; } },3000); return; }
+      var x=testGet(T0.id); x.deleted=true; recPut(TESTS_KEY,x,'ft'); toast('Test silindi; eski sonuçlar oturumlarda duruyor'); ftGo({v:'main'}); }); del.id='ft-t-del'; ac.appendChild(del); }
+    ac.appendChild(el('div')).style.flex='1';
+    ac.appendChild(btn('kd-btn','İptal',function(){ ftGo({v:'main'}); }));
+    var sv=btn('kd-btn kd-pri','Kaydet',function(){ var name=(f.name||'').trim(); if(!name){ er.textContent='Test adını yaz.'; nm.focus(); return; } if(!(f.unit||'').trim()){ er.textContent='Birimi seç ya da yaz.'; return; }
+      var kk=function(z){ return String(z).toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/\s+/g,' ').trim(); }; var dup=tests(t).find(function(x){ return kk(x.name)===kk(name)&&(!T0||x.id!==T0.id); }); if(dup){ er.textContent='Bu adla bir test zaten var.'; return; }
+      var o=Object.assign(T0?testGet(T0.id):{teamId:t.id},{name:name,cat:(f.cat||'').trim(),unit:f.unit.trim(),dec:+f.dec||0,dir:f.dir==='low'?'low':'high',side:f.side==='lr'?'lr':'one',tries:Math.max(1,Math.min(5,+f.tries||1)),rule:(f.tries>1&&f.rule==='avg')?'avg':'best',note:(f.note||'').trim()});
+      recPut(TESTS_KEY,o,'ft'); toast(T0?'Test güncellendi':'Test oluşturuldu: '+name); ftGo({v:'main'}); }); sv.id='ft-t-save'; ac.appendChild(sv);
+    F.appendChild(ac); B.appendChild(F);
+    // canlı önizleme
+    var P=el('div','ft-pn ft-prev'); P.innerHTML='<div class="ft-ph"><h2>Önizleme</h2></div>'; var pv=el('div'); pv.id='ft-t-prev'; P.appendChild(pv); B.appendChild(P);
+    function prev(){ var u=f.unit||'?', ex=f.dec===0?'12':f.dec===1?'12,4':'3,45', h='';
+      h+='<div class="ft-hint" style="margin-bottom:8px">Veri girişinde bir satır:</div><div style="display:flex;flex-direction:column;gap:6px">';
+      sides(f).forEach(function(sd){ h+='<div style="display:flex;align-items:center;gap:6px">'+(f.side==='lr'?'<b style="width:30px;font-size:12px;color:#9fb8d8">'+(sd==='R'?'Sağ':'Sol')+'</b>':'');
+        for(var i=0;i<f.tries;i++) h+='<span style="width:58px;height:34px;border-radius:8px;border:1px solid #2a3d2b;background:#0f1a10;display:flex;align-items:center;justify-content:center;font-size:13px">'+(i===0?ex:'')+'</span>';
+        h+='<b style="margin-left:auto;color:#7fff5a;font-size:13px">'+ex+' '+esc(u)+'</b></div>'; });
+      h+='</div><div style="margin-top:14px;font-size:14px;line-height:1.5;color:#c8e6c9"><b>'+esc(f.name||'Bu test')+'</b> '+esc(u)+' cinsinden ölçülür; '+(f.dir==='low'?'düşük':'yüksek')+' değer daha iyidir. '+(f.side==='lr'?'Sağ ve sol ayrı ölçülür, asimetri hesaplanır. ':'')+f.tries+' deneme yapılır'+(f.tries>1?', '+(f.rule==='avg'?'ortalaması':'en iyisi')+' sonuç olur.':'.')+'</div>';
+      pv.innerHTML=h; }
+    prev();
+  };
+  // ---- yeni oturum ----
+  function isInj(p,date){ try{ if(window.injOpenAt&&injOpenAt(p.pid,date)) return true; }catch(e){} return plStatus(p)==='injured'; }
+  function squad(t){ return (t.players||[]).filter(function(p){ return plStatus(p)!=='passive'; }).slice().sort(function(a,b){ return (+a.num||99)-(+b.num||99); }); }
+  window.ftV_ses=function(B,t){
+    $('ft-title').textContent='Fiziksel Testler › Yeni oturum'; hacts([]);
+    var d0=new Date();
+    if(!view.f){ var P=squad(t), k=ymd(d0); view.f={name:'',date:k,h:'17',m:'00',cal:true,testIds:[],playerIds:P.filter(function(p){ return !isInj(p,k); }).map(function(p){ return p.pid; })}; }
+    var f=view.f, F=el('div','ft-pn ft-form');
+    function field(lbl,node){ var d=el('div','ft-f'); d.appendChild(el('label','l',lbl)); d.appendChild(node); return d; }
+    var r=el('div','ft-row2');
+    var nm=el('input','ft-in'); nm.id='ft-s-name'; nm.placeholder='Örn. Ara dönem testi (isteğe bağlı)'; nm.value=f.name; nm.maxLength=50; nm.oninput=function(){ f.name=nm.value; }; r.appendChild(field('Oturum adı',nm));
+    var dt=el('div'); dt.style.cssText='display:flex;gap:8px';
+    var di=el('input','ft-in'); di.type='date'; di.id='ft-s-date'; di.value=f.date; di.onchange=function(){ if(di.value){ f.date=di.value; } }; dt.appendChild(di);
+    var hs=el('select','ft-in'); hs.id='ft-s-h'; hs.style.width='84px'; for(var h=5;h<=23;h++){ var o=el('option',null,String(h).padStart(2,'0')); o.value=String(h).padStart(2,'0'); hs.appendChild(o); } hs.value=f.h; hs.onchange=function(){ f.h=hs.value; };
+    var ms=el('select','ft-in'); ms.id='ft-s-m'; ms.style.width='84px'; for(var mi=0;mi<60;mi+=5){ var o2=el('option',null,String(mi).padStart(2,'0')); o2.value=String(mi).padStart(2,'0'); ms.appendChild(o2); } ms.value=f.m; ms.onchange=function(){ f.m=ms.value; };
+    dt.appendChild(hs); dt.appendChild(ms); r.appendChild(field('Tarih ve saat',dt)); F.appendChild(r);
+    var cal=el('label','ft-pk'+(f.cal?' on':'')); cal.id='ft-s-cal'; cal.style.maxWidth='420px'; cal.innerHTML='<i>'+(f.cal?'✓':'')+'</i><span>Antrenman takviminde "Test günü" olarak göster</span>'; cal.onclick=function(){ f.cal=!f.cal; render(); }; F.appendChild(cal);
+    var T=tests(t), tw=el('div','ft-pick'); tw.id='ft-s-tests';
+    if(!T.length) tw.appendChild(el('div','ft-hint','Önce Testlerim\'den test oluştur.'));
+    T.forEach(function(x){ var on=f.testIds.indexOf(x.id)>=0; var b=btn('ft-pk'+(on?' on':''),null,function(){ if(on) f.testIds=f.testIds.filter(function(i){ return i!==x.id; }); else f.testIds.push(x.id); render(); }); b.dataset.tid=x.id; b.innerHTML='<i>'+(on?'✓':'')+'</i>'; b.appendChild(el('span',null,x.name)); tw.appendChild(b); });
+    F.appendChild(field('Testler',tw));
+    var P=squad(t), pw=el('div','ft-pick'); pw.id='ft-s-players';
+    var ph=el('div'); ph.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:6px'; ph.appendChild(el('span','ft-hint',f.playerIds.length+' / '+P.length+' oyuncu seçili'));
+    ph.appendChild(btn('kd-btn','Tümünü seç',function(){ f.playerIds=P.map(function(p){ return p.pid; }); render(); })); ph.appendChild(btn('kd-btn','Temizle',function(){ f.playerIds=[]; render(); }));
+    P.forEach(function(p){ var on=f.playerIds.indexOf(p.pid)>=0; var b=btn('ft-pk'+(on?' on':''),null,function(){ if(on) f.playerIds=f.playerIds.filter(function(i){ return i!==p.pid; }); else f.playerIds.push(p.pid); render(); }); b.dataset.pid=p.pid;
+      b.innerHTML='<i>'+(on?'✓':'')+'</i>'; b.appendChild(el('span','ft-no',String(p.num||''))); b.appendChild(el('span',null,p.name)); if(isInj(p,f.date)) b.appendChild(el('small',null,'Sakat')); pw.appendChild(b); });
+    var pf=field('Oyuncular',ph); pf.appendChild(pw); F.appendChild(pf);
+    var er=el('div','ft-err'); er.id='ft-s-err'; F.appendChild(er);
+    var ac=el('div','ft-acts'); ac.appendChild(el('div')).style.flex='1';
+    function save(go){ if(!f.testIds.length){ er.textContent='En az bir test seç.'; return; } if(!f.playerIds.length){ er.textContent='En az bir oyuncu seç.'; return; }
+      var cs=(window.teamCurSeason&&teamCurSeason(t))||null;
+      var S=recPut(TS_KEY,{teamId:t.id,seasonId:cs&&cs.id||'',name:(f.name||'').trim(),date:f.date,time:f.h+':'+f.m,cal:!!f.cal,testIds:T.filter(function(x){ return f.testIds.indexOf(x.id)>=0; }).map(function(x){ return x.id; }),playerIds:P.filter(function(p){ return f.playerIds.indexOf(p.pid)>=0; }).map(function(p){ return p.pid; }),status:'open',meas:{}},'ts');
+      toast('Oturum oluşturuldu'); ftGo(go?{v:'entry',sid:S.id}:{v:'main'}); }
+    ac.appendChild(btn('kd-btn','İptal',function(){ ftGo({v:'main'}); }));
+    var s1=btn('kd-btn','Kaydet, sonra gir',function(){ save(false); }); s1.id='ft-s-save'; ac.appendChild(s1);
+    var s2=btn('kd-btn kd-pri','Kaydet ve girişe başla',function(){ save(true); }); s2.id='ft-s-go'; ac.appendChild(s2);
+    F.appendChild(ac); B.appendChild(F);
+  };
+  // ---- veri girişi ----
+  function sesTests(S){ return (S.testIds||[]).map(testGet).filter(Boolean); }
+  function sesPlayers(S,t){ var by={}; (t.players||[]).concat(t.left||[]).forEach(function(p){ by[p.pid]=p; }); return (S.playerIds||[]).map(function(id){ return by[id]||{pid:id,name:'(silinmiş oyuncu)',num:''}; }); }
+  window.ftSesPlayers=sesPlayers; window.ftSesTests=sesTests;
+  function cellVal(S,T,pid,sd,a){ var m=((S.meas||{})[T.id]||{})[pid]||{}; return (m[sd]||[])[a]; }
+  function setCell(S,T,pid,sd,a,v){ S.meas=S.meas||{}; var mt=S.meas[T.id]=S.meas[T.id]||{}; var m=mt[pid]=mt[pid]||{}; var arr=m[sd]=m[sd]||[]; while(arr.length<T.tries) arr.push(null); arr[a]=(v===''?null:v); recPut(TS_KEY,S,'ts'); }
+  function asymBadge(T,o){ if(!o||o.asym==null) return null; var b=el('span','ft-asym'+(o.asym>=10?' hi':''),'%'+Math.round(o.asym)+' · '+o.weak+' zayıf'); return b; }
+  window.ftV_entry=function(B,t){
+    var S=sesGet(view.sid); if(!S){ ftGo({v:'main'}); return; }
+    var TT=sesTests(S), PP=sesPlayers(S,t); if(!TT.length){ B.appendChild(el('div','ft-hint','Bu oturumdaki testler silinmiş.')); return; }
+    if(view.t==null||view.t>=TT.length) view.t=0; var T=TT[view.t], SD=sides(T);
+    if(!view.sel||view.sel.p>=PP.length||SD.indexOf(view.sel.s)<0||view.sel.a>=T.tries){ var fp=PP.findIndex(function(p){ return !filled(S,T,p.pid); }); view.sel={p:fp<0?0:fp,s:SD[0],a:0}; }
+    var p2=S.date.split('-'); $('ft-title').textContent='Fiziksel Testler › '+(S.name||'Test oturumu')+' · '+(+p2[2])+' '+AY[+p2[1]-1];
+    var sv=el('div','ft-hint'); sv.innerHTML='<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#7fff5a;margin-right:6px"></span>Otomatik kaydediliyor'; hacts([sv]);
+    B.style.flexDirection='column';
+    var tabs=el('div','ft-tabs'); TT.forEach(function(x,i){ var n=PP.filter(function(p){ return filled(S,x,p.pid); }).length, all=n===PP.length;
+      var b=btn('ft-tab'+(i===view.t?' on':''),null,function(){ view.t=i; view.sel=null; render(); }); b.dataset.i=i;
+      b.innerHTML='<span><b></b><small></small></span><em class="'+(all?'ok':'')+'"></em>'; b.querySelector('b').textContent=x.name; b.querySelector('small').textContent=x.unit+' · '+x.tries+' deneme'+(x.side==='lr'?' · sağ/sol':''); b.querySelector('em').textContent=(all?'✓ ':'')+n+'/'+PP.length; tabs.appendChild(b); });
+    B.appendChild(tabs);
+    var row=el('div'); row.style.cssText='flex:1;min-height:0;display:flex;gap:12px';
+    var tb=el('div','ft-pn'); tb.style.flex='1'; tb.style.minWidth='0'; tb.style.padding='8px 14px';
+    var hd=el('div','ft-erow ft-ehead'); hd.appendChild(el('div','ft-ename','Oyuncu')); if(T.side==='lr') hd.appendChild(el('div','ft-eside','Taraf'));
+    for(var a=0;a<T.tries;a++) hd.appendChild(el('div','ft-ecell-h',(a+1)+'. deneme')); hd.appendChild(el('div','ft-sp'));
+    hd.appendChild(el('div','ft-eres','Sonuç ('+(T.tries>1&&T.rule==='avg'?'ortalama':'en iyi')+')')); if(T.side==='lr') hd.appendChild(el('div','ft-easym','Asimetri')); tb.appendChild(hd);
+    var sc=el('div','ft-scroll'); sc.id='ft-escroll'; sc.style.gap='0';
+    PP.forEach(function(p,pi){ var rr=el('div','ft-erow'+(view.sel.p===pi?' sel':'')); var nmw=el('div','ft-ename'); nmw.appendChild(el('span','ft-no',String(p.num||''))); var nn=el('span',null,p.name); nn.style.cssText='font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'; nmw.appendChild(nn); rr.appendChild(nmw);
+      var subs=el('div'); subs.style.cssText='display:flex;flex-direction:column;gap:5px'; var resw=el('div'); resw.style.cssText='display:flex;flex-direction:column;gap:5px';
+      SD.forEach(function(sd){ var line=el('div'); line.style.cssText='display:flex;align-items:center;gap:8px'; if(T.side==='lr') line.appendChild(el('div','ft-eside',sd==='R'?'Sağ':'Sol'));
+        var vals=[]; for(var a=0;a<T.tries;a++){ (function(a){ var v=cellVal(S,T,p.pid,sd,a); vals.push(v); var on=view.sel.p===pi&&view.sel.s===sd&&view.sel.a===a;
+          var c=btn('ft-ecell'+(on?' on':'')+(v==='x'?' x':''),v==='x'?'–':(v==null?'':String(v)),function(){ view.sel={p:pi,s:sd,a:a}; render(); }); c.dataset.p=pi; c.dataset.s=sd; c.dataset.a=a; c.setAttribute('aria-label',p.name+' '+(T.side==='lr'?(sd==='R'?'sağ ':'sol '):'')+(a+1)+'. deneme'); line.appendChild(c); })(a); }
+        subs.appendChild(line); var rv=result(T,vals); resw.appendChild(el('div','ft-eres',rv==null?'':fmt(T,rv)+' '+T.unit)); });
+      rr.appendChild(subs); rr.appendChild(el('div','ft-sp')); rr.appendChild(resw);
+      if(T.side==='lr'){ var aw=el('div','ft-easym'); var ab=asymBadge(T,pRes(S,T,p.pid)); if(ab) aw.appendChild(ab); rr.appendChild(aw); }
+      sc.appendChild(rr); });
+    tb.appendChild(sc); row.appendChild(tb);
+    // tuş takımı
+    var kp=el('div'); kp.style.cssText='width:300px;flex:none;display:flex;flex-direction:column;gap:10px';
+    var bx=el('div','ft-pn'); var pl=PP[view.sel.p]||{}; var cur=cellVal(S,T,pl.pid,view.sel.s,view.sel.a);
+    var lb=el('div'); lb.innerHTML='<div class="ft-hint">Seçili hücre</div>'; var lbb=el('b',null,(pl.num?pl.num+' · ':'')+(pl.name||'')+' — '+(T.side==='lr'?(view.sel.s==='R'?'Sağ, ':'Sol, '):'')+(view.sel.a+1)+'. deneme'); lbb.id='ft-k-label'; lb.appendChild(lbb); bx.appendChild(lb);
+    var dv=el('div','ft-kdisp'); dv.innerHTML='<b id="ft-k-val"></b><span></span>'; dv.querySelector('b').textContent=cur==='x'?'Yapamadı':(cur==null||cur===''?'—':cur); dv.querySelector('span').textContent=cur==='x'?'':T.unit; bx.appendChild(dv);
+    var g=el('div','ft-keys'); ['7','8','9','4','5','6','1','2','3',',','0','⌫'].forEach(function(k){ var b=btn(null,k,function(){ key(k); }); b.setAttribute('aria-label',k==='⌫'?'Sil':k); b.dataset.k=k; g.appendChild(b); }); bx.appendChild(g);
+    var r2=el('div'); r2.style.cssText='display:flex;gap:8px'; var yp=btn('ft-kskip','Yapamadı',function(){ setCur('x'); move('next'); }); yp.id='ft-k-skip'; r2.appendChild(yp); var nx=btn('ft-knext','Sonraki →',function(){ move('next'); }); nx.id='ft-k-next'; r2.appendChild(nx); bx.appendChild(r2);
+    bx.appendChild(el('div','ft-hint','Bilgisayarda klavyeyle yazılır: Enter alttaki oyuncuya, Tab yandaki denemeye geçer. "-" yapamadı.'));
+    kp.appendChild(bx); kp.appendChild(el('div')).style.flex='1';
+    var fin=btn('ft-kfin','Oturumu tamamla → Sonuçlar',function(){ var s=sesGet(S.id); s.status='done'; recPut(TS_KEY,s,'ts'); ftGo({v:'res',sid:S.id,from:'entry'}); }); fin.id='ft-k-finish'; kp.appendChild(fin);
+    row.appendChild(kp); B.appendChild(row);
+    // seçili satır görünür kalsın
+    var sr=sc.querySelector('.ft-erow.sel'); if(view.scroll!=null){ sc.scrollTop=view.scroll; } if(sr){ var top=sr.offsetTop, h=sc.clientHeight; if(top<sc.scrollTop||top+sr.offsetHeight>sc.scrollTop+h) sc.scrollTop=Math.max(0,top-h/3); }
+    sc.onscroll=function(){ view.scroll=sc.scrollTop; };
+    function curV(){ return cellVal(sesGet(S.id),T,pl.pid,view.sel.s,view.sel.a); }
+    function setCur(v){ var s=sesGet(S.id); setCell(s,T,pl.pid,view.sel.s,view.sel.a,v); render(); }
+    function key(k){ var b=curV(); b=(b==null||b==='x')?'':String(b);
+      if(k==='⌫') b=b.slice(0,-1); else if(k===','){ if(b.indexOf(',')<0) b=(b||'0')+','; } else { if(b.replace(',','').length>=7) return; b=b+k; }
+      setCur(b); }
+    function move(dir){ var p=view.sel.p, si=SD.indexOf(view.sel.s), a=view.sel.a;
+      if(dir==='next'){ a++; if(a>=T.tries){ a=0; si++; if(si>=SD.length){ si=0; p=Math.min(p+1,PP.length-1); } } }
+      else if(dir==='down'){ si++; if(si>=SD.length){ si=0; p=Math.min(p+1,PP.length-1); } }
+      else if(dir==='right'){ a=(a+1)%T.tries; }
+      view.sel={p:p,s:SD[si],a:a}; render(); }
+    view.key=key; view.move=move; view.setCur=setCur;
+  };
+  document.addEventListener('keydown',function(e){
+    if(!$('screen-ft').classList.contains('show')||view.v!=='entry'||!view.key) return;
+    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT')) return;
+    if(window.kdDlgOpen&&kdDlgOpen()) return;
+    var k=e.key;
+    if(/^[0-9]$/.test(k)){ view.key(k); e.preventDefault(); }
+    else if(k===','||k==='.'){ view.key(','); e.preventDefault(); }
+    else if(k==='Backspace'){ view.key('⌫'); e.preventDefault(); }
+    else if(k==='Delete'){ view.setCur(''); e.preventDefault(); }
+    else if(k==='-'){ view.setCur('x'); e.preventDefault(); }
+    else if(k==='Enter'){ view.move('down'); e.preventDefault(); }
+    else if(k==='Tab'){ view.move('right'); e.preventDefault(); }
+  });
+  function trn(s){ var m={ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',Ç:'C',Ğ:'G',İ:'I',Ö:'O',Ş:'S',Ü:'U'}; return String(s).replace(/[çğıöşüÇĞİÖŞÜ]/g,function(c){ return m[c]; }).replace(/[^A-Za-z0-9_.-]+/g,'_').replace(/_+/g,'_').slice(0,80)||'TacTech'; }
+  // ---- oturum sonuçları ----
+  function goodSort(T,a,b){ if(a==null&&b==null) return 0; if(a==null) return 1; if(b==null) return -1; return T.dir==='low'?a-b:b-a; }
+  function tiers(T,S,PP){ var L=PP.map(function(p){ var r=pRes(S,T,p.pid); return {pid:p.pid,v:r&&r.v}; }).filter(function(x){ return x.v!=null; }).sort(function(a,b){ return goodSort(T,a.v,b.v); });
+    var n=L.length, k=Math.floor(n/3), o={}; if(n>=3) L.forEach(function(x,i){ if(i<k) o[x.pid]='top'; else if(i>=n-k) o[x.pid]='low'; }); return o; }
+  function avgOf(T,S,pids){ var v=pids.map(function(id){ var r=pRes(S,T,id); return r&&r.v; }).filter(function(x){ return x!=null; }); return v.length?v.reduce(function(s,x){ return s+x; },0)/v.length:null; }
+  function prevSessions(S,t){ return sessions(t).filter(function(x){ return x.id!==S.id&&(x.date+(x.time||''))<(S.date+(S.time||''))&&(x.testIds||[]).some(function(id){ return (S.testIds||[]).indexOf(id)>=0; }); }); }
+  window.ftTiers=tiers; window.ftAvgOf=avgOf; window.ftGoodSort=goodSort;
+  function chgEl(T,now,before){ if(now==null||before==null) return null; var d=now-before; if(Math.abs(d)<1e-9) return el('span','ft-chg','='); var good=better(T,now,before);
+    return el('span','ft-chg '+(good?'up':'dn'),(good?'▲ ':'▼ ')+(d>0?'+':'−')+fmt(T,Math.abs(d))); }
+  window.ftChgEl=chgEl;
+  window.ftV_res=function(B,t){
+    var S=sesGet(view.sid); if(!S){ ftGo({v:'main'}); return; }
+    var TT=sesTests(S), PP=sesPlayers(S,t), p2=S.date.split('-');
+    $('ft-title').textContent='Fiziksel Testler › '+(S.name||'Test oturumu')+' · Sonuçlar';
+    hacts([headBtn('<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7fff5a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>','Düzenle',function(){ ftGo({v:'entry',sid:S.id}); }),
+      headBtn(IC_DEV,'Gelişim',function(){ ftGo({v:'dev',tid:(TT[0]||{}).id}); }),headBtn(IC_XL,'Excel\'e aktar',function(){ ftGo({v:'xl',sid:S.id}); })]);
+    var PS=prevSessions(S,t); if(view.cmp===undefined) view.cmp=PS[0]?PS[0].id:''; if(view.chg===undefined) view.chg=true;
+    var C=view.cmp?sesGet(view.cmp):null;
+    var P=el('div','ft-pn'); P.style.flex='1'; P.style.minWidth='0';
+    var bar=el('div','ft-ph'); bar.style.flexWrap='wrap';
+    var info=el('div'); info.innerHTML='<h2></h2><small></small>'; info.querySelector('h2').textContent=(S.name||'Test oturumu'); info.querySelector('small').textContent=(+p2[2])+' '+AY[+p2[1]-1]+' '+p2[0]+' · '+PP.length+' oyuncu · '+TT.length+' test'; bar.appendChild(info); bar.appendChild(el('div')).style.flex='1';
+    var cl=el('label','ft-hint','Karşılaştırılan oturum '); var cs=el('select','ft-in'); cs.id='ft-r-cmp'; cs.style.cssText='width:auto;min-height:44px;margin-left:6px';
+    var o0=el('option',null,'— yok —'); o0.value=''; cs.appendChild(o0); PS.forEach(function(x){ var o=el('option',null,(x.name||'Oturum')+' · '+x.date.split('-').reverse().join('.')); o.value=x.id; cs.appendChild(o); }); cs.value=view.cmp||''; cs.onchange=function(){ view.cmp=cs.value; render(); }; cl.appendChild(cs); bar.appendChild(cl);
+    var tg=el('label','ft-pk'+(view.chg?' on':'')); tg.id='ft-r-chg'; tg.innerHTML='<i>'+(view.chg?'✓':'')+'</i><span>Değişimi göster</span>'; tg.onclick=function(){ view.chg=!view.chg; render(); }; bar.appendChild(tg);
+    P.appendChild(bar);
+    var tb=el('div','ft-rt'); tb.id='ft-rtable';
+    var TI={}; TT.forEach(function(T){ TI[T.id]=tiers(T,S,PP); });
+    var hd=el('div','ft-rrow ft-rhead'); hd.appendChild(el('div','ft-rname','Oyuncu'));
+    TT.forEach(function(T){ var h=btn('ft-rc ft-rsort'+(view.sort===T.id?' on':''),null,function(){ view.sort=view.sort===T.id?null:T.id; render(); }); h.dataset.tid=T.id; h.innerHTML='<b></b><small></small>'; h.querySelector('b').textContent=T.name+(view.sort===T.id?' ↓':''); h.querySelector('small').textContent=T.unit+' · '+(T.dir==='low'?'düşük iyi':'yüksek iyi'); hd.appendChild(h); });
+    tb.appendChild(hd);
+    var rows=PP.slice(); if(view.sort){ var ST=TT.find(function(x){ return x.id===view.sort; }); if(ST) rows.sort(function(a,b){ var ra=pRes(S,ST,a.pid), rb=pRes(S,ST,b.pid); return goodSort(ST,ra&&ra.v,rb&&rb.v); }); }
+    var sc=el('div','ft-scroll'); sc.style.gap='0';
+    rows.forEach(function(p){ var r=el('div','ft-rrow'); var nb=btn('ft-rname ft-rpl',null,function(){ if(window.pfOpen) pfOpen({kind:'own',teamId:t.id,pid:p.pid,tab:'fiz'}); }); nb.dataset.pid=p.pid; nb.appendChild(el('span','ft-no',String(p.num||''))); var nn=el('span',null,p.name); nn.style.cssText='white-space:nowrap;overflow:hidden;text-overflow:ellipsis'; nb.appendChild(nn); r.appendChild(nb);
+      TT.forEach(function(T){ var o=pRes(S,T,p.pid), c=el('div','ft-rc ft-rv '+(TI[T.id][p.pid]||'')); c.dataset.tid=T.id;
+        if(!o){ c.appendChild(el('b',null,'–')); c.classList.add('na'); }
+        else { c.appendChild(el('b',null,fmt(T,o.v))); if(T.side==='lr'&&o.asym!=null){ var a=el('small','ft-as'+(o.asym>=10?' hi':''),'S '+fmt(T,o.R)+' · L '+fmt(T,o.L)+' · %'+Math.round(o.asym)); c.appendChild(a); }
+          if(view.chg&&C){ var po=pRes(C,T,p.pid); var ch=chgEl(T,o.v,po&&po.v); if(ch) c.appendChild(ch); } }
+        r.appendChild(c); });
+      sc.appendChild(r); });
+    tb.appendChild(sc);
+    var av=el('div','ft-rrow ft-ravg'); av.appendChild(el('div','ft-rname','Takım ortalaması'));
+    TT.forEach(function(T){ var a=avgOf(T,S,PP.map(function(p){ return p.pid; })), c=el('div','ft-rc'); c.appendChild(el('b',null,fmt(T,a)));
+      if(view.chg&&C){ var ca=avgOf(T,C,(C.playerIds||[])); var ch=chgEl(T,a,ca); if(ch) c.appendChild(ch); } av.appendChild(c); });
+    tb.appendChild(av); P.appendChild(tb);
+    P.appendChild(el('div','ft-hint','Yeşil: takımın üst üçte biri · turuncu: alt üçte biri. Sağ/sol testlerde iki bacağın iyisi ve asimetri (%10 ve üstü turuncu). Oyuncuya dokununca profili açılır.'));
+    B.appendChild(P);
+  };
+  // ---- gelişim ----
+  var LINE_C=['#4f9dff','#ffd21f','#ff6b5a'];
+  function series(t,T,pid){ return sessions(t).filter(function(s){ return (s.testIds||[]).indexOf(T.id)>=0; }).slice().reverse().map(function(s){
+      var v=null; if(pid){ var r=pRes(s,T,pid); v=r&&r.v; } else v=avgOf(T,s,s.playerIds||[]); return {s:s,v:v}; }); }
+  window.ftSeries=series;
+  function chartSvg(T,X,lines,W,H,mini){
+    var all=[]; lines.forEach(function(l){ l.pts.forEach(function(q){ if(q.v!=null) all.push(q.v); }); }); if(!all.length) return '';
+    var mn=Math.min.apply(null,all), mx=Math.max.apply(null,all); if(mn===mx){ mn-=1; mx+=1; } var pad=(mx-mn)*0.12; mn-=pad; mx+=pad;
+    var L=mini?2:46, R=mini?2:14, Tp=mini?3:12, Bt=mini?3:28, n=X.length;
+    var xp=function(i){ return n<2?(L+(W-L-R)/2):L+(W-L-R)*i/(n-1); };
+    var yp=function(v){ var f=(v-mn)/(mx-mn); if(T.dir==='low') f=1-f; return Tp+(H-Tp-Bt)*(1-f); };
+    var h='<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="100%" preserveAspectRatio="none" role="img" aria-label="'+esc(T.name)+' gelişim grafiği">';
+    if(!mini){ for(var g=0;g<=4;g++){ var gv=mn+(mx-mn)*g/4, y=yp(gv); h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#22331f"/><text x="'+(L-6)+'" y="'+(y+4)+'" fill="#7a9a7c" font-size="11" text-anchor="end">'+esc(fmt(T,gv))+'</text>'; }
+      X.forEach(function(x,i){ h+='<text x="'+xp(i)+'" y="'+(H-8)+'" fill="#8fb592" font-size="11" text-anchor="middle">'+esc(x)+'</text>'; }); }
+    lines.forEach(function(l){ var d='', on=false; l.pts.forEach(function(q,i){ if(q.v==null){ on=false; return; } d+=(on?'L':'M')+xp(i).toFixed(1)+' '+yp(q.v).toFixed(1)+' '; on=true; });
+      h+='<path d="'+d+'" fill="none" stroke="'+l.c+'" stroke-width="'+(mini?1.6:2.5)+'"'+(l.dash?' stroke-dasharray="6 5"':'')+' vector-effect="non-scaling-stroke"/>';
+      if(!mini) l.pts.forEach(function(q,i){ if(q.v!=null) h+='<circle cx="'+xp(i)+'" cy="'+yp(q.v)+'" r="4" fill="'+l.c+'"/>'; }); });
+    return h+'</svg>'; }
+  window.ftChartSvg=chartSvg;
+  window.ftV_dev=function(B,t){
+    $('ft-title').textContent='Fiziksel Testler › Gelişim'; hacts([]);
+    var TS=tests(t); if(!TS.length){ B.appendChild(el('div','ft-hint','Henüz test yok.')); return; }
+    var T=testGet(view.tid)||TS[0]; view.tid=T.id; view.pids=view.pids||[];
+    var P=el('div','ft-pn'); P.style.flex='1'; P.style.minWidth='0';
+    var ts=el('div','ft-seg'); ts.id='ft-d-tests'; TS.forEach(function(x){ var b=btn(x.id===T.id?'on':'',x.name,function(){ view.tid=x.id; render(); }); b.dataset.tid=x.id; ts.appendChild(b); }); P.appendChild(ts);
+    var avg=series(t,T,null), X=avg.map(function(q){ var d=q.s.date.split('-'); return (+d[2])+' '+AY[+d[1]-1]; });
+    var PL=squad(t), lines=[{c:'#c8e6c9',dash:true,pts:avg}];
+    view.pids=view.pids.filter(function(id){ return PL.some(function(p){ return p.pid===id; }); }).slice(0,3);
+    view.pids.forEach(function(id,i){ lines.push({c:LINE_C[i],pts:series(t,T,id)}); });
+    var ch=el('div','ft-chart'); ch.id='ft-d-chart';
+    var noData=avg.filter(function(q){ return q.v!=null; }).length<1; if(noData) ch.appendChild(el('div','ft-hint','Bu test için henüz sonuç yok.'));
+    P.appendChild(ch);
+    var lg=el('div','ft-legend'); lg.innerHTML='<span><i style="border-top:2px dashed #c8e6c9"></i>Takım ortalaması</span>'; view.pids.forEach(function(id,i){ var p=PL.find(function(x){ return x.pid===id; }); var s=el('span'); s.innerHTML='<i style="background:'+LINE_C[i]+'"></i>'; s.appendChild(document.createTextNode(p?p.name:'')); lg.appendChild(s); });
+    lg.appendChild(el('span','ft-hint',T.dir==='low'?'Bu testte düşük değer iyi; grafik ters çevrildi, yukarı her zaman daha iyi.':'Yukarı daha iyi.')); P.appendChild(lg);
+    // özet
+    var first=function(a){ for(var i=0;i<a.length;i++) if(a[i].v!=null) return a[i].v; return null; }, last=function(a){ for(var i=a.length-1;i>=0;i--) if(a[i].v!=null) return a[i].v; return null; };
+    var info=PL.map(function(p){ var s=series(t,T,p.pid), f=first(s), l=last(s), n=s.filter(function(q){ return q.v!=null; }).length; return {p:p,f:f,l:l,n:n,d:(n>=2)?(T.dir==='low'?f-l:l-f):null}; });
+    var ranked=info.filter(function(x){ return x.d!=null; }).sort(function(a,b){ return b.d-a.d; });
+    var sm=el('div','ft-sum'); var af=first(avg), al=last(avg);
+    var c1=el('div'); c1.innerHTML='<small>Takım ortalaması</small>'; var ce=chgEl(T,al,af); c1.appendChild(el('b',null,fmt(T,al)+' '+T.unit)); if(ce&&avg.filter(function(q){ return q.v!=null; }).length>1) c1.appendChild(ce); sm.appendChild(c1);
+    var c2=el('div'); c2.innerHTML='<small>En çok gelişen</small>'; c2.appendChild(el('b',null,ranked[0]&&ranked[0].d>0?ranked[0].p.name+' ('+(T.dir==='low'?'−':'+')+fmt(T,ranked[0].d)+')':'—')); sm.appendChild(c2);
+    var lastR=ranked[ranked.length-1], allUp=ranked.length&&ranked.every(function(x){ return x.d>0; });
+    var c3=el('div'); c3.innerHTML='<small>'+(allUp?'En az gelişen':'En çok gerileyen')+'</small>'; c3.appendChild(el('b',null,lastR&&ranked.length>1?lastR.p.name+' ('+(lastR.d>0?(T.dir==='low'?'−':'+'):(T.dir==='low'?'+':'−'))+fmt(T,Math.abs(lastR.d))+')':'—')); sm.appendChild(c3);
+    P.appendChild(sm); B.appendChild(P);
+    if(!noData){ var cw=Math.max(300,ch.clientWidth-16), chh=Math.max(160,ch.clientHeight-16); ch.innerHTML=chartSvg(T,X,lines,cw,chh,false); }
+    // oyuncu listesi
+    var R=el('div','ft-pn'); R.style.width='300px'; R.style.flex='none'; R.innerHTML='<div class="ft-ph"><div><h2>Oyuncular</h2><small>Dokun → grafiğe ekle (en fazla 3)</small></div></div>';
+    var sc=el('div','ft-scroll'); info.forEach(function(x){ var on=view.pids.indexOf(x.p.pid); var b=btn('ft-pk'+(on>=0?' on':''),null,function(){ if(on>=0) view.pids.splice(on,1); else { if(view.pids.length>=3){ toast('En fazla 3 oyuncu'); return; } view.pids.push(x.p.pid); } render(); }); b.dataset.pid=x.p.pid;
+      if(on>=0) b.style.borderColor=LINE_C[on]; b.appendChild(el('span','ft-no',String(x.p.num||''))); var nm=el('span',null,x.p.name); nm.style.cssText='flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'; b.appendChild(nm);
+      var rv=el('span'); rv.style.cssText='text-align:right;font-size:12px'; rv.appendChild(el('b',null,x.l==null?'–':fmt(T,x.l))); if(x.n>=2){ var cc=chgEl(T,x.l,x.f); if(cc){ rv.appendChild(el('br')); rv.appendChild(cc); } } b.appendChild(rv); sc.appendChild(b); });
+    R.appendChild(sc); B.appendChild(R);
+  };
+  // ---- Excel'e aktar ----
+  window.ftV_xl=function(B,t){
+    $('ft-title').textContent='Fiziksel Testler › Excel\'e aktar'; hacts([]);
+    var S=view.sid?sesGet(view.sid):null, TS=tests(t), SS=sessions(t);
+    var f=view.f=view.f||{scope:S?'ses':'all',tid:(TS[0]||{}).id,tries:true,lr:true,chg:true,avg:true,name:''};
+    var F=el('div','ft-pn ft-form');
+    function field(lbl,node){ var d=el('div','ft-f'); d.appendChild(el('label','l',lbl)); d.appendChild(node); return d; }
+    var sg=el('div','ft-seg'); sg.id='ft-x-scope'; [['ses','Bu oturum'],['all','Tüm oturumlar'],['test','Tek test, tüm oturumlar']].forEach(function(o){ var b=btn(f.scope===o[0]?'on':'',o[1],function(){ f.scope=o[0]; f.name=''; render(); }); b.dataset.v=o[0]; if(o[0]==='ses'&&!S) b.disabled=true; sg.appendChild(b); }); F.appendChild(field('Kapsam',sg));
+    if(f.scope==='test'){ var ts=el('div','ft-seg'); ts.id='ft-x-test'; TS.forEach(function(x){ var b=btn(f.tid===x.id?'on':'',x.name,function(){ f.tid=x.id; f.name=''; render(); }); b.dataset.tid=x.id; ts.appendChild(b); }); F.appendChild(field('Test',ts)); }
+    var ops=el('div'); ops.style.cssText='display:flex;flex-direction:column;gap:6px';
+    [['tries','Her denemeyi ayrı sütunda ver',f.scope==='ses'],['lr','Sağ / sol değerler ve asimetri',true],['chg','Önceki oturuma göre değişim',true],['avg','Takım ortalaması satırı',true]].forEach(function(o){ if(!o[2]) return; var b=el('label','ft-pk'+(f[o[0]]?' on':'')); b.dataset.o=o[0]; b.innerHTML='<i>'+(f[o[0]]?'✓':'')+'</i>'; b.appendChild(el('span',null,o[1])); b.onclick=function(){ f[o[0]]=!f[o[0]]; render(); }; ops.appendChild(b); });
+    F.appendChild(field('İçerik',ops));
+    var lay=el('div','ft-hint'); lay.textContent=f.scope==='test'?'Tek sayfa: satırlarda oyuncular, sütunlarda oturum tarihleri.':f.scope==='ses'?'"Özet" sayfası + her test ayrı sayfa (denemeler, sonuç, asimetri).':'"Özet" sayfası (oturumların takım ortalamaları) + her test ayrı sayfa (oyuncular × oturum tarihleri).'; F.appendChild(field('Dosya düzeni',lay));
+    var tn=(t.name||'Takim').replace(/\s+/g,''), def=f.scope==='ses'&&S?tn+'_'+(S.name||'test').replace(/\s+/g,'_')+'_'+S.date:f.scope==='test'?tn+'_'+((TS.find(function(x){ return x.id===f.tid; })||{}).name||'test').replace(/\s+/g,'_')+'_tum_oturumlar':tn+'_fiziksel_testler_'+ymd(new Date());
+    if(!f.name) f.name=def;
+    var fi=el('input','ft-in'); fi.id='ft-x-name'; fi.value=f.name; fi.oninput=function(){ f.name=fi.value; }; var fw=el('div'); fw.style.cssText='display:flex;align-items:center;gap:8px'; fw.appendChild(fi); fw.appendChild(el('span','ft-hint','.xlsx')); F.appendChild(field('Dosya adı',fw));
+    var er=el('div','ft-err'); F.appendChild(er);
+    var ac=el('div','ft-acts'); ac.appendChild(el('div')).style.flex='1'; ac.appendChild(btn('kd-btn','İptal',function(){ ftBack(); }));
+    var go=btn('kd-btn kd-pri','Excel dosyasını oluştur',function(){ try{ var wb=buildWb(t,f,S); if(!wb){ er.textContent='Aktarılacak sonuç yok.'; return; }
+        var out=XLSX.write(wb,{bookType:'xlsx',type:'array'}); var name=trn((f.name||def).replace(/\.xlsx$/i,''))+'.xlsx';
+        downloadBlob(new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),name); toast('Excel dosyası hazır: '+name); }catch(e){ console.error(e); er.textContent='Dosya oluşturulamadı: '+e.message; } });
+    go.id='ft-x-go'; ac.appendChild(go); F.appendChild(ac); B.appendChild(F);
+  };
+  function nv(T,v){ return v==null?'':+v.toFixed(T.dec||0); }
+  function sheetName(n,used){ var s=String(n).replace(/[\\\/\?\*\[\]:]/g,' ').slice(0,31).trim()||'Sayfa', b=s, i=2; while(used[s]){ s=(b.slice(0,28)+' '+i++); } used[s]=1; return s; }
+  function buildWb(t,f,S){
+    var wb=XLSX.utils.book_new(), used={'Özet':1}, PL=function(s){ return sesPlayers(s,t); };
+    if(f.scope==='ses'){ if(!S) return null; var TT=sesTests(S), PP=PL(S), C=prevSessions(S,t)[0]||null;
+      var hd=['No','Oyuncu'].concat(TT.map(function(T){ return T.name+' ('+T.unit+')'; })); var rows=[hd];
+      PP.forEach(function(p){ rows.push([p.num||'',p.name].concat(TT.map(function(T){ var r=pRes(S,T,p.pid); return r?nv(T,r.v):''; }))); });
+      if(f.avg) rows.push(['','Takım ortalaması'].concat(TT.map(function(T){ return nv(T,avgOf(T,S,PP.map(function(p){ return p.pid; }))); })));
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'Özet');
+      TT.forEach(function(T){ var SD=sides(T), h=['No','Oyuncu'];
+        SD.forEach(function(sd){ var pre=T.side==='lr'?(sd==='R'?'Sağ ':'Sol '):''; if(f.tries) for(var a=0;a<T.tries;a++) h.push(pre+(a+1)+'. deneme'); if(T.side==='lr'&&f.lr) h.push(pre+'sonuç'); });
+        h.push('Sonuç'); if(T.side==='lr'&&f.lr) h.push('Asimetri %'); if(f.chg&&C) h.push('Değişim'); var R=[h];
+        PP.forEach(function(p){ var r=pRes(S,T,p.pid), m=((S.meas||{})[T.id]||{})[p.pid]||{}, row=[p.num||'',p.name];
+          SD.forEach(function(sd){ if(f.tries) for(var a=0;a<T.tries;a++){ var v=(m[sd]||[])[a]; row.push(v==='x'?'yapamadı':(num(v)==null?'':num(v))); } if(T.side==='lr'&&f.lr) row.push(r?nv(T,sd==='R'?r.R:r.L):''); });
+          row.push(r?nv(T,r.v):''); if(T.side==='lr'&&f.lr) row.push(r&&r.asym!=null?Math.round(r.asym*10)/10:''); if(f.chg&&C){ var po=pRes(C,T,p.pid); row.push(r&&po&&po.v!=null?nv(T,r.v-po.v):''); } R.push(row); });
+        if(f.avg){ var ar=['','Takım ortalaması']; while(ar.length<h.length-1-(T.side==='lr'&&f.lr?1:0)-(f.chg&&C?1:0)) ar.push(''); ar.push(nv(T,avgOf(T,S,PP.map(function(p){ return p.pid; })))); R.push(ar); }
+        XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(R),sheetName(T.name,used)); });
+      return wb; }
+    var TS=f.scope==='test'?[testGet(f.tid)].filter(Boolean):tests(t); if(!TS.length) return null;
+    var SS=sessions(t).slice().reverse();
+    if(f.scope==='all'){ var hs=['Oturum','Tarih'].concat(TS.map(function(T){ return T.name+' ort. ('+T.unit+')'; })), R0=[hs];
+      SS.forEach(function(s){ R0.push([s.name||'Oturum',s.date].concat(TS.map(function(T){ return (s.testIds||[]).indexOf(T.id)>=0?nv(T,avgOf(T,s,s.playerIds||[])):''; }))); });
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(R0),'Özet'); }
+    var any=false;
+    TS.forEach(function(T){ var SX=SS.filter(function(s){ return (s.testIds||[]).indexOf(T.id)>=0; }); if(!SX.length) return; any=true;
+      var ids=[]; SX.forEach(function(s){ (s.playerIds||[]).forEach(function(id){ if(ids.indexOf(id)<0) ids.push(id); }); });
+      var by={}; (t.players||[]).concat(t.left||[]).forEach(function(p){ by[p.pid]=p; });
+      var h=['No','Oyuncu']; SX.forEach(function(s){ h.push(s.date); if(T.side==='lr'&&f.lr){ h.push(s.date+' sağ'); h.push(s.date+' sol'); h.push(s.date+' asimetri %'); } }); if(f.chg&&SX.length>1) h.push('Son değişim');
+      var R=[h]; ids.forEach(function(id){ var p=by[id]||{name:'(silinmiş)',num:''}, row=[p.num||'',p.name], vals=[];
+        SX.forEach(function(s){ var r=pRes(s,T,id); vals.push(r&&r.v); row.push(r?nv(T,r.v):''); if(T.side==='lr'&&f.lr){ row.push(r?nv(T,r.R):''); row.push(r?nv(T,r.L):''); row.push(r&&r.asym!=null?Math.round(r.asym*10)/10:''); } });
+        if(f.chg&&SX.length>1){ var a=vals[vals.length-1], b=vals[vals.length-2]; row.push(a!=null&&b!=null?nv(T,a-b):''); } R.push(row); });
+      if(f.avg){ var ar=['','Takım ortalaması']; SX.forEach(function(s){ ar.push(nv(T,avgOf(T,s,s.playerIds||[]))); if(T.side==='lr'&&f.lr){ ar.push(''); ar.push(''); ar.push(''); } }); R.push(ar); }
+      XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(R),f.scope==='test'?sheetName(T.name,{}):sheetName(T.name,used)); });
+    return any?wb:null; }
+  window.ftBuildWb=buildWb;
+  // ---- takvim: "Test günü" ----
+  window.ftOnDay=function(k){ var t=team(); if(!t) return []; return sessions(t).filter(function(s){ return s.cal&&s.date===k; }); };
+  window.ftOpenSes=function(id){ var s=sesGet(id); if(!s) return; openScreen('fiz'); ftGo(s.status==='done'?{v:'res',sid:id}:{v:'entry',sid:id}); };
+  // ---- Oyuncu Profili: Fiziksel testler sekmesi ----
+  window.ftProfileTab=function(pane,cur){
+    var t=teamFind?teamFind(cur.teamId,'own'):team(); if(!t){ pane.innerHTML='<div class="pf-empty">Takım bulunamadı.</div>'; return; }
+    var pid=cur.pid, TS=recAll(TESTS_KEY).filter(function(x){ return x.teamId===t.id; }), rows=[];
+    TS.forEach(function(T){ var S=series(t,T,pid).filter(function(q){ return q.v!=null; }); if(!S.length) return; rows.push({T:T,S:S}); });
+    if(!rows.length){ pane.innerHTML='<div class="pf-empty">Bu oyuncu için henüz fiziksel test sonucu yok.<br>Sonuçlar Fiziksel Testler modülünde girilir.</div>'; return; }
+    var lastDate='', up=0, warn=[];
+    rows.forEach(function(r){ var L=r.S[r.S.length-1], P=r.S[r.S.length-2]; if(L.s.date>lastDate) lastDate=L.s.date; if(P&&better(r.T,L.v,P.v)) up++;
+      if(r.T.side==='lr'){ var o=pRes(L.s,r.T,pid); if(o&&o.asym!=null&&o.asym>=10) warn.push(r.T.name+' %'+Math.round(o.asym)+' ('+o.weak+' zayıf)'); } });
+    var sm=el('div','ft-psum'); var d=lastDate.split('-');
+    sm.innerHTML='<b>Fiziksel özet</b><span>Son test: '+(+d[2])+' '+AY[+d[1]-1]+' '+d[0]+'</span><span>Gelişen test: '+up+' / '+rows.length+'</span>';
+    var w=el('span',warn.length?'hi':null,warn.length?'⚠ Asimetri: '+warn.join(', '):'Asimetri uyarısı yok'); sm.appendChild(w); pane.appendChild(sm);
+    var L=el('div','ft-plist'), anyLr=rows.some(function(r){ return r.T.side==='lr'; });
+    rows.forEach(function(r){ var T=r.T, Ls=r.S[r.S.length-1], Ps=r.S[r.S.length-2], S=Ls.s, PP=S.playerIds||[];
+      var b=btn('ft-prow',null,function(){ if(window.pfClose) pfClose(); openScreen('fiz'); ftGo({v:'dev',tid:T.id,pids:[pid]}); }); b.dataset.tid=T.id;
+      var n=el('div','ft-pc1'); n.appendChild(el('b',null,T.name)); var dd=S.date.split('-'); n.appendChild(el('small',null,(+dd[2])+' '+AY[+dd[1]-1]+' '+dd[0]+(T.deleted?' · silinmiş test':''))); b.appendChild(n);
+      var v=el('div','ft-pc2'); v.appendChild(el('b',null,fmt(T,Ls.v)+' '+T.unit)); if(Ps){ v.appendChild(el('small',null,'önceki '+fmt(T,Ps.v))); var ch=chgEl(T,Ls.v,Ps.v); if(ch) v.appendChild(ch); } b.appendChild(v);
+      var o=pRes(S,T,pid); if(T.side!=='lr'&&anyLr) b.appendChild(el('div','ft-pc2')); if(T.side==='lr'&&o){ var a=el('div','ft-pc2'); a.appendChild(el('small',null,'Sağ '+fmt(T,o.R)+' · Sol '+fmt(T,o.L))); if(o.asym!=null) a.appendChild(el('span','ft-asym'+(o.asym>=10?' hi':''),'%'+Math.round(o.asym)+' · '+o.weak+' zayıf')); b.appendChild(a); }
+      var rk=PP.map(function(id){ var x=pRes(S,T,id); return {id:id,v:x&&x.v}; }).filter(function(x){ return x.v!=null; }).sort(function(x,y){ return goodSort(T,x.v,y.v); });
+      var pos=rk.findIndex(function(x){ return x.id===pid; })+1, av=avgOf(T,S,PP);
+      var tm=el('div','ft-pc2'); tm.appendChild(el('small',null,'Takım ort. '+fmt(T,av))); tm.appendChild(el('b',null,'Sıra '+pos+' / '+rk.length)); b.appendChild(tm);
+      var sp=el('div','ft-spark'); if(r.S.length>1) sp.innerHTML=chartSvg(T,r.S.map(function(){ return ''; }),[{c:'#7fff5a',pts:r.S}],120,36,true); b.appendChild(sp);
+      L.appendChild(b); });
+    pane.appendChild(L);
+    pane.appendChild(el('div','ft-hint','Teste dokununca Gelişim ekranı bu oyuncu seçili açılır.'));
+  };
+})();
+</script>
 <!-- OYUNCU PROFİLİ (her modülden açılan ortak ekran) -->
 <section id="screen-pf" aria-label="Oyuncu profili">
   <header class="kd-head">
@@ -6288,7 +6850,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
       return {kind:'board',p:Object.assign((window.tmExtraGet&&b.name)?tmExtraGet(b.name):{},{num:b.num,name:b.name,pos:b.pos,pos2:b.pos2}),team:{name:ref.teamName||''},full:false}; }
     return null;
   }
-  window.pfOpen=function(ref){ var r=resolve(ref); if(!r){ if(window.mmToast) mmToast('Oyuncu bulunamadı'); return false; } cur=r; tab='sezon'; $('screen-pf').classList.add('show'); render(); return true; };
+  window.pfOpen=function(ref){ var r=resolve(ref); if(!r){ if(window.mmToast) mmToast('Oyuncu bulunamadı'); return false; } cur=r; tab=(ref&&ref.tab)||'sezon'; $('screen-pf').classList.add('show'); render(); return true; };
   window.pfIsOpen=function(){ return $('screen-pf').classList.contains('show'); };
   window.pfClose=function(){ flushNotes(); $('screen-pf').classList.remove('show'); cur=null; if(window.kdRender) kdRender(); if(window.kddRender) kddRender(); if(window.mgRender) mgRender(); if(window.mgdRender) mgdRender(); };
   window.pfRefresh=function(){ if(!pfIsOpen()||!cur) return; if(cur.kind==='board'){ render(); return; } var r=resolve({kind:cur.kind,teamId:cur.teamId,pid:cur.pid}); if(!r){ pfClose(); return; } cur=r; render(); };
@@ -6327,7 +6889,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
     if(tab==='sezon') renderSeason(pane);
     else if(tab==='antr') renderAtt(pane);
     else if(tab==='sak') injTab(pane,{teamId:cur.teamId,pid:cur.pid,p:cur.p,team:cur.team});
-    else if(tab==='fiz') pane.innerHTML='<div class="pf-empty">Fiziksel Testler modülü eklenince burada son değerler,<br>gelişim grafikleri, takım ortalaması ve asimetri görünecek.</div>';
+    else if(tab==='fiz'){ if(window.ftProfileTab) ftProfileTab(pane,cur); }
     else renderDev(pane);
   }
   var openS=null;
@@ -6595,6 +7157,9 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
       if(window.currentScreen==='tahta' && name!=='tahta' && window.boardSaveLast) boardSaveLast(); // tahtanın son hali saklanır
       if(name!=='tahta' && window.drcActive && drcActive() && !window._drcLeaving) drcForceExit();
       var ap=document.getElementById('screen-ap'), kd=document.getElementById('screen-kd'), mg=document.getElementById('screen-mg');
+      var ft=document.getElementById('screen-ft');
+      if(name==='fiz'){ if(typeof teamIsPersonal==='function'&&teamIsPersonal()){ mmLockShow('Fiziksel Testler'); return; } if(!(window.ftOpen && ftOpen())) return; }
+      if(name!=='fiz' && ft) ft.classList.remove('show');
       if(name==='kadro' && !(window.kdOpen && kdOpen())) return;
       if(name==='mac'){ if(typeof teamIsPersonal==='function'&&teamIsPersonal()){ mmLockShow('Maç Günü'); return; } if(!(window.mgOpen && mgOpen())) return; }
       if(name!=='mac' && mg){ mg.classList.remove('show'); if(window.mgdIsOpen&&mgdIsOpen()) mgdClose(); if(window.mgsIsOpen&&mgsIsOpen()) mgsClose(); }
@@ -6602,6 +7167,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
       if(name==='antrenman'){ if(!window.apOpen||!apOpen()) return; mmTeamMenuClose(); menu.classList.remove('show'); ap.classList.add('show'); }
       else if(name==='kadro'){ if(ap) ap.classList.remove('show'); mmTeamMenuClose(); menu.classList.remove('show'); kd.classList.add('show'); window.currentScreen=name; kdRender(); return; }
       else if(name==='mac'){ if(ap) ap.classList.remove('show'); mmTeamMenuClose(); menu.classList.remove('show'); if(window.kdDlgClose) kdDlgClose(); mg.classList.add('show'); window.currentScreen=name; mgRender(); return; }
+      else if(name==='fiz'){ if(ap) ap.classList.remove('show'); mmTeamMenuClose(); menu.classList.remove('show'); if(window.kdDlgClose) kdDlgClose(); ft.classList.add('show'); window.currentScreen=name; return; }
       else if(name==='menu'){ if(ap) ap.classList.remove('show'); renderMenuTeam(); menu.classList.add('show'); _mmAcctRefresh(); }
       else { if(ap) ap.classList.remove('show'); mmTeamMenuClose(); menu.classList.remove('show'); if(typeof resizePitch==='function') setTimeout(resizePitch,0); }
       window.currentScreen=name;
@@ -6643,6 +7209,7 @@ body.drill-assign .equip-token,body.drill-assign #draw-canvas,body.drill-assign 
     mmApplyHidden();
     if(window.apMenuCard) apMenuCard();
     if(window.mgMenuCard) mgMenuCard();
+    (function(){ var c=document.querySelector('#screen-menu [data-soon="Fiziksel Testler"]'); if(!c) return; c.classList.remove('mm-soon'); c.classList.add('mm-on'); c.setAttribute('data-go','fiz'); var tg=c.querySelector('.mm-tag'); if(tg) tg.style.display=c.classList.contains('mm-locked')?'':'none'; })();
     menu.classList.toggle('mm-personal',personal);
     try{ if(window.mmRenderPanels) mmRenderPanels(); }catch(e){ console.error(e); }
   }
@@ -6845,7 +7412,7 @@ const TEAMS_KEY='tactech_teams_v1', ACTIVE_TEAM_KEY='tactech_activeTeam_v1';
 const DRILLS_KEY='tactech_drills_v1', DFOLDERS_KEY='tactech_drillFolders_v1', SESSIONS_KEY='tactech_sessions_v1';
 // Maç Günü, cezalar ve sakatlıklar (her kayıtta id + updatedAt; takımlar gibi kayıt kayıt birleştirilir)
 const MATCHES_KEY='tactech_matches_v1', SUSP_KEY='tactech_suspensions_v1', INJ_KEY='tactech_injuries_v1';
-function listKeys(){ return [TEAMS_KEY,SAVED_TEAMS_KEY,DRILLS_KEY,DFOLDERS_KEY,SESSIONS_KEY,MATCHES_KEY,SUSP_KEY,INJ_KEY]; }
+function listKeys(){ return [TEAMS_KEY,SAVED_TEAMS_KEY,DRILLS_KEY,DFOLDERS_KEY,SESSIONS_KEY,MATCHES_KEY,SUSP_KEY,INJ_KEY,'tactech_tests_v1','tactech_test_sessions_v1']; }
 // ---- Ortak kayıt yardımcıları (A: veri altyapısı) ----
 function recAll(key){ try{ const a=JSON.parse(stGet(key)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
 function recGet(key,id){ return recAll(key).find(r=>r&&r.id===id)||null; }
@@ -7073,6 +7640,7 @@ function tmLoadIntoModal(id,kind){
       if(isOpen('color-pop')){ colorPopClose(); return true; }
       if(isOpen('drc-dlg')){ drcDlgClose(); return true; }
       if(window.drcActive && drcActive()){ drcCancel(); return true; }
+      if(window.currentScreen==='fiz' && window.ftBack && ftBack()) return true;
       if(window.currentScreen==='antrenman' && window.dpBack && dpBack()) return true;
       if(window.currentScreen==='antrenman' && window.drBack && drBack()) return true;
       if(window.currentScreen!=='menu'){ openScreen('menu'); return true; }
@@ -7188,12 +7756,18 @@ function tmLoadIntoModal(id,kind){
     if(!window.sesOnDay) return;
     days.forEach(function(d,di){
       var L=sesOnDay(ymd(d)).map(function(s){ return {s:s,a:tm(s.start),b:Math.max(tm(s.start)+15,tm(s.end))}; });
-      (window.mgOnDay?mgOnDay(ymd(d)):[]).forEach(function(m){ var a=tm(m.time); L.push({m:m,a:a,b:Math.min(24*60,a+2*(m.halfMin||35)+15)}); }); L.sort(function(p,q){ return p.a-q.a; });
+      (window.mgOnDay?mgOnDay(ymd(d)):[]).forEach(function(m){ var a=tm(m.time); L.push({m:m,a:a,b:Math.min(24*60,a+2*(m.halfMin||35)+15)}); });
+      (window.ftOnDay?ftOnDay(ymd(d)):[]).forEach(function(x){ var a=tm(x.time); L.push({ft:x,a:a,b:Math.min(24*60,a+60)}); }); L.sort(function(p,q){ return p.a-q.a; });
       // kümeler: birbirine değen bloklar aynı kümede, her biri ilk boş sütuna
       var clusters=[],cur=null;
       L.forEach(function(x){ if(!cur||x.a>=cur.end){ cur={items:[],end:x.b,cols:[]}; clusters.push(cur); } cur.end=Math.max(cur.end,x.b);
         var c=0; while(cur.cols[c]!=null&&cur.cols[c]>x.a) c++; cur.cols[c]=x.b; x.col=c; cur.items.push(x); });
       clusters.forEach(function(cl){ var n=cl.cols.length; cl.items.forEach(function(x){
+        if(x.ft){ var fe=document.createElement('button'); fe.type='button'; fe.className='ap-blk ft'; fe.dataset.fsid=x.ft.id;
+          fe.style.top=(x.a/60*HR_H+1)+'px'; fe.style.height=Math.max(22,(x.b-x.a)/60*HR_H-2)+'px';
+          fe.style.left='calc(56px + (100% - 56px) * '+(di+x.col/n)+' / 7 + 2px)'; fe.style.width='calc((100% - 56px) / '+(7*n)+' - 4px)';
+          var fh=document.createElement('b'); fh.textContent='⏱ '+(x.ft.time||''); fe.appendChild(fh); var fs=document.createElement('span'); fs.textContent='Test günü'+(x.ft.name?' · '+x.ft.name:''); fe.appendChild(fs);
+          fe.onclick=function(ev){ ev.stopPropagation(); if(window.ftOpenSes) ftOpenSes(x.ft.id); }; g.appendChild(fe); return; }
         if(x.m){ var me=document.createElement('button'); me.type='button'; me.className='ap-blk mt'; me.dataset.mid=x.m.id; me.dataset.date=ymd(d);
           me.style.top=(x.a/60*HR_H+1)+'px'; me.style.height=Math.max(22,(x.b-x.a)/60*HR_H-2)+'px';
           me.style.left='calc(56px + (100% - 56px) * '+(di+x.col/n)+' / 7 + 2px)'; me.style.width='calc((100% - 56px) / '+(7*n)+' - 4px)';
@@ -7239,7 +7813,7 @@ function tmLoadIntoModal(id,kind){
   }
   // Aylık hücre: saat satırları, sığmayanlar +N, etiket noktaları
   function monthCell(b,k){
-    if(!window.sesOnDay) return; var L=sesOnDay(k), MT=window.mgOnDay?mgOnDay(k):[]; if(MT.length){ b._mt=MT; b.classList.add('has'); } if(!L.length) return;
+    if(!window.sesOnDay) return; var L=sesOnDay(k), MT=window.mgOnDay?mgOnDay(k):[]; if(MT.length){ b._mt=MT; b.classList.add('has'); } var FT=window.ftOnDay?ftOnDay(k):[]; if(FT.length){ b._ft=FT; b.classList.add('has'); } if(!L.length) return;
     var dt=document.createElement('span'); dt.className='ap-mdots'; var tags=[];
     L.forEach(function(s){ (window.sesTags?sesTags(s):[]).forEach(function(t){ if(tags.indexOf(t)<0) tags.push(t); }); });
     tags.forEach(function(t){ var i=document.createElement('i'); i.style.background=(DRILL_TAGS[t]||{}).c||'#888'; dt.appendChild(i); }); b.querySelector('.ap-dn').after(dt);
@@ -7248,9 +7822,9 @@ function tmLoadIntoModal(id,kind){
   // Satırlar hücre yerleşince eklenir: sığan kadar saat, kalanlar +N
   function fillMonthLines(grid){
     grid.querySelectorAll('.ap-day.has').forEach(function(b){
-      var L=(b._mt||[]).map(function(m){ return {mt:m}; }).concat(b._ses||[]); var room=b.clientHeight-28, per=21, max=Math.max(1,Math.floor(room/per));
+      var L=(b._mt||[]).map(function(m){ return {mt:m}; }).concat((b._ft||[]).map(function(x){ return {ft:x}; })).concat(b._ses||[]); var room=b.clientHeight-28, per=21, max=Math.max(1,Math.floor(room/per));
       var show=L.length>max?Math.max(0,max-1):L.length;
-      L.slice(0,show).forEach(function(s){ var r=document.createElement('span'); r.className='ap-ms'; if(s.mt){ r.classList.add('mt'); r.textContent='⚽ '+(s.mt.time||'')+' '+(s.mt.opp||''); } else r.textContent=s.start+'–'+s.end; b.appendChild(r); });
+      L.slice(0,show).forEach(function(s){ var r=document.createElement('span'); r.className='ap-ms'; if(s.mt){ r.classList.add('mt'); r.textContent='⚽ '+(s.mt.time||'')+' '+(s.mt.opp||''); } else if(s.ft){ r.classList.add('ft'); r.textContent='⏱ '+(s.ft.time||'')+' Test günü'; } else r.textContent=s.start+'–'+s.end; b.appendChild(r); });
       if(L.length>show){ var m=document.createElement('span'); m.className='ap-ms more'; m.textContent='+'+(L.length-show); b.appendChild(m); }
     });
   }
@@ -8445,9 +9019,11 @@ function tmLoadIntoModal(id,kind){
       var ev=[];
       (window.mgOnDay?mgOnDay(k):[]).forEach(function(m){ ev.push({t:toMin(m.time)||0,m:m}); });
       (window.sesOnDay?sesOnDay(k):[]).forEach(function(s){ ev.push({t:toMin(s.start)||0,s:s}); });
+      (window.ftOnDay?ftOnDay(k):[]).forEach(function(x){ ev.push({t:toMin(x.time)||0,ft:x}); });
       ev.sort(function(a,b){ return a.t-b.t; });
       ev.slice(0,3).forEach(function(x){
         var b=el('button','mm-ev'+(x.m?' mt':'')); b.type='button';
+        if(x.ft){ b.classList.add('ft'); b.appendChild(el('small',null,'⏱ '+(x.ft.time||''))); b.appendChild(el('b',null,'Test günü')); b.onclick=function(e){ e.stopPropagation(); if(window.ftOpenSes) ftOpenSes(x.ft.id); }; c.appendChild(b); return; }
         if(x.m){ b.appendChild(el('small',null,'⚽ MAÇ · '+(x.m.time||''))); b.appendChild(el('b',null,'vs '+(x.m.opp||'Rakip')));
           b.onclick=function(e){ e.stopPropagation(); openScreen('mac'); if(window.mgSelect) mgSelect(x.m.id); }; }
         else { var s=x.s, dur=(toMin(s.end)||0)-(toMin(s.start)||0); b.appendChild(el('small',null,(s.start||'')+(dur>0?' · '+dur+' dk':'')));
