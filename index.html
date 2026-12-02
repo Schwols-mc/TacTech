@@ -2301,6 +2301,15 @@ async function tmSearch(){
       const crest=tr.querySelector('td.suche-vereinswappen img')?.getAttribute('src')||'';
       items.push({slug:m[1],id:m[2],name:a.textContent.replace(/ /g,' ').trim(),league,country,cnt,crest});
     });
+    // Sayfa yapısı değişmişse: sayfadaki tüm kulüp bağlantılarından topla
+    if(!items.length) doc.querySelectorAll('a[href*="/startseite/verein/"]').forEach(a=>{
+      const m=(a.getAttribute('href')||'').match(/^(?:https?:\/\/[^/]+)?\/([^/]+)\/startseite\/verein\/(\d+)/); if(!m||seen.has(m[2])) return;
+      const name=(a.getAttribute('title')||a.textContent||'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim(); if(!name||name.length>60) return; seen.add(m[2]);
+      const row=a.closest('tr')||a.parentElement; const im=row&&row.querySelector('img[src*="/wappen/"],img[data-src*="/wappen/"]');
+      items.push({slug:m[1],id:m[2],name,league:'',country:(row&&row.querySelector('img.flaggenrahmen')?.getAttribute('title'))||'',cnt:'',crest:im?(im.getAttribute('data-src')||im.getAttribute('src')):''});
+    });
+    if(!items.length && !doc.querySelector('a[href*="/profil/spieler/"],a[href*="/startseite/verein/"]') && /captcha|access denied|cloudflare|verify you are|unusual traffic|zugriff/i.test(doc.documentElement.textContent||'')){
+      impMsg('⚠️ Transfermarkt şu an istekleri engelliyor (çok sayıda istek). Birkaç dakika bekleyip tekrar dene.','#ffdd57'); return; }
     if(!items.length){impMsg('Sonuç bulunamadı. Takımın adını farklı yaz (ör. "Rizespor", "Galatasaray U19").','#ffdd57');return;}
     items.slice(0,15).forEach(it=>{
       const d=document.createElement('div'); d.className='wiki-item';
