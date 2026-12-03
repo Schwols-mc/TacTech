@@ -1,9 +1,26 @@
-// Sayfaya sadece Transfermarkt ve Google (giriş + Drive) köprülerini açar (başka Node erişimi yok)
-const { contextBridge, ipcRenderer } = require('electron');
+// Sayfaya sadece Transfermarkt, Google (giriş + Drive) ve Video Analiz köprülerini açar (başka Node erişimi yok)
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
 contextBridge.exposeInMainWorld('tactechNative', {
   version: 1,
   tmFetch: (url, form) => ipcRenderer.invoke('tm-fetch', url, false, form || null),
   tmFetchImage: (url) => ipcRenderer.invoke('tm-fetch', url, true),
+  // Video Analiz: yalnızca seçilen videolar ve TacTech'in Video Analiz klasörü
+  va: {
+    url: (p) => 'ttvideo://v/' + encodeURIComponent(String(p)),
+    pick: (multi) => ipcRenderer.invoke('va-pick', !!multi),
+    pathOf: (file) => { try { return webUtils.getPathForFile(file) || ''; } catch (e) { return ''; } },
+    allow: (p) => ipcRenderer.invoke('va-allow', p),
+    stat: (p) => ipcRenderer.invoke('va-stat', p),
+    relocate: (name, others) => ipcRenderer.invoke('va-relocate', name, others || []),
+    libDir: () => ipcRenderer.invoke('va-libdir'),
+    outOpen: (sub, name) => ipcRenderer.invoke('va-out-open', sub, name),
+    outWrite: (id, pos, data) => ipcRenderer.invoke('va-out-write', id, pos, data),
+    outClose: (id, ok) => ipcRenderer.invoke('va-out-close', id, !!ok),
+    show: (p) => ipcRenderer.invoke('va-show', p),
+    download: (p) => ipcRenderer.invoke('va-download', p),
+    remove: (p) => ipcRenderer.invoke('va-delete', p),
+    busy: (b) => ipcRenderer.invoke('va-busy', !!b)
+  },
   google: {
     platform: 'windows',
     signIn: () => ipcRenderer.invoke('g-signin'),

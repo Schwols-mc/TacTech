@@ -1,4 +1,5 @@
-const { app, BrowserWindow, Menu, shell, ipcMain, net, safeStorage } = require('electron');
+const { app, BrowserWindow, Menu, shell, ipcMain, net, safeStorage, protocol, dialog } = require('electron');
+const { Readable } = require('stream');
 const path = require('path');
 const http = require('http');
 const crypto = require('crypto');
@@ -159,6 +160,78 @@ ipcMain.handle('g-fetch', async (e, url, opts)=>{
   }catch(err){ return {ok:false,status:0,error:String(err&&err.message||err)}; }
 });
 
+
+// ---- Video Analiz: yerel video dosyaları ----
+// Sayfa diske doğrudan erişemez. Sadece kullanıcının seçtiği (ya da sürüklediği) videolar ve
+// TacTech'in kendi "Video Analiz" klasöründeki dosyalar ttvideo:// adresiyle okunabilir.
+protocol.registerSchemesAsPrivileged([{ scheme: 'ttvideo', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: true } }]);
+const VA_EXT = ['.mp4', '.mov', '.m4v', '.mkv', '.avi', '.webm'];
+let vaAllowed = null, vaBusy = false;
+const vaOut = new Map();
+function vaAllowFile() { return path.join(app.getPath('userData'), 'va-allowed.json'); }
+function vaLoadAllowed() { if (vaAllowed) return vaAllowed; try { vaAllowed = new Set(JSON.parse(fs.readFileSync(vaAllowFile(), 'utf8'))); } catch (e) { vaAllowed = new Set(); } return vaAllowed; }
+function vaKey(p) { return path.resolve(String(p)).toLowerCase(); }
+function vaAllow(p) { const s = vaLoadAllowed(); const k = vaKey(p); if (!s.has(k)) { s.add(k); if (s.size > 5000) { const a = Array.from(s); vaAllowed = new Set(a.slice(a.length - 5000)); } try { fs.writeFileSync(vaAllowFile(), JSON.stringify(Array.from(vaAllowed))); } catch (e) {} } }
+function vaLibDir() { return path.join(app.getPath('documents'), 'TacTech', 'Video Analiz'); }
+function vaInLib(p) { const r = path.resolve(String(p)).toLowerCase(), l = vaLibDir().toLowerCase() + path.sep; return r.startsWith(l); }
+function vaIsOk(p) { if (!p || typeof p !== 'string') return false; if (vaInLib(p)) return true; return vaLoadAllowed().has(vaKey(p)); }
+function vaVidExt(p) { return VA_EXT.indexOf(path.extname(String(p)).toLowerCase()) >= 0; }
+function vaSafeName(s, def) { s = String(s || '').replace(/[\\/:*?"<>|\x00-\x1f]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^\.+/, '').slice(0, 80); return s || def; }
+async function vaInfo(p) { try { const st = await fs.promises.stat(p); if (!st.isFile()) return null; return { path: p, name: path.basename(p), dir: path.dirname(p), size: st.size, mtime: st.mtimeMs }; } catch (e) { return null; } }
+function vaRegisterProtocol() {
+  protocol.handle('ttvideo', async (req) => {
+    try {
+      const u = new URL(req.url); const p = decodeURIComponent(u.pathname.replace(/^\//, ''));
+      if (!vaIsOk(p)) return new Response('izin yok', { status: 403 });
+      const st = await fs.promises.stat(p); const size = st.size;
+      const ext = path.extname(p).toLowerCase(), type = ext === '.webm' ? 'video/webm' : ext === '.mkv' ? 'video/x-matroska' : ext === '.avi' ? 'video/x-msvideo' : 'video/mp4';
+      const h = { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' };
+      const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || '');
+      if (m) { let a = m[1] === '' ? Math.max(0, size - (+m[2] || 0)) : +m[1], b = (m[1] !== '' && m[2] !== '') ? +m[2] : size - 1; b = Math.min(b, size - 1); if (a > b || a >= size) return new Response(null, { status: 416, headers: Object.assign(h, { 'Content-Range': 'bytes */' + size }) });
+        return new Response(Readable.toWeb(fs.createReadStream(p, { start: a, end: b })), { status: 206, headers: Object.assign(h, { 'Content-Range': 'bytes ' + a + '-' + b + '/' + size, 'Content-Length': String(b - a + 1) }) }); }
+      return new Response(Readable.toWeb(fs.createReadStream(p)), { status: 200, headers: Object.assign(h, { 'Content-Length': String(size) }) });
+    } catch (e) { return new Response('yok', { status: 404 }); }
+  });
+}
+// Yarım kalmış dışa aktarmalar (program kapanırken) silinir
+function vaCleanParts(dir, depth) { if (depth > 4) return; let L = []; try { L = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; } L.forEach(d => { const f = path.join(dir, d.name); if (d.isDirectory()) vaCleanParts(f, depth + 1); else if (/\.part$/i.test(d.name)) { try { fs.unlinkSync(f); } catch (e) {} } }); }
+const VA_FILTERS = [{ name: 'Video', extensions: ['mp4', 'mov', 'm4v', 'mkv', 'avi', 'webm'] }];
+ipcMain.handle('va-pick', async (e, multi) => {
+  const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), { title: 'Maç videosu seç', properties: multi ? ['openFile', 'multiSelections'] : ['openFile'], filters: VA_FILTERS });
+  if (r.canceled) return []; const out = []; for (const p of r.filePaths.slice(0, 20)) { if (!vaVidExt(p)) continue; vaAllow(p); const i = await vaInfo(p); if (i) out.push(i); } return out;
+});
+ipcMain.handle('va-allow', async (e, p) => { if (typeof p !== 'string' || !vaVidExt(p)) return null; const i = await vaInfo(p); if (!i) return null; vaAllow(p); return i; });
+ipcMain.handle('va-stat', async (e, p) => (vaIsOk(p) ? await vaInfo(p) : null));
+// Kaynak video bulunamadı: kullanıcı yeni yerini gösterir; aynı klasörde diğer eksik dosyalar da aranır
+ipcMain.handle('va-relocate', async (e, want, others) => {
+  const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), { title: String(want || 'Videoyu bul').slice(0, 120) + ' dosyasını göster', properties: ['openFile'], filters: VA_FILTERS });
+  if (r.canceled || !r.filePaths[0]) return null; const p = r.filePaths[0]; if (!vaVidExt(p)) return null; vaAllow(p);
+  const found = {}; (Array.isArray(others) ? others.slice(0, 50) : []).forEach(n => { const q = path.join(path.dirname(p), path.basename(String(n))); if (vaVidExt(q) && fs.existsSync(q)) { vaAllow(q); found[n] = q; } });
+  return { file: await vaInfo(p), found };
+});
+ipcMain.handle('va-libdir', () => vaLibDir());
+ipcMain.handle('va-out-open', async (e, sub, name) => {
+  const dir = path.join(vaLibDir(), vaSafeName(sub, 'Kişisel')); await fs.promises.mkdir(dir, { recursive: true });
+  const base = vaSafeName(name, 'Analiz'); let f = path.join(dir, base + '.mp4'), n = 2; while (fs.existsSync(f)) f = path.join(dir, base + ' (' + (n++) + ').mp4');
+  const id = crypto.randomBytes(8).toString('hex'); const part = f + '.part'; const fd = await fs.promises.open(part, 'w'); vaOut.set(id, { fd, part, file: f });
+  return { id, path: f };
+});
+ipcMain.handle('va-out-write', async (e, id, pos, data) => { const o = vaOut.get(id); if (!o) return false; const b = Buffer.from(data.buffer ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength) : data); await o.fd.write(b, 0, b.length, Number(pos) || 0); return true; });
+ipcMain.handle('va-out-close', async (e, id, ok) => {
+  const o = vaOut.get(id); if (!o) return null; vaOut.delete(id); try { await o.fd.close(); } catch (x) {}
+  if (!ok) { try { await fs.promises.unlink(o.part); } catch (x) {} return null; }
+  await fs.promises.rename(o.part, o.file); return await vaInfo(o.file);
+});
+ipcMain.handle('va-show', (e, p) => { if (vaIsOk(p) && fs.existsSync(p)) { shell.showItemInFolder(path.resolve(p)); return true; } if (p === 'lib') { fs.mkdirSync(vaLibDir(), { recursive: true }); shell.openPath(vaLibDir()); return true; } return false; });
+// "Bilgisayara da MP4 indir": İndirilenler klasörüne kopya
+ipcMain.handle('va-download', async (e, p) => {
+  if (!vaInLib(p) || !fs.existsSync(p)) return null; const dir = app.getPath('downloads'); const b = path.basename(p, '.mp4'); let f = path.join(dir, b + '.mp4'), n = 2; while (fs.existsSync(f)) f = path.join(dir, b + ' (' + (n++) + ').mp4');
+  await fs.promises.copyFile(p, f); return f;
+});
+// Sil: yalnızca TacTech'in dışa aktardığı dosyalar (asıl maç videosu asla silinmez)
+ipcMain.handle('va-delete', async (e, p) => { if (!vaInLib(p) || path.extname(p).toLowerCase() !== '.mp4') return false; try { await fs.promises.unlink(p); return true; } catch (x) { return false; } });
+ipcMain.handle('va-busy', (e, b) => { vaBusy = !!b; return true; });
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 1400, height: 850, minWidth: 900, minHeight: 560,
@@ -167,10 +240,12 @@ function createWindow() {
     icon: path.join(__dirname, 'app', 'icons', 'icon-512.png'),
     autoHideMenuBar: true,
     show: false,
-    webPreferences: { contextIsolation: true, sandbox: true, preload: path.join(__dirname, 'preload.js') }
+    webPreferences: { contextIsolation: true, sandbox: true, backgroundThrottling: false, preload: path.join(__dirname, 'preload.js') }
   });
   mainWin = win;
   // Ana pencere kapanınca gizli Transfermarkt penceresi de kapanır (uygulama arka planda açık kalmasın)
+  // Dışa aktarma sürerken kapatma uyarısı
+  win.on('close', (ev) => { if (!vaBusy) return; const c = dialog.showMessageBoxSync(win, { type: 'warning', buttons: ['Kapatma', 'Yine de kapat'], defaultId: 0, cancelId: 0, title: 'TacTech', message: 'Dışa aktarma sürüyor, kapatılsın mı?', detail: 'Kapatırsan yarım kalan video silinir. Proje kayıtlı olduğu için bir şey kaybolmaz; sonra yeniden dışa aktarabilirsin.' }); if (c === 0) ev.preventDefault(); else vaBusy = false; });
   win.on('closed', () => { mainWin = null; if (tmWin && !tmWin.isDestroyed()) tmWin.destroy(); });
   Menu.setApplicationMenu(null);
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
@@ -189,6 +264,6 @@ function createWindow() {
 if (!app.requestSingleInstanceLock()) { app.quit(); }
 else {
   app.on('second-instance', () => { const w = mainWin; if (w && !w.isDestroyed()) { if (w.isMinimized()) w.restore(); w.focus(); } });
-  app.whenReady().then(createWindow);
+  app.whenReady().then(() => { vaRegisterProtocol(); setTimeout(() => vaCleanParts(vaLibDir(), 0), 3000); createWindow(); });
   app.on('window-all-closed', () => app.quit());
 }
