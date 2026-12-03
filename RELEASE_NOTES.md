@@ -1,17 +1,20 @@
-## TacTech 0.7.4.1
+## TacTech 0.7.5.0
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
 
-### Düzeltmeler
-- **Video Analiz dışa aktarmada ses gelmiyordu:** maç sesi artık MP4'e ekleniyor (AAC; bilgisayar desteklemezse Opus). Ses alınamazsa uyarı çıkar.
-- **Zaman çizelgesinde "+" ile yakınlaştırınca ekran yana taşıyordu:** artık yalnızca zaman çizelgesi kayar.
+### Video Analiz – Çizim (2. aşama, Windows)
+- **Araçlar:** Oyuncu etiketi (R), Büyüteç (U), Bağlantı (B), Formasyon alanı (H), Mesafe (D), Bölge (Z: dikdörtgen/daire/serbest), Ofsayt hattı (E), Pas kanalı (K), Pas oku (A, eğri olabilir), Koşu oku (Q), Top sürme (W), Çizgi (L), Kalem (P), Metin (T), 1·2·3 (N), X/O (X), Top/koni (J), Dondur (F), Karartma (Y). Seç/taşı: V.
+- **Ayarlar:** renk, kalınlık, düz/kesikli, dolgu, boyut; görünme–kaybolma anı (Ç1 çubuğunun uçlarından da), giriş/çıkış animasyonu.
+- **Oyuncu etiketi:** zemin halkası, ışık, isim/numara (kadrodan), görüş açısı, dolgu; halka oyuncunun arkasından geçer (çim rengine göre ya da oyuncu kutusuyla); anahtar karelerle elle takip.
+- **Dondur–çiz–devam et:** video durur, çizimler sırayla belirir; sonra kaybolur ya da 2 sn kalır.
+- **Perspektif:** 4 nokta ile saha kalibrasyonu; zemin araçları çime yatık çizilir, mesafe metre gösterir; kamera dönüyorsa anahtar kare.
+- **Dışa aktarma:** çizimler, dondurmalar ve takım logosu (köşe, boyut, saydamlık) MP4'e işlenir.
+- "Çizimleriyle çoğalt" seçeneği.
 
-### Video Analiz editörü – yenilikler
-- **Araçlar:** Seçim (S) · Kes (C, beyaz çizgiden keser) · İleriyi seç (A) · İşaretçi (M).
-- **Çoklu seçim:** Ctrl/Shift+tık ve boş yerden sürükleyerek kutu seçimi; seçilenler birlikte taşınır, silinir, çoğaltılır, hızı değiştirilir.
-- **İşaretler:** önemli anlara not düşülür, zaman çizelgesinde bayrak olarak görünür, tıklayınca o ana gidilir.
-- **Kaynaktan sürükle-bırak:** kaynak videoyu zaman çizelgesine sürükleyerek ekle (I–O seçiliyse yalnızca o aralık).
-- **Del** her zaman siler (seçili bölümler, aralık ya da çizgideki bölüm); **Ctrl+Z / Ctrl+Y** her yerde çalışır.
-- **Fare tekerleği** zaman çizelgesini kaydırır, **Ctrl+tekerlek** yakınlaştırır.
-- **Tek panel:** Kaynaklar ve Araçlar aynı panelde başlıktan seçilir; panel ve zaman çizelgesi küçültülebilir.
-- **Ayrı pencere:** video ekranı ayrı pencerede açılıp ikinci ekrana taşınabilir (çift tık: tam ekran).
+### Düzeltmeler ve iyileştirmeler
+- Oynat/duraklat düğmesi fareyle her zaman çalışıyor.
+- Daha ince kontroller, daha alçak zaman çizelgesi, daha büyük video ekranı.
+- İşaretler sağda açılır panelde.
+- Panellerin genişliği ve zaman çizelgesinin yüksekliği sürükleyerek ayarlanır.
+
+**Not:** "Çim rengine göre" gizleme gerçek maç videosunda (gölge, yeşil forma, suni çim) farklı sonuç verebilir; olmazsa "Oyuncu kutusu" seçeneğini kullanın.

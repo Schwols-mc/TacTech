@@ -7792,6 +7792,67 @@ select.va-in{padding-right:8px}
 .va-tl{height:275px}
 .va-tl.min{height:auto}
 .va-tl.min .va-tlh{flex-wrap:nowrap}
+/* 2. kısım: ince kontroller, alçak zaman çizelgesi, ayırıcılar, İşaretler paneli */
+.va-ed{gap:4px}
+.va-ed-top{gap:4px}
+.va-etop{height:48px}
+.va-etop .kd-btn{min-height:38px;height:38px}
+.va-ctl{gap:6px}
+.va-ctl .va-cb2{height:30px;padding:0 9px;font-size:11.5px}
+.va-ctl .va-cb2.pri{width:38px}
+.va-ctl select.va-in{height:30px!important;font-size:12px}
+.va-time{font-size:13px}
+.va-tl{height:200px;padding:6px 10px;gap:4px}
+.va-tlh .va-cb2{height:26px}
+.va-tlh .va-hint{font-size:11px}
+.va-lbls{gap:5px}
+.va-lbls div{font-size:11px}
+.va-mrow{height:16px}
+.va-trk.c1{height:24px}.va-trk.v1{height:42px}.va-trk.a1{height:20px}
+.va-trk.c1 .hint{top:4px}
+.va-seg{top:2px;height:38px;padding:3px 6px}
+.va-seg small{font-size:9.5px}
+.va-au{top:2px;height:16px;font-size:9.5px}
+.va-tr{top:10px}
+.va-ins{height:42px}
+.va-box2{height:117px}
+.va-vsplit{width:6px;flex:none;cursor:col-resize;border-radius:3px;margin:0 -2px;z-index:2}
+.va-vsplit:hover,.va-vsplit.on{background:#3d5a40}
+.va-hsplit{height:6px;flex:none;cursor:row-resize;border-radius:3px;margin:-2px 0}
+.va-hsplit:hover,.va-hsplit.on{background:#3d5a40}
+.va-mpanel{width:280px;flex:none;padding:0;gap:0;overflow:hidden}
+.va-mpanel.min{width:44px}
+.va-ptitle{flex:1;display:flex;align-items:center;padding-left:8px;font-size:13.5px;font-weight:700}
+.va-mkc{width:8px;height:24px;border-radius:3px;flex:none}
+/* çizim */
+.va-view.draw canvas{pointer-events:auto;cursor:default}
+.va-persp{height:28px;padding:0 9px;border-radius:7px;border:1px solid #3d5a40;background:#141e15;color:#c8e6c9;font-size:11.5px;font-weight:700;cursor:pointer}
+.va-persp.on{border-color:#5ad1ff;color:#5ad1ff;background:#1b3340}
+.va-dgh{font-size:10.5px;font-weight:700;color:#8fb592;letter-spacing:.6px;margin-top:4px}
+.va-dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.va-dt{min-height:36px;border-radius:7px;background:#141e15;border:1px solid #2a3d2b;color:#e8f5e9;font-size:11px;font-weight:600;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;padding:2px}
+.va-dt small{font-size:9.5px;color:#8fb592;font-weight:400}
+.va-dt.on{background:#1d3320;border-color:#7fff5a;color:#7fff5a}
+.va-cols{display:flex;gap:6px;flex-wrap:wrap}
+.va-cols button{width:26px;height:26px;border-radius:50%;border:3px solid #182019;cursor:pointer;padding:0;background:#2a3d2b;color:#e8f5e9;font-size:12px}
+.va-cols button.on{border-color:#e8f5e9}
+.va-prow{display:flex;flex-direction:column;gap:4px}
+.va-prow .va-in{height:32px;font-size:12.5px;width:100%}
+.va-range{width:100%;accent-color:#ffdd57}
+.va-tgrid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.va-tgrid2 .va-in{height:32px;width:100%;font-size:12.5px}
+.va-tval{height:30px;width:100%;border-radius:6px;background:#141e15;border:1px solid #3d5a40;color:#e8f5e9;font-size:13px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.va-parts{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+.va-parts .va-ck{min-height:30px;font-size:12.5px}
+.va-layer{min-height:26px;padding:0 8px;border-radius:6px;background:#141e15;border:none;color:#e8f5e9;display:flex;align-items:center;gap:7px;font-size:11.5px;cursor:pointer;text-align:left;width:100%}
+.va-layer.on{background:#1d3320}
+.va-layer i{width:9px;height:9px;border-radius:50%;flex:none}
+.va-dbar{position:absolute;height:6px;border-radius:3px;cursor:pointer;opacity:.9}
+.va-dbar.sel{outline:2px solid #fff;opacity:1}
+.va-dbar .h{position:absolute;top:-3px;bottom:-3px;width:7px;cursor:ew-resize}
+.va-dbar .h.a{left:-3px}.va-dbar .h.b{right:-3px}
+.va-fzb{position:absolute;top:2px;height:38px;border-radius:5px;background:repeating-linear-gradient(45deg,#1b3340 0,#1b3340 5px,#22485a 5px,#22485a 10px);border:1px solid #5ad1ff;color:#bfe8ff;font-size:9.5px;font-weight:700;display:flex;align-items:flex-end;padding:2px 4px;box-sizing:border-box;overflow:hidden;white-space:nowrap;z-index:2;cursor:pointer}
+.va-fzb.sel{border-width:2px;border-color:#fff}
 </style>
 <script type="text/x-lib" id="lib-mp4muxer">/*! mp4-muxer 5.2.2 (MIT) https://github.com/Vanilagy/mp4-muxer */
 var Mp4Muxer=(()=>{var we=Object.defineProperty,at=Object.getOwnPropertyDescriptor,nt=Object.getOwnPropertyNames,ot=Object.prototype.hasOwnProperty,ht=(e,t)=>{for(var s in t)we(e,s,{get:t[s],enumerable:!0})},lt=(e,t,s,r)=>{if(t&&typeof t=="object"||typeof t=="function")for(let a of nt(t))!ot.call(e,a)&&a!==s&&we(e,a,{get:()=>t[a],enumerable:!(r=at(t,a))||r.enumerable});return e},ft=e=>lt(we({},"__esModule",{value:!0}),e),ve=(e,t,s)=>{if(!t.has(e))throw TypeError("Cannot "+s)},i=(e,t,s)=>(ve(e,t,"read from private field"),s?s.call(e):t.get(e)),d=(e,t,s)=>{if(t.has(e))throw TypeError("Cannot add the same private member more than once");t instanceof WeakSet?t.add(e):t.set(e,s)},C=(e,t,s,r)=>(ve(e,t,"write to private field"),r?r.call(e,s):t.set(e,s),s),ut=(e,t,s,r)=>({set _(a){C(e,t,a,s)},get _(){return i(e,t,r)}}),m=(e,t,s)=>(ve(e,t,"access private method"),s),Re={};ht(Re,{ArrayBufferTarget:()=>qe,FileSystemWritableFileStreamTarget:()=>Xe,Muxer:()=>vi,StreamTarget:()=>Te});var p=new Uint8Array(8),z=new DataView(p.buffer),y=e=>[(e%256+256)%256],c=e=>(z.setUint16(0,e,!1),[p[0],p[1]]),dt=e=>(z.setInt16(0,e,!1),[p[0],p[1]]),Pe=e=>(z.setUint32(0,e,!1),[p[1],p[2],p[3]]),n=e=>(z.setUint32(0,e,!1),[p[0],p[1],p[2],p[3]]),mt=e=>(z.setInt32(0,e,!1),[p[0],p[1],p[2],p[3]]),x=e=>(z.setUint32(0,Math.floor(e/2**32),!1),z.setUint32(4,e,!1),[p[0],p[1],p[2],p[3],p[4],p[5],p[6],p[7]]),ge=e=>(z.setInt16(0,2**8*e,!1),[p[0],p[1]]),A=e=>(z.setInt32(0,2**16*e,!1),[p[0],p[1],p[2],p[3]]),ye=e=>(z.setInt32(0,2**30*e,!1),[p[0],p[1],p[2],p[3]]),E=(e,t=!1)=>{let s=Array(e.length).fill(null).map((r,a)=>e.charCodeAt(a));return t&&s.push(0),s},se=e=>e&&e[e.length-1],Ce=e=>{let t;for(let s of e)(!t||s.presentationTimestamp>t.presentationTimestamp)&&(t=s);return t},O=(e,t,s=!0)=>{let r=e*t;return s?Math.round(r):r},Le=e=>{let t=e*(Math.PI/180),s=Math.cos(t),r=Math.sin(t);return[s,r,0,-r,s,0,0,0,1]},Ve=Le(0),je=e=>[A(e[0]),A(e[1]),ye(e[2]),A(e[3]),A(e[4]),ye(e[5]),A(e[6]),A(e[7]),ye(e[8])],X=e=>!e||typeof e!="object"?e:Array.isArray(e)?e.map(X):Object.fromEntries(Object.entries(e).map(([t,s])=>[t,X(s)])),V=e=>e>=0&&e<2**32,v=(e,t,s)=>({type:e,contents:t&&new Uint8Array(t.flat(10)),children:s}),w=(e,t,s,r,a)=>v(e,[y(t),Pe(s),r??[]],a),pt=e=>{let t=512;return e.fragmented?v("ftyp",[E("iso5"),n(t),E("iso5"),E("iso6"),E("mp41")]):v("ftyp",[E("isom"),n(t),E("isom"),e.holdsAvc?E("avc1"):[],E("mp41")])},Se=e=>({type:"mdat",largeSize:e}),ct=e=>({type:"free",size:e}),re=(e,t,s=!1)=>v("moov",null,[wt(t,e),...e.map(r=>vt(r,t)),s?Gt(e):null]),wt=(e,t)=>{let s=O(Math.max(0,...t.filter(l=>l.samples.length>0).map(l=>{const u=Ce(l.samples);return u.presentationTimestamp+u.duration})),Ae),r=Math.max(...t.map(l=>l.id))+1,a=!V(e)||!V(s),o=a?x:n;return w("mvhd",+a,0,[o(e),o(e),n(Ae),o(s),A(1),ge(1),Array(10).fill(0),je(Ve),Array(24).fill(0),n(r)])},vt=(e,t)=>v("trak",null,[gt(e,t),yt(e,t)]),gt=(e,t)=>{let s=Ce(e.samples),r=O(s?s.presentationTimestamp+s.duration:0,Ae),a=!V(t)||!V(r),o=a?x:n,l;return e.info.type==="video"?l=typeof e.info.rotation=="number"?Le(e.info.rotation):e.info.rotation:l=Ve,w("tkhd",+a,3,[o(t),o(t),n(e.id),n(0),o(r),Array(8).fill(0),c(0),c(0),ge(e.info.type==="audio"?1:0),c(0),je(l),A(e.info.type==="video"?e.info.width:0),A(e.info.type==="video"?e.info.height:0)])},yt=(e,t)=>v("mdia",null,[Ct(e,t),St(e.info.type==="video"?"vide":"soun"),Tt(e)]),Ct=(e,t)=>{let s=Ce(e.samples),r=O(s?s.presentationTimestamp+s.duration:0,e.timescale),a=!V(t)||!V(r),o=a?x:n;return w("mdhd",+a,0,[o(t),o(t),n(e.timescale),o(r),c(21956),c(0)])},St=e=>w("hdlr",0,0,[E("mhlr"),E(e),n(0),n(0),n(0),E("mp4-muxer-hdlr",!0)]),Tt=e=>v("minf",null,[e.info.type==="video"?bt():_t(),kt(),At(e)]),bt=()=>w("vmhd",0,1,[c(0),c(0),c(0),c(0)]),_t=()=>w("smhd",0,0,[c(0),c(0)]),kt=()=>v("dinf",null,[Et()]),Et=()=>w("dref",0,0,[n(1)],[zt()]),zt=()=>w("url ",0,1),At=e=>{const t=e.compositionTimeOffsetTable.length>1||e.compositionTimeOffsetTable.some(s=>s.sampleCompositionTimeOffset!==0);return v("stbl",null,[Ot(e),Vt(e),jt(e),$t(e),Ht(e),qt(e),t?Xt(e):null])},Ot=e=>w("stsd",0,0,[n(1)],[e.info.type==="video"?Mt(ri[e.info.codec],e):Rt(ni[e.info.codec],e)]),Mt=(e,t)=>v(e,[Array(6).fill(0),c(1),c(0),c(0),Array(12).fill(0),c(t.info.width),c(t.info.height),n(4718592),n(4718592),n(0),c(1),Array(32).fill(0),c(24),dt(65535)],[ai[t.info.codec](t),t.info.decoderConfig.colorSpace?Ut(t):null]),Bt={bt709:1,bt470bg:5,smpte170m:6},It={bt709:1,smpte170m:6,"iec61966-2-1":13},Dt={rgb:0,bt709:1,bt470bg:5,smpte170m:6},Ut=e=>v("colr",[E("nclx"),c(Bt[e.info.decoderConfig.colorSpace.primaries]),c(It[e.info.decoderConfig.colorSpace.transfer]),c(Dt[e.info.decoderConfig.colorSpace.matrix]),y((e.info.decoderConfig.colorSpace.fullRange?1:0)<<7)]),xt=e=>e.info.decoderConfig&&v("avcC",[...new Uint8Array(e.info.decoderConfig.description)]),Wt=e=>e.info.decoderConfig&&v("hvcC",[...new Uint8Array(e.info.decoderConfig.description)]),Ft=e=>{if(!e.info.decoderConfig)return null;let t=e.info.decoderConfig;if(!t.colorSpace)throw new Error("'colorSpace' is required in the decoder config for VP9.");let s=t.codec.split("."),r=Number(s[1]),a=Number(s[2]),u=(Number(s[3])<<4)+(0<<1)+Number(t.colorSpace.fullRange);return w("vpcC",1,0,[y(r),y(a),y(u),y(2),y(2),y(2),c(0)])},Nt=()=>{let s=(1<<7)+1;return v("av1C",[s,0,0,0])},Rt=(e,t)=>v(e,[Array(6).fill(0),c(1),c(0),c(0),n(0),c(t.info.numberOfChannels),c(16),c(0),c(0),A(t.info.sampleRate)],[oi[t.info.codec](t)]),Pt=e=>{let t=new Uint8Array(e.info.decoderConfig.description);return w("esds",0,0,[n(58753152),y(32+t.byteLength),c(1),y(0),n(75530368),y(18+t.byteLength),y(64),y(21),Pe(0),n(130071),n(130071),n(92307584),y(t.byteLength),...t,n(109084800),y(1),y(2)])},Lt=e=>{let t=3840,s=0;const r=e.info.decoderConfig?.description;if(r){if(r.byteLength<18)throw new TypeError("Invalid decoder description provided for Opus; must be at least 18 bytes long.");const a=ArrayBuffer.isView(r)?new DataView(r.buffer,r.byteOffset,r.byteLength):new DataView(r);t=a.getUint16(10,!0),s=a.getInt16(14,!0)}return v("dOps",[y(0),y(e.info.numberOfChannels),c(t),n(e.info.sampleRate),ge(s),y(0)])},Vt=e=>w("stts",0,0,[n(e.timeToSampleTable.length),e.timeToSampleTable.map(t=>[n(t.sampleCount),n(t.sampleDelta)])]),jt=e=>{if(e.samples.every(s=>s.type==="key"))return null;let t=[...e.samples.entries()].filter(([,s])=>s.type==="key");return w("stss",0,0,[n(t.length),t.map(([s])=>n(s+1))])},$t=e=>w("stsc",0,0,[n(e.compactlyCodedChunkTable.length),e.compactlyCodedChunkTable.map(t=>[n(t.firstChunk),n(t.samplesPerChunk),n(1)])]),Ht=e=>w("stsz",0,0,[n(0),n(e.samples.length),e.samples.map(t=>n(t.size))]),qt=e=>e.finalizedChunks.length>0&&se(e.finalizedChunks).offset>=2**32?w("co64",0,0,[n(e.finalizedChunks.length),e.finalizedChunks.map(t=>x(t.offset))]):w("stco",0,0,[n(e.finalizedChunks.length),e.finalizedChunks.map(t=>n(t.offset))]),Xt=e=>w("ctts",0,0,[n(e.compositionTimeOffsetTable.length),e.compositionTimeOffsetTable.map(t=>[n(t.sampleCount),n(t.sampleCompositionTimeOffset)])]),Gt=e=>v("mvex",null,e.map(Zt)),Zt=e=>w("trex",0,0,[n(e.id),n(1),n(0),n(0),n(0)]),$e=(e,t)=>v("moof",null,[Kt(e),...t.map(Qt)]),Kt=e=>w("mfhd",0,0,[n(e)]),He=e=>{let t=0,s=0,r=0,a=0,o=e.type==="delta";return s|=+o,o?t|=1:t|=2,t<<24|s<<16|r<<8|a},Qt=e=>v("traf",null,[Jt(e),Yt(e),ei(e)]),Jt=e=>{let t=0;t|=8,t|=16,t|=32,t|=131072;let s=e.currentChunk.samples[1]??e.currentChunk.samples[0],r={duration:s.timescaleUnitsToNextSample,size:s.size,flags:He(s)};return w("tfhd",0,t,[n(e.id),n(r.duration),n(r.size),n(r.flags)])},Yt=e=>w("tfdt",1,0,[x(O(e.currentChunk.startTimestamp,e.timescale))]),ei=e=>{let t=e.currentChunk.samples.map(D=>D.timescaleUnitsToNextSample),s=e.currentChunk.samples.map(D=>D.size),r=e.currentChunk.samples.map(He),a=e.currentChunk.samples.map(D=>O(D.presentationTimestamp-D.decodeTimestamp,e.timescale)),o=new Set(t),l=new Set(s),u=new Set(r),g=new Set(a),b=u.size===2&&r[0]!==r[1],U=o.size>1,ie=l.size>1,st=!b&&u.size>1,rt=g.size>1||[...g].some(D=>D!==0),L=0;return L|=1,L|=4*+b,L|=256*+U,L|=512*+ie,L|=1024*+st,L|=2048*+rt,w("trun",1,L,[n(e.currentChunk.samples.length),n(e.currentChunk.offset-e.currentChunk.moofOffset||0),b?n(r[0]):[],e.currentChunk.samples.map((D,ce)=>[U?n(t[ce]):[],ie?n(s[ce]):[],st?n(r[ce]):[],rt?mt(a[ce]):[]])])},ti=e=>v("mfra",null,[...e.map(ii),si()]),ii=(e,t)=>w("tfra",1,0,[n(e.id),n(63),n(e.finalizedChunks.length),e.finalizedChunks.map(r=>[x(O(r.startTimestamp,e.timescale)),x(r.moofOffset),n(t+1),n(1),n(1)])]),si=()=>w("mfro",0,0,[n(0)]),ri={avc:"avc1",hevc:"hvc1",vp9:"vp09",av1:"av01"},ai={avc:xt,hevc:Wt,vp9:Ft,av1:Nt},ni={aac:"mp4a",opus:"Opus"},oi={aac:Pt,opus:Lt},hi=Symbol("isTarget"),ae=class{},qe=class extends ae{constructor(){super(...arguments),this.buffer=null}},Te=class extends ae{constructor(e){if(super(),this.options=e,typeof e!="object")throw new TypeError("StreamTarget requires an options object to be passed to its constructor.");if(e.onData){if(typeof e.onData!="function")throw new TypeError("options.onData, when provided, must be a function.");if(e.onData.length<2)throw new TypeError("options.onData, when provided, must be a function that takes in at least two arguments (data and position). Ignoring the position argument, which specifies the byte offset at which the data is to be written, can lead to broken outputs.")}if(e.chunked!==void 0&&typeof e.chunked!="boolean")throw new TypeError("options.chunked, when provided, must be a boolean.");if(e.chunkSize!==void 0&&(!Number.isInteger(e.chunkSize)||e.chunkSize<1024))throw new TypeError("options.chunkSize, when provided, must be an integer and not smaller than 1024.")}},Xe=class extends ae{constructor(e,t){if(super(),this.stream=e,this.options=t,!(e instanceof FileSystemWritableFileStream))throw new TypeError("FileSystemWritableFileStreamTarget requires a FileSystemWritableFileStream instance.");if(t!==void 0&&typeof t!="object")throw new TypeError("FileSystemWritableFileStreamTarget's options, when provided, must be an object.");if(t&&t.chunkSize!==void 0&&(!Number.isInteger(t.chunkSize)||t.chunkSize<=0))throw new TypeError("options.chunkSize, when provided, must be a positive integer")}},W,j,Ge=class{constructor(){this.pos=0,d(this,W,new Uint8Array(8)),d(this,j,new DataView(i(this,W).buffer)),this.offsets=new WeakMap}seek(e){this.pos=e}writeU32(e){i(this,j).setUint32(0,e,!1),this.write(i(this,W).subarray(0,4))}writeU64(e){i(this,j).setUint32(0,Math.floor(e/2**32),!1),i(this,j).setUint32(4,e,!1),this.write(i(this,W).subarray(0,8))}writeAscii(e){for(let t=0;t<e.length;t++)i(this,j).setUint8(t%8,e.charCodeAt(t)),t%8===7&&this.write(i(this,W));e.length%8!==0&&this.write(i(this,W).subarray(0,e.length%8))}writeBox(e){if(this.offsets.set(e,this.pos),e.contents&&!e.children)this.writeBoxHeader(e,e.size??e.contents.byteLength+8),this.write(e.contents);else{let t=this.pos;if(this.writeBoxHeader(e,0),e.contents&&this.write(e.contents),e.children)for(let a of e.children)a&&this.writeBox(a);let s=this.pos,r=e.size??s-t;this.seek(t),this.writeBoxHeader(e,r),this.seek(s)}}writeBoxHeader(e,t){this.writeU32(e.largeSize?1:t),this.writeAscii(e.type),e.largeSize&&this.writeU64(t)}measureBoxHeader(e){return 8+(e.largeSize?8:0)}patchBox(e){let t=this.pos;this.seek(this.offsets.get(e)),this.writeBox(e),this.seek(t)}measureBox(e){if(e.contents&&!e.children)return this.measureBoxHeader(e)+e.contents.byteLength;{let t=this.measureBoxHeader(e);if(e.contents&&(t+=e.contents.byteLength),e.children)for(let s of e.children)s&&(t+=this.measureBox(s));return t}}};W=new WeakMap,j=new WeakMap;var ne,F,G,Z,oe,be,li=class extends Ge{constructor(e){super(),d(this,oe),d(this,ne,void 0),d(this,F,new ArrayBuffer(2**16)),d(this,G,new Uint8Array(i(this,F))),d(this,Z,0),C(this,ne,e)}write(e){m(this,oe,be).call(this,this.pos+e.byteLength),i(this,G).set(e,this.pos),this.pos+=e.byteLength,C(this,Z,Math.max(i(this,Z),this.pos))}finalize(){m(this,oe,be).call(this,this.pos),i(this,ne).buffer=i(this,F).slice(0,Math.max(i(this,Z),this.pos))}};ne=new WeakMap,F=new WeakMap,G=new WeakMap,Z=new WeakMap,oe=new WeakSet,be=function(e){let t=i(this,F).byteLength;for(;t<e;)t*=2;if(t===i(this,F).byteLength)return;let s=new ArrayBuffer(t),r=new Uint8Array(s);r.set(i(this,G),0),C(this,F,s),C(this,G,r)};var fi=2**24,ui=2,K,N,Q,B,_,he,_e,ke,Ze,Ee,Ke,J,le,ze=class extends Ge{constructor(e){super(),d(this,he),d(this,ke),d(this,Ee),d(this,J),d(this,K,void 0),d(this,N,[]),d(this,Q,void 0),d(this,B,void 0),d(this,_,[]),C(this,K,e),C(this,Q,e.options?.chunked??!1),C(this,B,e.options?.chunkSize??fi)}write(e){i(this,N).push({data:e.slice(),start:this.pos}),this.pos+=e.byteLength}flush(){if(i(this,N).length===0)return;let e=[],t=[...i(this,N)].sort((s,r)=>s.start-r.start);e.push({start:t[0].start,size:t[0].data.byteLength});for(let s=1;s<t.length;s++){let r=e[e.length-1],a=t[s];a.start<=r.start+r.size?r.size=Math.max(r.size,a.start+a.data.byteLength-r.start):e.push({start:a.start,size:a.data.byteLength})}for(let s of e){s.data=new Uint8Array(s.size);for(let r of i(this,N))s.start<=r.start&&r.start<s.start+s.size&&s.data.set(r.data,r.start-s.start);i(this,Q)?(m(this,he,_e).call(this,s.data,s.start),m(this,J,le).call(this)):i(this,K).options.onData?.(s.data,s.start)}i(this,N).length=0}finalize(){i(this,Q)&&m(this,J,le).call(this,!0)}};K=new WeakMap,N=new WeakMap,Q=new WeakMap,B=new WeakMap,_=new WeakMap,he=new WeakSet,_e=function(e,t){let s=i(this,_).findIndex(u=>u.start<=t&&t<u.start+i(this,B));s===-1&&(s=m(this,Ee,Ke).call(this,t));let r=i(this,_)[s],a=t-r.start,o=e.subarray(0,Math.min(i(this,B)-a,e.byteLength));r.data.set(o,a);let l={start:a,end:a+o.byteLength};if(m(this,ke,Ze).call(this,r,l),r.written[0].start===0&&r.written[0].end===i(this,B)&&(r.shouldFlush=!0),i(this,_).length>ui){for(let u=0;u<i(this,_).length-1;u++)i(this,_)[u].shouldFlush=!0;m(this,J,le).call(this)}o.byteLength<e.byteLength&&m(this,he,_e).call(this,e.subarray(o.byteLength),t+o.byteLength)},ke=new WeakSet,Ze=function(e,t){let s=0,r=e.written.length-1,a=-1;for(;s<=r;){let o=Math.floor(s+(r-s+1)/2);e.written[o].start<=t.start?(s=o+1,a=o):r=o-1}for(e.written.splice(a+1,0,t),(a===-1||e.written[a].end<t.start)&&a++;a<e.written.length-1&&e.written[a].end>=e.written[a+1].start;)e.written[a].end=Math.max(e.written[a].end,e.written[a+1].end),e.written.splice(a+1,1)},Ee=new WeakSet,Ke=function(e){let s={start:Math.floor(e/i(this,B))*i(this,B),data:new Uint8Array(i(this,B)),written:[],shouldFlush:!1};return i(this,_).push(s),i(this,_).sort((r,a)=>r.start-a.start),i(this,_).indexOf(s)},J=new WeakSet,le=function(e=!1){for(let t=0;t<i(this,_).length;t++){let s=i(this,_)[t];if(!(!s.shouldFlush&&!e)){for(let r of s.written)i(this,K).options.onData?.(s.data.subarray(r.start,r.end),s.start+r.start);i(this,_).splice(t--,1)}}};var di=class extends ze{constructor(e){super(new Te({onData:(t,s)=>e.stream.write({type:"write",data:t,position:s}),chunked:!0,chunkSize:e.options?.chunkSize}))}},Ae=1e3,mi=["avc","hevc","vp9","av1"],pi=["aac","opus"],ci=2082844800,wi=["strict","offset","cross-track-offset"],h,f,fe,k,T,S,$,H,Oe,R,P,Y,Me,Qe,Be,Je,Ie,Ye,De,et,Ue,tt,ue,xe,M,I,We,it,ee,de,me,Fe,q,te,pe,Ne,vi=class{constructor(e){if(d(this,Me),d(this,Be),d(this,Ie),d(this,De),d(this,Ue),d(this,ue),d(this,M),d(this,We),d(this,ee),d(this,me),d(this,q),d(this,pe),d(this,h,void 0),d(this,f,void 0),d(this,fe,void 0),d(this,k,void 0),d(this,T,null),d(this,S,null),d(this,$,Math.floor(Date.now()/1e3)+ci),d(this,H,[]),d(this,Oe,1),d(this,R,[]),d(this,P,[]),d(this,Y,!1),m(this,Me,Qe).call(this,e),e.video=X(e.video),e.audio=X(e.audio),e.fastStart=X(e.fastStart),this.target=e.target,C(this,h,{firstTimestampBehavior:"strict",...e}),e.target instanceof qe)C(this,f,new li(e.target));else if(e.target instanceof Te)C(this,f,new ze(e.target));else if(e.target instanceof Xe)C(this,f,new di(e.target));else throw new Error(`Invalid target: ${e.target}`);m(this,De,et).call(this),m(this,Be,Je).call(this)}addVideoChunk(e,t,s,r){if(!(e instanceof EncodedVideoChunk))throw new TypeError("addVideoChunk's first argument (sample) must be of type EncodedVideoChunk.");if(t&&typeof t!="object")throw new TypeError("addVideoChunk's second argument (meta), when provided, must be an object.");if(s!==void 0&&(!Number.isFinite(s)||s<0))throw new TypeError("addVideoChunk's third argument (timestamp), when provided, must be a non-negative real number.");if(r!==void 0&&!Number.isFinite(r))throw new TypeError("addVideoChunk's fourth argument (compositionTimeOffset), when provided, must be a real number.");let a=new Uint8Array(e.byteLength);e.copyTo(a),this.addVideoChunkRaw(a,e.type,s??e.timestamp,e.duration,t,r)}addVideoChunkRaw(e,t,s,r,a,o){if(!(e instanceof Uint8Array))throw new TypeError("addVideoChunkRaw's first argument (data) must be an instance of Uint8Array.");if(t!=="key"&&t!=="delta")throw new TypeError("addVideoChunkRaw's second argument (type) must be either 'key' or 'delta'.");if(!Number.isFinite(s)||s<0)throw new TypeError("addVideoChunkRaw's third argument (timestamp) must be a non-negative real number.");if(!Number.isFinite(r)||r<0)throw new TypeError("addVideoChunkRaw's fourth argument (duration) must be a non-negative real number.");if(a&&typeof a!="object")throw new TypeError("addVideoChunkRaw's fifth argument (meta), when provided, must be an object.");if(o!==void 0&&!Number.isFinite(o))throw new TypeError("addVideoChunkRaw's sixth argument (compositionTimeOffset), when provided, must be a real number.");if(m(this,pe,Ne).call(this),!i(this,h).video)throw new Error("No video track declared.");if(typeof i(this,h).fastStart=="object"&&i(this,T).samples.length===i(this,h).fastStart.expectedVideoChunks)throw new Error(`Cannot add more video chunks than specified in 'fastStart' (${i(this,h).fastStart.expectedVideoChunks}).`);let l=m(this,ue,xe).call(this,i(this,T),e,t,s,r,a,o);if(i(this,h).fastStart==="fragmented"&&i(this,S)){for(;i(this,P).length>0&&i(this,P)[0].decodeTimestamp<=l.decodeTimestamp;){let u=i(this,P).shift();m(this,M,I).call(this,i(this,S),u)}l.decodeTimestamp<=i(this,S).lastDecodeTimestamp?m(this,M,I).call(this,i(this,T),l):i(this,R).push(l)}else m(this,M,I).call(this,i(this,T),l)}addAudioChunk(e,t,s){if(!(e instanceof EncodedAudioChunk))throw new TypeError("addAudioChunk's first argument (sample) must be of type EncodedAudioChunk.");if(t&&typeof t!="object")throw new TypeError("addAudioChunk's second argument (meta), when provided, must be an object.");if(s!==void 0&&(!Number.isFinite(s)||s<0))throw new TypeError("addAudioChunk's third argument (timestamp), when provided, must be a non-negative real number.");let r=new Uint8Array(e.byteLength);e.copyTo(r),this.addAudioChunkRaw(r,e.type,s??e.timestamp,e.duration,t)}addAudioChunkRaw(e,t,s,r,a){if(!(e instanceof Uint8Array))throw new TypeError("addAudioChunkRaw's first argument (data) must be an instance of Uint8Array.");if(t!=="key"&&t!=="delta")throw new TypeError("addAudioChunkRaw's second argument (type) must be either 'key' or 'delta'.");if(!Number.isFinite(s)||s<0)throw new TypeError("addAudioChunkRaw's third argument (timestamp) must be a non-negative real number.");if(!Number.isFinite(r)||r<0)throw new TypeError("addAudioChunkRaw's fourth argument (duration) must be a non-negative real number.");if(a&&typeof a!="object")throw new TypeError("addAudioChunkRaw's fifth argument (meta), when provided, must be an object.");if(m(this,pe,Ne).call(this),!i(this,h).audio)throw new Error("No audio track declared.");if(typeof i(this,h).fastStart=="object"&&i(this,S).samples.length===i(this,h).fastStart.expectedAudioChunks)throw new Error(`Cannot add more audio chunks than specified in 'fastStart' (${i(this,h).fastStart.expectedAudioChunks}).`);let o=m(this,ue,xe).call(this,i(this,S),e,t,s,r,a);if(i(this,h).fastStart==="fragmented"&&i(this,T)){for(;i(this,R).length>0&&i(this,R)[0].decodeTimestamp<=o.decodeTimestamp;){let l=i(this,R).shift();m(this,M,I).call(this,i(this,T),l)}o.decodeTimestamp<=i(this,T).lastDecodeTimestamp?m(this,M,I).call(this,i(this,S),o):i(this,P).push(o)}else m(this,M,I).call(this,i(this,S),o)}finalize(){if(i(this,Y))throw new Error("Cannot finalize a muxer more than once.");if(i(this,h).fastStart==="fragmented"){for(let t of i(this,R))m(this,M,I).call(this,i(this,T),t);for(let t of i(this,P))m(this,M,I).call(this,i(this,S),t);m(this,me,Fe).call(this,!1)}else i(this,T)&&m(this,ee,de).call(this,i(this,T)),i(this,S)&&m(this,ee,de).call(this,i(this,S));let e=[i(this,T),i(this,S)].filter(Boolean);if(i(this,h).fastStart==="in-memory"){let t;for(let r=0;r<2;r++){let a=re(e,i(this,$)),o=i(this,f).measureBox(a);t=i(this,f).measureBox(i(this,k));let l=i(this,f).pos+o+t;for(let u of i(this,H)){u.offset=l;for(let{data:g}of u.samples)l+=g.byteLength,t+=g.byteLength}if(l<2**32)break;t>=2**32&&(i(this,k).largeSize=!0)}let s=re(e,i(this,$));i(this,f).writeBox(s),i(this,k).size=t,i(this,f).writeBox(i(this,k));for(let r of i(this,H))for(let a of r.samples)i(this,f).write(a.data),a.data=null}else if(i(this,h).fastStart==="fragmented"){let t=i(this,f).pos,s=ti(e);i(this,f).writeBox(s);let r=i(this,f).pos-t;i(this,f).seek(i(this,f).pos-4),i(this,f).writeU32(r)}else{let t=i(this,f).offsets.get(i(this,k)),s=i(this,f).pos-t;i(this,k).size=s,i(this,k).largeSize=s>=2**32,i(this,f).patchBox(i(this,k));let r=re(e,i(this,$));if(typeof i(this,h).fastStart=="object"){i(this,f).seek(i(this,fe)),i(this,f).writeBox(r);let a=t-i(this,f).pos;i(this,f).writeBox(ct(a))}else i(this,f).writeBox(r)}m(this,q,te).call(this),i(this,f).finalize(),C(this,Y,!0)}};return h=new WeakMap,f=new WeakMap,fe=new WeakMap,k=new WeakMap,T=new WeakMap,S=new WeakMap,$=new WeakMap,H=new WeakMap,Oe=new WeakMap,R=new WeakMap,P=new WeakMap,Y=new WeakMap,Me=new WeakSet,Qe=function(e){if(typeof e!="object")throw new TypeError("The muxer requires an options object to be passed to its constructor.");if(!(e.target instanceof ae))throw new TypeError("The target must be provided and an instance of Target.");if(e.video){if(!mi.includes(e.video.codec))throw new TypeError(`Unsupported video codec: ${e.video.codec}`);if(!Number.isInteger(e.video.width)||e.video.width<=0)throw new TypeError(`Invalid video width: ${e.video.width}. Must be a positive integer.`);if(!Number.isInteger(e.video.height)||e.video.height<=0)throw new TypeError(`Invalid video height: ${e.video.height}. Must be a positive integer.`);const t=e.video.rotation;if(typeof t=="number"&&![0,90,180,270].includes(t))throw new TypeError(`Invalid video rotation: ${t}. Has to be 0, 90, 180 or 270.`);if(Array.isArray(t)&&(t.length!==9||t.some(s=>typeof s!="number")))throw new TypeError(`Invalid video transformation matrix: ${t.join()}`);if(e.video.frameRate!==void 0&&(!Number.isInteger(e.video.frameRate)||e.video.frameRate<=0))throw new TypeError(`Invalid video frame rate: ${e.video.frameRate}. Must be a positive integer.`)}if(e.audio){if(!pi.includes(e.audio.codec))throw new TypeError(`Unsupported audio codec: ${e.audio.codec}`);if(!Number.isInteger(e.audio.numberOfChannels)||e.audio.numberOfChannels<=0)throw new TypeError(`Invalid number of audio channels: ${e.audio.numberOfChannels}. Must be a positive integer.`);if(!Number.isInteger(e.audio.sampleRate)||e.audio.sampleRate<=0)throw new TypeError(`Invalid audio sample rate: ${e.audio.sampleRate}. Must be a positive integer.`)}if(e.firstTimestampBehavior&&!wi.includes(e.firstTimestampBehavior))throw new TypeError(`Invalid first timestamp behavior: ${e.firstTimestampBehavior}`);if(typeof e.fastStart=="object"){if(e.video){if(e.fastStart.expectedVideoChunks===void 0)throw new TypeError("'fastStart' is an object but is missing property 'expectedVideoChunks'.");if(!Number.isInteger(e.fastStart.expectedVideoChunks)||e.fastStart.expectedVideoChunks<0)throw new TypeError("'expectedVideoChunks' must be a non-negative integer.")}if(e.audio){if(e.fastStart.expectedAudioChunks===void 0)throw new TypeError("'fastStart' is an object but is missing property 'expectedAudioChunks'.");if(!Number.isInteger(e.fastStart.expectedAudioChunks)||e.fastStart.expectedAudioChunks<0)throw new TypeError("'expectedAudioChunks' must be a non-negative integer.")}}else if(![!1,"in-memory","fragmented"].includes(e.fastStart))throw new TypeError("'fastStart' option must be false, 'in-memory', 'fragmented' or an object.");if(e.minFragmentDuration!==void 0&&(!Number.isFinite(e.minFragmentDuration)||e.minFragmentDuration<0))throw new TypeError("'minFragmentDuration' must be a non-negative number.")},Be=new WeakSet,Je=function(){if(i(this,f).writeBox(pt({holdsAvc:i(this,h).video?.codec==="avc",fragmented:i(this,h).fastStart==="fragmented"})),C(this,fe,i(this,f).pos),i(this,h).fastStart==="in-memory")C(this,k,Se(!1));else if(i(this,h).fastStart!=="fragmented"){if(typeof i(this,h).fastStart=="object"){let e=m(this,Ie,Ye).call(this);i(this,f).seek(i(this,f).pos+e)}C(this,k,Se(!0)),i(this,f).writeBox(i(this,k))}m(this,q,te).call(this)},Ie=new WeakSet,Ye=function(){if(typeof i(this,h).fastStart!="object")return;let e=0,t=[i(this,h).fastStart.expectedVideoChunks,i(this,h).fastStart.expectedAudioChunks];for(let s of t)s&&(e+=8*Math.ceil(.6666666666666666*s),e+=4*s,e+=12*Math.ceil(.6666666666666666*s),e+=4*s,e+=8*s);return e+=4096,e},De=new WeakSet,et=function(){if(i(this,h).video&&C(this,T,{id:1,info:{type:"video",codec:i(this,h).video.codec,width:i(this,h).video.width,height:i(this,h).video.height,rotation:i(this,h).video.rotation??0,decoderConfig:null},timescale:i(this,h).video.frameRate??57600,samples:[],finalizedChunks:[],currentChunk:null,firstDecodeTimestamp:void 0,lastDecodeTimestamp:-1,timeToSampleTable:[],compositionTimeOffsetTable:[],lastTimescaleUnits:null,lastSample:null,compactlyCodedChunkTable:[]}),i(this,h).audio&&(C(this,S,{id:i(this,h).video?2:1,info:{type:"audio",codec:i(this,h).audio.codec,numberOfChannels:i(this,h).audio.numberOfChannels,sampleRate:i(this,h).audio.sampleRate,decoderConfig:null},timescale:i(this,h).audio.sampleRate,samples:[],finalizedChunks:[],currentChunk:null,firstDecodeTimestamp:void 0,lastDecodeTimestamp:-1,timeToSampleTable:[],compositionTimeOffsetTable:[],lastTimescaleUnits:null,lastSample:null,compactlyCodedChunkTable:[]}),i(this,h).audio.codec==="aac")){let e=m(this,Ue,tt).call(this,2,i(this,h).audio.sampleRate,i(this,h).audio.numberOfChannels);i(this,S).info.decoderConfig={codec:i(this,h).audio.codec,description:e,numberOfChannels:i(this,h).audio.numberOfChannels,sampleRate:i(this,h).audio.sampleRate}}},Ue=new WeakSet,tt=function(e,t,s){let a=[96e3,88200,64e3,48e3,44100,32e3,24e3,22050,16e3,12e3,11025,8e3,7350].indexOf(t),o=s,l="";l+=e.toString(2).padStart(5,"0"),l+=a.toString(2).padStart(4,"0"),a===15&&(l+=t.toString(2).padStart(24,"0")),l+=o.toString(2).padStart(4,"0");let u=Math.ceil(l.length/8)*8;l=l.padEnd(u,"0");let g=new Uint8Array(l.length/8);for(let b=0;b<l.length;b+=8)g[b/8]=parseInt(l.slice(b,b+8),2);return g},ue=new WeakSet,xe=function(e,t,s,r,a,o,l){let u=r/1e6,g=(r-(l??0))/1e6,b=a/1e6,U=m(this,We,it).call(this,u,g,e);return u=U.presentationTimestamp,g=U.decodeTimestamp,o?.decoderConfig&&(e.info.decoderConfig===null?e.info.decoderConfig=o.decoderConfig:Object.assign(e.info.decoderConfig,o.decoderConfig)),{presentationTimestamp:u,decodeTimestamp:g,duration:b,data:t,size:t.byteLength,type:s,timescaleUnitsToNextSample:O(b,e.timescale)}},M=new WeakSet,I=function(e,t){i(this,h).fastStart!=="fragmented"&&e.samples.push(t);const s=O(t.presentationTimestamp-t.decodeTimestamp,e.timescale);if(e.lastTimescaleUnits!==null){let a=O(t.decodeTimestamp,e.timescale,!1),o=Math.round(a-e.lastTimescaleUnits);if(e.lastTimescaleUnits+=o,e.lastSample.timescaleUnitsToNextSample=o,i(this,h).fastStart!=="fragmented"){let l=se(e.timeToSampleTable);l.sampleCount===1?(l.sampleDelta=o,l.sampleCount++):l.sampleDelta===o?l.sampleCount++:(l.sampleCount--,e.timeToSampleTable.push({sampleCount:2,sampleDelta:o}));const u=se(e.compositionTimeOffsetTable);u.sampleCompositionTimeOffset===s?u.sampleCount++:e.compositionTimeOffsetTable.push({sampleCount:1,sampleCompositionTimeOffset:s})}}else e.lastTimescaleUnits=0,i(this,h).fastStart!=="fragmented"&&(e.timeToSampleTable.push({sampleCount:1,sampleDelta:O(t.duration,e.timescale)}),e.compositionTimeOffsetTable.push({sampleCount:1,sampleCompositionTimeOffset:s}));e.lastSample=t;let r=!1;if(!e.currentChunk)r=!0;else{let a=t.presentationTimestamp-e.currentChunk.startTimestamp;if(i(this,h).fastStart==="fragmented"){let o=i(this,T)??i(this,S);const l=i(this,h).minFragmentDuration??1;e===o&&t.type==="key"&&a>=l&&(r=!0,m(this,me,Fe).call(this))}else r=a>=.5}r&&(e.currentChunk&&m(this,ee,de).call(this,e),e.currentChunk={startTimestamp:t.presentationTimestamp,samples:[]}),e.currentChunk.samples.push(t)},We=new WeakSet,it=function(e,t,s){const r=i(this,h).firstTimestampBehavior==="strict",a=s.lastDecodeTimestamp===-1;if(r&&a&&t!==0)throw new Error(`The first chunk for your media track must have a timestamp of 0 (received DTS=${t}).Non-zero first timestamps are often caused by directly piping frames or audio data from a MediaStreamTrack into the encoder. Their timestamps are typically relative to the age of thedocument, which is probably what you want.
@@ -7830,7 +7891,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function folders(){ return recAll(VF_KEY).filter(function(f){ return f&&(f.teamId||'personal')===tkey(); }).sort(function(a,b){ return String(a.name).localeCompare(String(b.name),'tr'); }); }
 
   // ---- zaman çizelgesi hesapları (bölümler arka arkaya; geçiş süreyi değiştirmez) ----
-  function segLen(s){ return s.k==='t'?(+s.d||2):Math.max(0,(s.b-s.a)/(s.sp||1)); }
+  function segLen(s){ if(s.k==='t') return +s.d||2; var f=0; (s.fz||[]).forEach(function(x){ if(x.at>=s.a-1e-6&&x.at<s.b) f+=x.d; }); return Math.max(0,(s.b-s.a)/(s.sp||1))+f; }
   function lay(a){ var t=0; if(!a) return []; return (a.segs||[]).map(function(s,i){ var o={s:s,i:i,t0:t,t1:t+segLen(s)}; t=o.t1; return o; }); }
   function total(a){ var L=lay(a); return L.length?L[L.length-1].t1:0; }
   function srcOf(a,id){ return (a.sources||[]).find(function(x){ return x.id===id; })||null; }
@@ -7979,14 +8040,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if(V.jobs.some(function(j){ return j.id===id; })){ toast('Dışa aktarma bitene kadar bu analiz düzenlenemez'); return; }
     var bad=[]; for(var i=0;i<a.sources.length;i++){ var st=null; try{ st=await N().stat(a.sources[i].path); }catch(e){} miss[a.sources[i].path]=!st; if(!st) bad.push(a.sources[i]); }
     if(bad.length){ missingDlg(a,bad); return; }
-    V.cur=a.id; V.sels=[]; V.rng=null; V.undo=[]; V.redo=[]; V.zoom=0; V.tool='sel'; P.t=0; P.mode='tl'; P.si=P.so=null; V.view='edit'; render(); }
+    V.cur=a.id; V.sels=[]; V.rng=null; V.undo=[]; V.redo=[]; V.zoom=0; V.tool='sel'; V.mode='cut'; V.dtool='sel'; V.dsel=null; V.fsel=null; V.calEdit=false; V.linkPick=null; P.t=0; P.mode='tl'; P.si=P.so=null; V.view='edit'; render(); }
   function cur(){ return V.cur?recGet(VA_KEY,V.cur):null; }
   var saveT=0, A=null; // A: editördeki çalışma kopyası
   function save(){ if(!A) return; clearTimeout(saveT); saveT=setTimeout(function(){ if(!A) return; recPut(VA_KEY,A,'va'); var s=$('va-saved'); if(s){ var d=new Date(); s.textContent='Proje otomatik kaydedildi · '+pad(d.getHours())+':'+pad(d.getMinutes()); } },400); }
-  function snap(){ return JSON.stringify({sources:A.sources,segs:A.segs,marks:A.marks||[]}); }
+  function snap(){ return JSON.stringify({sources:A.sources,segs:A.segs,marks:A.marks||[],draws:A.draws||[]}); }
   function cleanSel(){ V.sels=(V.sels||[]).filter(function(id){ return A.segs.some(function(s){ return s.id===id; }); }); }
-  function change(fn){ V.undo.push(snap()); if(V.undo.length>80) V.undo.shift(); V.redo=[]; fn(); if(A.segs[0]) A.segs[0].tr={t:'cut',d:0.5}; cleanSel(); P.t=Math.min(P.t,total(A)); save(); edRefresh(); }
-  function restore(o){ A.sources=o.sources; A.segs=o.segs; A.marks=o.marks||[]; cleanSel(); P.t=Math.min(P.t,total(A)); save(); edRefresh(); seek(P.t); }
+  function change(fn){ V.undo.push(snap()); if(V.undo.length>80) V.undo.shift(); V.redo=[]; fn(); if(A.segs[0]) A.segs[0].tr={t:'cut',d:0.5}; cleanSel(); cleanDraws(); if(V.fsel&&!fzFind(V.fsel)) V.fsel=null; P.t=Math.min(P.t,total(A)); save(); edRefresh(); }
+  function restore(o){ A.sources=o.sources; A.segs=o.segs; A.marks=o.marks||[]; A.draws=o.draws||[]; if(V.dsel&&!dById(V.dsel)) V.dsel=null; if(V.fsel&&!fzFind(V.fsel)) V.fsel=null; cleanSel(); P.t=Math.min(P.t,total(A)); save(); edRefresh(); seek(P.t); }
   function undo(){ if(!V.undo.length) return; V.redo.push(snap()); restore(JSON.parse(V.undo.pop())); }
   function redo(){ if(!V.redo.length) return; V.undo.push(snap()); restore(JSON.parse(V.redo.pop())); }
   function isSel(id){ return (V.sels||[]).indexOf(id)>=0; }
@@ -7994,7 +8055,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function selSeg(){ var L=selList(); return L.length===1?L[0]:null; }
   function setSel(ids){ V.sels=ids.slice(); }
   // ---- yerleşim (panel / zaman çizelgesi küçültme) ----
-  function ui(){ var s=sets(); return {tab:s.tab||'src',pmin:!!s.pmin,tmin:!!s.tmin}; }
+  function ui(){ var s=sets(); return {tab:s.tab||'src',pmin:!!s.pmin,tmin:!!s.tmin,mmin:s.mmin!==false,pw:s.pw||300,mw:s.mw||280,th:s.th||0}; }
   function vEdit(B){ A=cur(); if(!A){ V.view='lib'; render(); return; } A.marks=A.marks||[];
     var U=ui(), E=el('div','va-ed'); E.id='va-ed';
     var top=el('div','va-etop');
@@ -8003,14 +8064,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
     var nm=el('div'); nm.style.cssText='padding-left:12px;border-left:1px solid #2a3d2b;min-width:0'; var n1=el('div',null,A.name); n1.style.cssText='font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:380px;cursor:pointer'; n1.title='Yeniden adlandır'; n1.onclick=function(){ nameDlg('Analiz adı',A.name,function(v){ A.name=v; save(); n1.textContent=v; }); }; nm.appendChild(n1); var sv=el('div','va-sub','Proje otomatik kaydediliyor'); sv.id='va-saved'; nm.appendChild(sv); top.appendChild(nm);
     var ub=btn('va-cb2','↶',undo); ub.id='va-undo'; ub.title='Geri al (Ctrl+Z)'; ub.setAttribute('aria-label','Geri al'); var rb=btn('va-cb2','↷',redo); rb.id='va-redo'; rb.title='Yinele (Ctrl+Y)'; rb.setAttribute('aria-label','Yinele'); top.appendChild(ub); top.appendChild(rb);
     var sp=el('div'); sp.style.flex='1'; top.appendChild(sp);
-    var tabs=el('div','va-tabs'); tabs.appendChild(btn('on','Kesme')); var cz=btn('','Çizim'); cz.disabled=true; cz.title='Çizim araçları sonraki güncellemede'; tabs.appendChild(cz); top.appendChild(tabs);
+    var tabs=el('div','va-tabs'); tabs.id='va-mtabs'; [['cut','Kesme'],['draw','Çizim']].forEach(function(x){ var b=btn(V.mode===x[0]?'on':'',x[1],function(){ setMode(x[0]); }); b.dataset.m=x[0]; tabs.appendChild(b); }); top.appendChild(tabs);
     var ex=btn('kd-btn kd-pri','Kaydet / dışa aktar',function(){ expDlg(false); }); ex.id='va-export'; top.appendChild(ex);
     E.appendChild(top);
     var T=el('div','va-ed-top');
-    var L=el('div','va-pn va-panel'+(U.pmin?' min':'')); L.id='va-panel'; T.appendChild(L);
+    var L=el('div','va-pn va-panel'+(U.pmin?' min':'')); L.id='va-panel'; if(!U.pmin) L.style.width=U.pw+'px'; T.appendChild(L);
     var M=el('div','va-mid'); M.id='va-mid'; var vw=el('div','va-view'); vw.id='va-view';
     var v=el('video'); v.id='va-v'; v.preload='auto'; v.crossOrigin='anonymous'; v.playsInline=true; vw.appendChild(v);
-    var cv=el('canvas'); cv.id='va-ov'; cv.width=1280; cv.height=720; vw.appendChild(cv);
+    var cv=el('canvas'); cv.id='va-ov'; cv.width=1280; cv.height=720; vw.appendChild(cv); cv.addEventListener('pointerdown',ovDown); cv.addEventListener('pointermove',ovMove); cv.addEventListener('pointerup',ovUp); cv.addEventListener('dblclick',function(){ var d=V.dsel?dById(V.dsel):null; if(d&&d.type==='text') textEdit(d); }); if(V.mode==='draw') vw.classList.add('draw');
     var bd=el('div','va-badge'); bd.id='va-badge'; vw.appendChild(bd); var mg=el('div','va-msg'); mg.id='va-vmsg'; vw.appendChild(mg);
     var po=btn('va-popb',null,popOut); po.id='va-popout'; po.title='Video ekranını ayrı pencerede aç (çift ekran)'; po.setAttribute('aria-label','Video ekranını ayrı pencerede aç'); po.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e8f5e9" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2"></rect><path d="M10 4h10v10M20 4l-8 8"></path></svg><span>Ayrı pencere</span>'; vw.appendChild(po);
     M.appendChild(vw);
@@ -8021,19 +8082,23 @@ If you want to offset all timestamps of a track such that the first one is zero,
     var tm=el('div','va-time'); tm.id='va-time'; C.appendChild(tm); var s2=el('div'); s2.style.flex='1'; C.appendChild(s2);
     var pr=el('select','va-in'); pr.style.height='38px'; pr.setAttribute('aria-label','Önizleme hızı'); [0.5,1,1.5,2].forEach(function(r){ var o=el('option',null,'Önizleme hızı '+spTxt(r)); o.value=r; pr.appendChild(o); }); pr.value=P.rate; pr.onchange=function(){ P.rate=+pr.value; if(P.playing){ var vv=$('va-v'); var s=P.mode==='tl'?(segAt(A,P.t)||{}).s:null; vv.playbackRate=(s&&s.k==='v'?(s.sp||1):1)*P.rate; } }; C.appendChild(pr);
     M.appendChild(C); T.appendChild(M);
+    var MP=el('div','va-pn va-mpanel'+(U.mmin?' min':'')); MP.id='va-mpanel'; T.appendChild(MP);
+    splitter(T,L,'pw',1,180,560); splitter(T,MP,'mw',-1,200,520);
     E.appendChild(T);
-    var TL=el('div','va-tl'+(U.tmin?' min':'')); TL.id='va-tl'; E.appendChild(TL);
+    var hs=el('div','va-hsplit'); hs.id='va-hsplit'; hs.title='Sürükle: zaman çizelgesinin yüksekliği'; E.appendChild(hs);
+    var TL=el('div','va-tl'+(U.tmin?' min':'')); TL.id='va-tl'; if(U.th&&!U.tmin) TL.style.height=U.th+'px'; E.appendChild(TL);
+    hsplit(hs,TL);
     B.appendChild(E);
     edRefresh(); seek(P.t); if(P.pop&&!P.pop.closed) popMark(true); }
   function leaveEdit(){ stopPlay(); popIn(); if(A){ clearTimeout(saveT); recPut(VA_KEY,A,'va'); } A=null; V.view='lib'; render(); }
-  function edRefresh(){ if(!A||V.view!=='edit') return; panelRender(); tlRender(); timeRender();
+  function edRefresh(){ if(!A||V.view!=='edit') return; panelRender(); markPanel(); tlRender(); timeRender();
     var u=$('va-undo'), r=$('va-redo'); if(u) u.disabled=!V.undo.length; if(r) r.disabled=!V.redo.length; }
   // ---- tek panel: Kaynaklar | Araçlar ----
-  function panelRender(){ var L=$('va-panel'); if(!L) return; var U=ui(); L.innerHTML=''; L.classList.toggle('min',U.pmin);
+  function panelRender(){ var L=$('va-panel'); if(!L) return; var U=ui(); L.innerHTML=''; L.classList.toggle('min',U.pmin); L.style.width=U.pmin?'':U.pw+'px'; var sp=L.nextElementSibling; if(sp&&sp.classList.contains('va-vsplit')) sp.style.display=U.pmin?'none':'';
     if(U.pmin){ var o=btn('va-pmin',null,function(){ setsPut({pmin:false}); panelRender(); }); o.setAttribute('aria-label','Paneli aç'); o.title='Paneli aç'; o.innerHTML='<b>»</b><span>Kaynaklar · Araçlar</span>'; L.appendChild(o); return; }
     var hd=el('div','va-ptabs'); [['src','Kaynaklar'],['tools','Araçlar']].forEach(function(x){ var b=btn(U.tab===x[0]?'on':'',x[1],function(){ setsPut({tab:x[0]}); panelRender(); }); b.dataset.tab=x[0]; hd.appendChild(b); });
     var mn=btn('va-pclose','«',function(){ setsPut({pmin:true}); panelRender(); }); mn.title='Paneli küçült'; mn.setAttribute('aria-label','Paneli küçült'); hd.appendChild(mn); L.appendChild(hd);
-    var body=el('div','va-pbody'); L.appendChild(body); if(U.tab==='tools') toolsRender(body); else srcRender(body); }
+    var body=el('div','va-pbody'); L.appendChild(body); if(U.tab==='tools'){ if(V.mode==='draw') drawToolsRender(body); else toolsRender(body); } else srcRender(body); }
   var DRAG_SRC=null;
   function insIndexAt(clientX){ var r=$('va-v1').getBoundingClientRect(), t=(clientX-r.left)/pps(), L=lay(A); for(var i=0;i<L.length;i++){ if(t<(L[i].t0+L[i].t1)/2) return i; } return L.length; }
   function srcRender(L){
@@ -8068,7 +8133,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if(s&&s.k==='v'){ var src=srcOf(A,s.src)||{}; var b=el('div','va-box sel'); var h=el('h4',null,'SEÇİLİ BÖLÜM · '+(A.segs.indexOf(s)+1)); var hs=el('span','va-sub',(src.name||'').replace(/\.[^.]+$/,'')+' '+fmtD(s.a)+'–'+fmtD(s.b)); hs.style.marginLeft='auto'; h.appendChild(hs); b.appendChild(h);
       b.appendChild(el('div','va-lb','Hız')); var sp2=el('div','va-sp'); SPEEDS.forEach(function(v){ var x=btn(s.sp===v?'on':'',spTxt(v),function(){ change(function(){ s.sp=v; }); }); x.dataset.sp=v; sp2.appendChild(x); }); b.appendChild(sp2);
       b.appendChild(el('p',null,fmtS(s.b-s.a)+' → '+fmtS(segLen(s))+'. '+(s.sp<1?'Ağır çekimde maç sesi kapanır.':'Süre hıza göre değişir.')));
-      var r3=el('div','va-sp'); r3.appendChild(btn('va-b2','Çoğalt',dupSel)); r3.appendChild(btn('va-b2 r','Sil',delSel)); b.appendChild(r3);
+      var r3=el('div','va-sp'); r3.appendChild(btn('va-b2','Çoğalt',function(){ dupSel(false); })); r3.appendChild(btn('va-b2','Çizimleriyle çoğalt',function(){ dupSel(true); })); r3.appendChild(btn('va-b2 r','Sil',delSel)); b.appendChild(r3);
       b.appendChild(trSel(s)); R.appendChild(b); }
     if(s&&s.k==='t'){ var b2=el('div','va-box sel'); b2.appendChild(el('h4',null,'BAŞLIK KARTI'));
       var inp=function(lb,k,ph){ var w=el('div'); var l=el('div','va-lb',lb); var i=el('input','va-in'); i.value=s[k]||''; i.placeholder=ph||''; i.setAttribute('aria-label',lb); i.onfocus=function(){ V.undo.push(snap()); V.redo=[]; }; i.oninput=function(){ s[k]=i.value; save(); tlRender(); seek(P.t); }; w.appendChild(l); w.appendChild(i); return w; };
@@ -8081,31 +8146,45 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if(V.rng){ var rb=el('div','va-box rng'); var h2=el('h4',null,'SEÇİLİ ARALIK'); h2.appendChild(el('span',null,fmtT(V.rng[0])+' – '+fmtT(V.rng[1]))); rb.appendChild(h2); rb.appendChild(el('p',null,fmtS(V.rng[1]-V.rng[0])));
       var r5=el('div','va-sp'); var yb=btn('va-b2 y','Yalnızca bunu kaydet',function(){ expDlg(true); }); yb.id='va-rng-exp'; r5.appendChild(yb); var db=btn('va-b2','Aralığı sil',delRange); db.id='va-rng-del'; r5.appendChild(db); rb.appendChild(r5);
       rb.appendChild(btn('va-b2','Seçimi kaldır',function(){ V.rng=null; edRefresh(); })); R.appendChild(rb); }
-    // işaretler
-    var MK=marks(); var mh=el('div','va-lb','İşaretler'+(MK.length?' · '+MK.length:'')); mh.style.marginTop='4px'; R.appendChild(mh);
-    if(!MK.length) R.appendChild(el('p','va-sub','Önemli anları M ile işaretle; sonra işarete tıklayıp o ana atla.'));
-    MK.forEach(function(m){ var r=el('div','va-mk'); var t=btn('va-mkt',m.t==null?'—':fmtT(m.t),function(){ if(m.t!=null){ if(P.mode!=='tl') tlMode(); seek(m.t); } }); t.title='O ana git'; r.appendChild(t);
-      var i=el('input','va-in'); i.value=m.m.note||''; i.placeholder='Not (ör. pres kırıldı)'; i.setAttribute('aria-label','İşaret notu'); i.onfocus=function(){ V.undo.push(snap()); V.redo=[]; }; i.oninput=function(){ m.m.note=i.value; save(); tlMarks(); }; r.appendChild(i);
-      var x=btn('va-mkx','×',function(){ change(function(){ A.marks=A.marks.filter(function(q){ return q!==m.m; }); }); }); x.setAttribute('aria-label','İşareti sil'); r.appendChild(x); R.appendChild(r); }); }
+  }
   function trSel(s){ var w=el('div'); w.style.cssText='display:flex;align-items:center;gap:6px'; var l=el('span','va-lb','Öncesindeki geçiş'); l.style.flex='1'; w.appendChild(l);
     var i=A.segs.indexOf(s); if(i<=0){ w.appendChild(el('span','va-sub','İlk bölüm')); return w; }
     var sl=el('select','va-in'); sl.style.width='130px'; sl.setAttribute('aria-label','Öncesindeki geçiş'); [['cut','Kesme'],['fade','Kararma'],['cross','Çapraz geçiş']].forEach(function(o){ var x=el('option',null,o[1]); x.value=o[0]; sl.appendChild(x); }); sl.value=(s.tr&&s.tr.t)||'cut';
     sl.onchange=function(){ change(function(){ s.tr={t:sl.value,d:(s.tr&&s.tr.d)||0.5}; }); }; w.appendChild(sl);
     if(trOf(s)){ var dl=el('select','va-in'); dl.style.width='72px'; dl.setAttribute('aria-label','Geçiş süresi'); [0.3,0.5,0.75,1].forEach(function(d){ var x=el('option',null,String(d).replace('.',',')+' sn'); x.value=d; dl.appendChild(x); }); dl.value=s.tr.d; dl.onchange=function(){ change(function(){ s.tr.d=+dl.value; }); }; w.appendChild(dl); }
     return w; }
+  // sağdan açılan İşaretler paneli
+  function markPanel(){ var R=$('va-mpanel'); if(!R) return; var U=ui(); R.innerHTML=''; R.classList.toggle('min',U.mmin); R.style.width=U.mmin?'':U.mw+'px'; var sp=R.previousElementSibling; if(sp&&sp.classList.contains('va-vsplit')) sp.style.display=U.mmin?'none':'';
+    var MK=marks();
+    if(U.mmin){ var o=btn('va-pmin',null,function(){ setsPut({mmin:false}); markPanel(); }); o.setAttribute('aria-label','İşaretler panelini aç'); o.title='İşaretler'; o.innerHTML='<b>«</b><span>İşaretler'+(MK.length?' · '+MK.length:'')+'</span>'; R.appendChild(o); return; }
+    var hd=el('div','va-ptabs'); var t=el('div','va-ptitle','İşaretler'+(MK.length?' · '+MK.length:'')); hd.appendChild(t); var mn=btn('va-pclose','»',function(){ setsPut({mmin:true}); markPanel(); }); mn.title='Paneli küçült'; mn.setAttribute('aria-label','İşaretler panelini küçült'); hd.appendChild(mn); R.appendChild(hd);
+    var body=el('div','va-pbody'); R.appendChild(body);
+    body.appendChild(btn('va-dash','+ Beyaz çizgiye işaret koy (M)',addMark));
+    if(!MK.length) body.appendChild(el('p','va-sub','Önemli anları M ile işaretle; sonra işarete tıklayıp o ana atla.'));
+    MK.forEach(function(m){ var r=el('div','va-mk'); var c=el('i','va-mkc'); c.style.background=m.m.col||'#ffdd57'; r.appendChild(c); var tb=btn('va-mkt',m.t==null?'—':fmtT(m.t),function(){ if(m.t!=null){ if(P.mode!=='tl') tlMode(); seek(m.t); } }); tb.title='O ana git'; r.appendChild(tb);
+      var i=el('input','va-in'); i.value=m.m.note||''; i.placeholder='Not (ör. pres kırıldı)'; i.setAttribute('aria-label','İşaret notu'); i.onfocus=function(){ V.undo.push(snap()); V.redo=[]; }; i.oninput=function(){ m.m.note=i.value; save(); tlMarks(); }; r.appendChild(i);
+      var x=btn('va-mkx','×',function(){ change(function(){ A.marks=A.marks.filter(function(q){ return q!==m.m; }); }); }); x.setAttribute('aria-label','İşareti sil'); r.appendChild(x); body.appendChild(r); }); }
+  // panel genişliği ve zaman çizelgesi yüksekliği sürükleyerek değişir
+  function splitter(T,P2,key,dir,mn,mx){ var sp=el('div','va-vsplit'); sp.title='Sürükle: genişlik'; if(dir>0) T.insertBefore(sp,P2.nextSibling); else T.insertBefore(sp,P2);
+    sp.onpointerdown=function(e){ e.preventDefault(); sp.setPointerCapture(e.pointerId); var x0=e.clientX, w0=P2.offsetWidth; sp.classList.add('on');
+      sp.onpointermove=function(ev){ var w=Math.max(mn,Math.min(mx,w0+(ev.clientX-x0)*dir)); P2.style.width=w+'px'; var o={}; o[key]=Math.round(w); setsPut(o); };
+      sp.onpointerup=function(){ sp.onpointermove=null; sp.classList.remove('on'); tlRender(); }; }; }
+  function hsplit(hs,TL){ hs.onpointerdown=function(e){ if(ui().tmin) return; e.preventDefault(); hs.setPointerCapture(e.pointerId); var y0=e.clientY, h0=TL.offsetHeight; hs.classList.add('on');
+      hs.onpointermove=function(ev){ var h=Math.max(150,Math.min(window.innerHeight-260,h0-(ev.clientY-y0))); TL.style.height=h+'px'; setsPut({th:Math.round(h)}); };
+      hs.onpointerup=function(){ hs.onpointermove=null; hs.classList.remove('on'); }; }; }
   function tool(t){ if(t==='cut'){ split(); return; } if(t==='mark'){ addMark(); return; } V.tool=t; if(ui().tab!=='tools'){ setsPut({tab:'tools'}); } panelRender(); var v1=$('va-v1'); if(v1) v1.dataset.tool=t; }
   function timeRender(){ var t=$('va-time'); if(!t||!A) return; if(P.mode==='src'){ var s=srcOf(A,P.srcId); t.innerHTML=fmtT(P.srcT)+' <span>/ '+fmtT(s?s.dur:0)+' · kaynak</span>'; } else t.innerHTML=fmtT(P.t)+' <span>/ '+fmtT(total(A))+'</span>';
-    var pb=$('va-play'); if(pb){ pb.innerHTML=P.playing?'<svg width="16" height="16" viewBox="0 0 24 24" fill="#0e1f10" aria-hidden="true"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="#0e1f10" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>'; pb.setAttribute('aria-label',P.playing?'Durdur':'Oynat'); }
+    var pb=$('va-play'); if(pb&&pb.dataset.st!==String(P.playing)){ pb.dataset.st=String(P.playing); pb.innerHTML=P.playing?'<svg width="16" height="16" viewBox="0 0 24 24" fill="#0e1f10" aria-hidden="true"><rect x="6" y="5" width="4" height="14"></rect><rect x="14" y="5" width="4" height="14"></rect></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="#0e1f10" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>'; pb.setAttribute('aria-label',P.playing?'Durdur':'Oynat'); }
     var ph=$('va-phd'); if(ph&&P.mode==='tl') ph.style.left=(P.t*pps())+'px'; }
 
   // ---- işaretler: video bölümünde kaynak saniyesine, başlıkta bölüme bağlı ----
   function marks(){ var L=lay(A); return (A.marks||[]).map(function(m){ var t=null;
-      if(m.src!=null){ for(var i=0;i<L.length;i++){ var s=L[i].s; if(s.k==='v'&&s.src===m.src&&m.st>=s.a-1e-6&&m.st<=s.b+1e-6){ t=L[i].t0+(m.st-s.a)/s.sp; break; } } }
+      if(m.src!=null){ for(var i=0;i<L.length;i++){ var s=L[i].s; if(s.k==='v'&&s.src===m.src&&m.st>=s.a-1e-6&&m.st<=s.b+1e-6){ t=L[i].t0+s2o(s,m.st,false); break; } } }
       else { var o=L.find(function(x){ return x.s.id===m.seg; }); if(o) t=o.t0+Math.min(m.off||0,o.t1-o.t0); }
       return {m:m,t:t}; }).sort(function(a,b){ return (a.t==null?1e9:a.t)-(b.t==null?1e9:b.t); }); }
   function addMark(){ if(P.mode!=='tl'){ toast('İşaret zaman çizelgesinde konur'); return; } var o=segAt(A,P.t); if(!o) return; var s=o.s, MC=['#ffdd57','#ff8a7a','#5ad1ff','#7fff5a','#c49aff'];
-    change(function(){ var m={id:nid('k'),note:'',col:MC[(A.marks||[]).length%MC.length]}; if(s.k==='v'){ m.src=s.src; m.st=s.a+(P.t-o.t0)*s.sp; } else { m.seg=s.id; m.off=P.t-o.t0; } A.marks=(A.marks||[]).concat([m]); });
-    if(ui().tab!=='tools'){ setsPut({tab:'tools'}); panelRender(); } toast('İşaret eklendi · '+fmtT(P.t)); setTimeout(function(){ var ins=document.querySelectorAll('#va-panel .va-mk input'); var M=marks(); var k=M.findIndex(function(x){ return x.t!=null&&Math.abs(x.t-P.t)<0.02; }); if(ins[k]) ins[k].focus(); },50); }
+    change(function(){ var m={id:nid('k'),note:'',col:MC[(A.marks||[]).length%MC.length]}; if(s.k==='v'){ m.src=s.src; m.st=o2s(s,P.t-o.t0).st; } else { m.seg=s.id; m.off=P.t-o.t0; } A.marks=(A.marks||[]).concat([m]); });
+    if(ui().mmin){ setsPut({mmin:false}); markPanel(); } toast('İşaret eklendi · '+fmtT(P.t)); setTimeout(function(){ var ins=document.querySelectorAll('#va-mpanel .va-mk input'); var M=marks(); var k=M.findIndex(function(x){ return x.t!=null&&Math.abs(x.t-P.t)<0.02; }); if(ins[k]) ins[k].focus(); },50); }
   function tlMarks(){ var R=$('va-mrow'); if(!R) return; R.innerHTML=''; var k=pps(); marks().forEach(function(x){ if(x.t==null) return; var f=btn('va-flag',null,function(){ if(P.mode!=='tl') tlMode(); seek(x.t); }); f.style.left=(x.t*k)+'px'; f.style.setProperty('--c',x.m.col||'#ffdd57'); f.title=(x.m.note||'İşaret')+' · '+fmtT(x.t); f.setAttribute('aria-label','İşaret '+fmtT(x.t)+(x.m.note?' '+x.m.note:'')); if(x.m.note) f.appendChild(el('span',null,x.m.note)); R.appendChild(f); }); }
 
   // ---- zaman çizelgesi ----
@@ -8114,21 +8193,20 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function tlRender(){ var TL=$('va-tl'); if(!TL||!A) return; var U=ui(); var keepScroll=$('va-scr')?$('va-scr').scrollLeft:0; TL.innerHTML=''; TL.classList.toggle('min',U.tmin);
     var h=el('div','va-tlh'); var mn=btn('va-cb2',U.tmin?'▴ Zaman çizelgesi':'▾',function(){ setsPut({tmin:!ui().tmin}); tlRender(); }); mn.id='va-tlmin'; mn.title=U.tmin?'Zaman çizelgesini aç':'Zaman çizelgesini küçült'; mn.setAttribute('aria-label',mn.title); h.appendChild(mn);
     if(U.tmin){ h.appendChild(el('span',null,A.segs.length+' bölüm · '+fmtD(total(A)))); TL.appendChild(h); return; }
-    h.appendChild(el('b',null,'Zaman çizelgesi')); h.appendChild(el('span',null,'Sürükle: sırala · uçlardan tut: kısalt · tekerlek: kaydır · Ctrl+tekerlek: yakınlaştır'));
+    h.appendChild(el('b',null,'Zaman çizelgesi')); var hint=el('span',null,'Sürükle: sırala · uçlardan tut: kısalt · tekerlek: kaydır · Ctrl+tekerlek: yakınlaştır'); hint.className='va-hint'; h.appendChild(hint);
     var sp=el('span'); sp.style.flex='1'; h.appendChild(sp);
     var tb=btn('va-cb2','+ Başlık',addTitle); tb.id='va-addtitle'; tb.style.color='#7fff5a'; h.appendChild(tb);
     var mg=btn('va-cb2','Mıknatıs: '+(V.magnet?'açık':'kapalı'),function(){ V.magnet=!V.magnet; tlRender(); }); h.appendChild(mg);
     var zm=btn('va-cb2','−',function(){ zoomAt(-2); }); zm.setAttribute('aria-label','Uzaklaştır'); h.appendChild(zm); var zp=btn('va-cb2','+',function(){ var s=$('va-scr'); var r=s?s.getBoundingClientRect():null; zoomAt(2,r?r.left+P.t*pps()-s.scrollLeft:null); }); zp.setAttribute('aria-label','Yakınlaştır'); h.appendChild(zp);
     TL.appendChild(h);
-    var W=el('div','va-tlw'); var lb=el('div','va-lbls'); lb.innerHTML='<div style="height:18px;color:#8fb592">İşaret</div><div style="height:28px"><span style="color:#ffdd57">Ç1</span>Çizimler</div><div style="height:56px"><span style="color:#7fff5a">V1</span>Video</div><div style="height:28px"><span style="color:#9fb8d8">A1</span>Maç sesi</div><div style="height:26px;color:#7a9a7c">A2 Müzik</div>'; W.appendChild(lb);
+    var W=el('div','va-tlw'); var lb=el('div','va-lbls'); lb.innerHTML='<div style="height:16px;color:#8fb592">İşaret</div><div style="height:24px"><span style="color:#ffdd57">Ç1</span>Çizim</div><div style="height:42px"><span style="color:#7fff5a">V1</span>Video</div><div style="height:20px"><span style="color:#9fb8d8">A1</span>Ses</div>'; W.appendChild(lb);
     var sc=el('div','va-scr'); sc.id='va-scr'; W.appendChild(sc); TL.appendChild(W);
     var k=pps(), T=total(A), inn=el('div','va-tin'); sc.appendChild(inn); inn.style.width=Math.max(T*k+20,sc.clientWidth)+'px';
     var ru=el('div','va-ruler'); ru.id='va-ruler'; var step=[0.5,1,2,5,10,15,30,60,120,300,600].find(function(s){ return s*k>=70; })||1200; for(var t=0;t<=T+0.001;t+=step){ var x=el('span',null,step<1?fmtT(t):fmtD(t)); x.style.left=(t*k)+'px'; ru.appendChild(x); } inn.appendChild(ru);
     var mr=el('div','va-mrow'); mr.id='va-mrow'; inn.appendChild(mr);
-    var c1=el('div','va-trk c1'); c1.appendChild(el('span','hint','Çizimler sonraki güncellemede')); inn.appendChild(c1);
+    var c1=el('div','va-trk c1'); c1.id='va-c1'; inn.appendChild(c1);
     var v1=el('div','va-trk v1'); v1.id='va-v1'; v1.dataset.tool=V.tool; inn.appendChild(v1);
     var a1=el('div','va-trk a1'); inn.appendChild(a1);
-    var a2=el('div','va-trk a2','Sonraki aşama: müzik ya da ses dosyası'); inn.appendChild(a2);
     var L=lay(A);
     L.forEach(function(o){ var s=o.s, src=srcOf(A,s.src), ci=src?src.color%COL.length:0;
       var d=el('div','va-seg'+(isSel(s.id)?' sel':'')); d.dataset.id=s.id; d.style.left=(o.t0*k)+'px'; d.style.width=Math.max(4,(o.t1-o.t0)*k-3)+'px';
@@ -8139,7 +8217,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
       segPointer(d,s,o);
       if(s.k==='v'){ var au=el('div','va-au'+(s.sp<1?' off':''),s.sp<1?'sessiz (ağır çekim)':'maç sesi'); au.style.left=(o.t0*k)+'px'; au.style.width=Math.max(4,(o.t1-o.t0)*k-3)+'px'; a1.appendChild(au); }
       if(o.i>0){ var tr=trOf(s), x=btn('va-tr'+(tr?'':' cut'),null,function(e){ trPop(s,x); }); x.style.left=(o.t0*k-1.5)+'px'; x.innerHTML='<i></i><b>'+(tr?(tr.t==='fade'?'K':'Ç'):'')+'</b>'; x.setAttribute('aria-label','Geçiş: '+(tr?(tr.t==='fade'?'Kararma':'Çapraz geçiş'):'Kesme')); x.title=x.getAttribute('aria-label'); v1.appendChild(x); } });
-    if(V.rng){ var r=el('div','va-rng'); r.style.left=(V.rng[0]*k)+'px'; r.style.width=Math.max(3,(V.rng[1]-V.rng[0])*k)+'px'; r.style.top='21px'; r.style.height='141px'; inn.appendChild(r); }
+    drawTrack(c1,v1,k,L);
+    if(V.rng){ var r=el('div','va-rng'); r.style.left=(V.rng[0]*k)+'px'; r.style.width=Math.max(3,(V.rng[1]-V.rng[0])*k)+'px'; r.style.top='21px'; r.style.height='117px'; inn.appendChild(r); }
     var ph=el('div','va-ph'); ph.id='va-phd'; ph.style.left=(P.t*k)+'px'; ph.style.display=P.mode==='tl'?'':'none'; inn.appendChild(ph);
     var scrub=function(e){ var r=inn.getBoundingClientRect(); var t=Math.max(0,Math.min(total(A),(e.clientX-r.left)/pps())); if(P.mode!=='tl') tlMode(); seek(t); };
     ru.onpointerdown=function(e){ ru.setPointerCapture(e.pointerId); scrub(e); ru.onpointermove=scrub; ru.onpointerup=function(){ ru.onpointermove=null; }; };
@@ -8159,8 +8238,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       var a=0,b=src.dur; if(P.mode==='src'&&P.srcId===id&&P.si!=null&&P.so!=null&&P.so-P.si>=0.2){ a=P.si; b=P.so; } var at=insIndexAt(e.clientX), nn=nid('g'); if(P.mode==='src') tlMode();
       change(function(){ A.segs.splice(at,0,{id:nn,k:'v',src:id,a:a,b:b,sp:1,tr:{t:'cut',d:0.5}}); setSel([nn]); }); var o=lay(A).find(function(x){ return x.s.id===nn; }); if(o) seek(o.t0); toast('Video zaman çizelgesine eklendi'); });
     sc.scrollLeft=keepScroll; tlMarks();
-    var lg=el('div','va-leg'); A.sources.forEach(function(s){ var x=el('span'); var i=el('i'); i.style.background=COL[s.color%COL.length]; x.appendChild(i); x.appendChild(document.createTextNode(s.name.replace(/\.[^.]+$/,''))); lg.appendChild(x); });
-    lg.insertAdjacentHTML('beforeend','<span><i style="background:#2a352b;border:1px solid #8fb592"></i>Başlık kartı</span><span>Geçiş: K kararma · Ç çapraz</span><span><i style="background:#ffdd57"></i>Seçim (I – O)</span>'); TL.appendChild(lg); }
+  }
   // tıklama ile seçim: Seçim aracı (Ctrl/Shift ile ekle) ya da İleriyi seç
   function clickSel(s,e){ var i=A.segs.indexOf(s);
     if(V.tool==='fwd'){ setSel(A.segs.slice(i).map(function(x){ return x.id; })); return; }
@@ -8194,14 +8272,23 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // ---- düzenleme işlemleri ----
   // Kes (C): beyaz çizginin olduğu yerden keser
   function split(){ if(P.mode!=='tl'){ toast('Kesmek için kaynaktan çık (Esc)'); return; } var o=segAt(A,P.t); if(!o) return; var s=o.s, lt=P.t-o.t0; if(lt<0.1||o.t1-P.t<0.1){ toast('Kesmek için beyaz çizgiyi bölümün içine getir'); return; }
-    change(function(){ var n=JSON.parse(JSON.stringify(s)); n.id=nid('g'); n.tr={t:'cut',d:0.5}; if(s.k==='t'){ n.d=Math.round((s.d-lt)*10)/10; s.d=Math.round(lt*10)/10; } else { var m=s.a+lt*s.sp; n.a=m; s.b=m; } A.segs.splice(A.segs.indexOf(s)+1,0,n); if(isSel(s.id)) V.sels.push(n.id); }); }
+    var mm=o2s(s,lt); if(mm.fz){ toast('Dondurmanın içinden kesilmez'); return; }
+    change(function(){ var n=splitSeg(s,lt); A.segs.splice(A.segs.indexOf(s)+1,0,n); if(isSel(s.id)) V.sels.push(n.id); }); }
+  // bölümü lt (bölüm içi çıktı saniyesi) noktasından ikiye ayırır; sonraki yarıya düşen çizimler ve dondurmalar yeni bölüme geçer
+  function splitSeg(s,lt){ var n=JSON.parse(JSON.stringify(s)); n.id=nid('g'); n.tr={t:'cut',d:0.5};
+    if(s.k==='t'){ n.d=Math.round((s.d-lt)*10)/10; s.d=Math.round(lt*10)/10; (A.draws||[]).forEach(function(d){ if(d.seg===s.id&&d.s0>=lt){ d.seg=n.id; d.s0-=lt; d.s1-=lt; } }); return n; }
+    var m=o2s(s,lt).st; n.a=m; s.b=m; n.fz=(s.fz||[]).filter(function(f){ return f.at>=m; }); s.fz=(s.fz||[]).filter(function(f){ return f.at<m; });
+    var fzIds={}; n.fz.forEach(function(f){ fzIds[f.id]=1; }); (A.draws||[]).forEach(function(d){ if(d.seg!==s.id) return; if(d.fz?fzIds[d.fz]:d.s0>=m) d.seg=n.id; });
+    if(s.cal) n.cal=JSON.parse(JSON.stringify(s.cal)); return n; }
   function delSel(){ var L=selList(); if(!L.length) return; if(!A.segs.some(function(s){ return s.k==='v'&&!isSel(s.id); })){ toast('Son video bölümü silinemez'); return; }
     change(function(){ A.segs=A.segs.filter(function(s){ return !isSel(s.id); }); if(s0()) s0().tr={t:'cut',d:0.5}; setSel([]); }); }
   function s0(){ return A.segs[0]; }
   function delAny(){ if(P.mode==='src'){ tlMode(); } if(selList().length){ delSel(); return; } if(V.rng){ delRange(); return; } var o=segAt(A,P.t); if(o){ setSel([o.s.id]); delSel(); } }
-  function dupSel(){ var L=selList(); if(!L.length) return; var last=A.segs.indexOf(L[L.length-1]); var cp=L.map(function(s){ var n=JSON.parse(JSON.stringify(s)); n.id=nid('g'); return n; }); cp[0].tr={t:'cut',d:0.5};
-    change(function(){ A.segs.splice.apply(A.segs,[last+1,0].concat(cp)); setSel(cp.map(function(x){ return x.id; })); }); var o=lay(A).find(function(x){ return x.s.id===cp[0].id; }); if(o) seek(o.t0); }
-  function cutAt(t){ var L=lay(A); for(var i=0;i<L.length;i++){ var o=L[i]; if(t>o.t0+0.02&&t<o.t1-0.02){ var s=o.s, n=JSON.parse(JSON.stringify(s)); n.id=nid('g'); n.tr={t:'cut',d:0.5}; var lt=t-o.t0; if(s.k==='t'){ n.d=s.d-lt; s.d=lt; } else { var m=s.a+lt*s.sp; n.a=m; s.b=m; } A.segs.splice(i+1,0,n); return; } } }
+  function dupSel(withDraws){ withDraws=withDraws===true; var L=selList(); if(!L.length) return; var last=A.segs.indexOf(L[L.length-1]), idm={};
+    var cp=L.map(function(s){ var n=JSON.parse(JSON.stringify(s)); n.id=nid('g'); idm[s.id]=n.id; if(!withDraws) n.fz=[]; else (n.fz||[]).forEach(function(f){ var o=f.id; f.id=nid('f'); idm[o]=f.id; }); return n; }); cp[0].tr={t:'cut',d:0.5};
+    change(function(){ A.segs.splice.apply(A.segs,[last+1,0].concat(cp)); setSel(cp.map(function(x){ return x.id; }));
+      if(withDraws){ var nd=[], tm={}; (A.draws||[]).forEach(function(d){ if(!idm[d.seg]) return; var n=JSON.parse(JSON.stringify(d)); n.id=nid('d'); tm[d.id]=n.id; n.seg=idm[d.seg]; if(n.fz) n.fz=idm[n.fz]; nd.push(n); }); nd.forEach(function(n){ if(n.tags) n.tags=n.tags.map(function(id){ return tm[id]||id; }); if(n.tag) n.tag=tm[n.tag]||n.tag; }); A.draws=(A.draws||[]).concat(nd); } }); var o=lay(A).find(function(x){ return x.s.id===cp[0].id; }); if(o) seek(o.t0); }
+  function cutAt(t){ var L=lay(A); for(var i=0;i<L.length;i++){ var o=L[i]; if(t>o.t0+0.02&&t<o.t1-0.02){ var n=splitSeg(o.s,t-o.t0); A.segs.splice(i+1,0,n); return; } } }
   function delRange(){ if(!V.rng) return; var r=V.rng; if(r[1]-r[0]>=total(A)-0.05){ toast('Videonun tamamı silinemez'); return; }
     change(function(){ cutAt(r[0]); cutAt(r[1]); var keep=[]; lay(A).forEach(function(o){ var mid=(o.t0+o.t1)/2; if(mid<r[0]||mid>r[1]) keep.push(o.s); }); A.segs=keep; V.rng=null; setSel([]); P.t=r[0]; }); seek(Math.min(r[0],total(A))); }
   function markRange(w){ if(P.mode==='src'){ if(w==='i') P.si=P.srcT; else P.so=P.srcT; if(P.si!=null&&P.so!=null&&P.so<P.si){ var x=P.si; P.si=P.so; P.so=x; } panelRender(); return; }
@@ -8232,6 +8319,345 @@ If you want to offset all timestamps of a track such that the first one is zero,
         var tt=w.document.getElementById('t'); if(tt) tt.textContent=(P.mode==='src'?'Kaynak · '+fmtT(P.srcT):fmtT(P.t)+' / '+fmtT(total(A))); } }catch(e){}
     requestAnimationFrame(mirror); }
 
+  // =================== ÇİZİM ===================
+  // Zaman: video bölümünde kaynak saniyesi (hızla birlikte akar), başlık kartında bölüm içi saniye.
+  // Koordinat: çıktı karesine (16:9) göre 0–1. Dondurma bölümün içinde, kaynak saniyesine bağlı bir duraktır.
+  var DCOL=['#ffdd57','#ffffff','#5ad1ff','#7fff5a','#ff6b5a','#ffa24d'];
+  var TD={tag:['Oyuncu etiketi','R'],mag:['Büyüteç','U'],link:['Bağlantı','B'],form:['Formasyon alanı','H'],dist:['Mesafe','D'],zone:['Bölge','Z'],oline:['Ofsayt hattı','E'],chan:['Pas kanalı','K'],
+    pass:['Pas oku','A'],run:['Koşu oku','Q'],drib:['Top sürme','W'],line:['Çizgi','L'],pen:['Kalem','P'],text:['Metin','T'],num:['1 · 2 · 3','N'],xo:['X / O','X'],icon:['Top / koni','J'],freeze:['Dondur','F'],dim:['Karartma','Y']};
+  var DGROUPS=[['OYUNCU',['tag','mag']],['OYUNCULAR ARASI',['link','form','dist']],['SAHA / ALAN',['zone','oline','chan']],['OK VE ÇİZGİ',['pass','run','drib','line','pen']],['METİN VE İŞARET',['text','num','xo','icon']],['EFEKT',['freeze','dim']]];
+  var GROUND={zone:1,oline:1,chan:1,form:1};
+  function fzList(s){ return (s.fz||[]).filter(function(f){ return f.at>=s.a-1e-6&&f.at<s.b; }).sort(function(a,b){ return a.at-b.at; }); }
+  function o2s(s,l){ if(s.k==='t') return {st:l,fz:null,fl:0}; var sp=s.sp||1, acc=0, F=fzList(s);
+    for(var i=0;i<F.length;i++){ var f=F[i], p=(f.at-s.a)/sp+acc; if(l<p) return {st:s.a+(l-acc)*sp,fz:null}; if(l<p+f.d) return {st:f.at,fz:f,fl:l-p,fp:p}; acc+=f.d; }
+    return {st:Math.min(s.b,s.a+(l-acc)*sp),fz:null}; }
+  function s2o(s,st,after){ if(s.k==='t') return st; var acc=0; fzList(s).forEach(function(f){ if(f.at<st-1e-6||(after&&Math.abs(f.at-st)<1e-6)) acc+=f.d; }); return (st-s.a)/(s.sp||1)+acc; }
+  function drawsOf(segId){ return (A.draws||[]).filter(function(d){ return d.seg===segId; }); }
+  function dById(id){ return (A.draws||[]).find(function(d){ return d.id===id; })||null; }
+  function segById(id){ return A.segs.find(function(s){ return s.id===id; })||null; }
+  // çizimin görünürlüğü ve animasyon ilerlemesi (0–1 giriş, 0–1 çıkış)
+  function dVis(d,o,m,lt){ var s=o.s;
+    if(d.fz){ var f=(s.fz||[]).find(function(x){ return x.id===d.fz; }); if(!f) return null; var fp=s2o(s,f.at,false);
+      if(m.fz&&m.fz.id===f.id){ var e=m.fl-(d.delay||0); if(e<0) return null; return {a:Math.min(1,e/0.45),z:1}; }
+      if(f.after==='keep'){ var after=lt-(fp+f.d); if(after>=0&&after<2) return {a:1,z:after>1.6?(2-after)/0.4:1}; }
+      return null; }
+    var st=m.st; if(st<d.s0-1e-6||st>d.s1+1e-6) return null;
+    var e2=s2o(s,st,true)-s2o(s,d.s0,false), r=s2o(s,d.s1,true)-s2o(s,st,true); if(s.k==='t'){ e2=lt-d.s0; r=d.s1-lt; }
+    return {a:d.ain==='none'?1:Math.min(1,e2/0.45),z:d.aout==='fade'?Math.min(1,Math.max(0,r/0.4)):1}; }
+  // oyuncu etiketinin o andaki yeri (anahtar karelerden)
+  function tagPos(d,st){ var K=(d.kf||[]).slice().sort(function(a,b){ return a.s-b.s; }); if(!K.length) return null; if(st<=K[0].s) return K[0]; if(st>=K[K.length-1].s) return K[K.length-1];
+    for(var i=0;i<K.length-1;i++){ var a=K[i], b=K[i+1]; if(st>=a.s&&st<=b.s){ var u=(st-a.s)/Math.max(1e-6,b.s-a.s);
+        if(d.motion!=='linear'){ var p0=K[Math.max(0,i-1)], p3=K[Math.min(K.length-1,i+2)], cr=function(q0,q1,q2,q3){ var u2=u*u,u3=u2*u; return 0.5*((2*q1)+(-q0+q2)*u+(2*q0-5*q1+4*q2-q3)*u2+(-q0+3*q1-3*q2+q3)*u3); };
+          return {x:cr(p0.x,a.x,b.x,p3.x),y:cr(p0.y,a.y,b.y,p3.y),dir:a.dir!=null&&b.dir!=null?a.dir+(b.dir-a.dir)*u:(a.dir!=null?a.dir:d.dir)}; }
+        return {x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,dir:a.dir!=null&&b.dir!=null?a.dir+(b.dir-a.dir)*u:(a.dir!=null?a.dir:d.dir)}; } } return K[0]; }
+  // ---- perspektif (4 nokta → homografi) ----
+  function solve(M,b){ var n=b.length; for(var i=0;i<n;i++){ var mx=i; for(var r=i+1;r<n;r++) if(Math.abs(M[r][i])>Math.abs(M[mx][i])) mx=r; var t=M[i]; M[i]=M[mx]; M[mx]=t; var tb=b[i]; b[i]=b[mx]; b[mx]=tb; if(Math.abs(M[i][i])<1e-12) return null;
+      for(var r2=i+1;r2<n;r2++){ var f=M[r2][i]/M[i][i]; for(var c=i;c<n;c++) M[r2][c]-=f*M[i][c]; b[r2]-=f*b[i]; } }
+    var x=new Array(n); for(var i2=n-1;i2>=0;i2--){ var sum=b[i2]; for(var c2=i2+1;c2<n;c2++) sum-=M[i2][c2]*x[c2]; x[i2]=sum/M[i2][i2]; } return x; }
+  function homog(src,dst){ var M=[],b=[]; for(var i=0;i<4;i++){ var x=src[i][0],y=src[i][1],u=dst[i][0],v=dst[i][1]; M.push([x,y,1,0,0,0,-u*x,-u*y]); b.push(u); M.push([0,0,0,x,y,1,-v*x,-v*y]); b.push(v); }
+    var h=solve(M,b); return h?[h[0],h[1],h[2],h[3],h[4],h[5],h[6],h[7],1]:null; }
+  function hmap(H,x,y){ var w=H[6]*x+H[7]*y+H[8]; return [(H[0]*x+H[1]*y+H[2])/w,(H[3]*x+H[4]*y+H[5])/w]; }
+  // bölümün o andaki kalibrasyonu: {F2I: saha(m)→görüntü(0–1, en/boy oranı düzeltilmiş), I2F}
+  var AR=16/9;
+  function calAt(s,st){ var c=s&&s.cal; if(!c||!c.kf||!c.kf.length) return null; var K=c.kf.slice().sort(function(a,b){ return a.s-b.s; }), q;
+    if(st<=K[0].s) q=K[0].q; else if(st>=K[K.length-1].s) q=K[K.length-1].q; else { for(var i=0;i<K.length-1;i++){ if(st>=K[i].s&&st<=K[i+1].s){ var u=(st-K[i].s)/Math.max(1e-6,K[i+1].s-K[i].s); q=K[i].q.map(function(p,j){ return {x:p.x+(K[i+1].q[j].x-p.x)*u,y:p.y+(K[i+1].q[j].y-p.y)*u}; }); break; } } }
+    var fw=c.fw||40.3, fh=c.fh||16.5, F=[[0,0],[fw,0],[fw,fh],[0,fh]], I=q.map(function(p){ return [p.x*AR,p.y]; });
+    var F2I=homog(F,I), I2F=homog(I,F); if(!F2I||!I2F) return null; return {F2I:F2I,I2F:I2F,q:q,fw:fw,fh:fh}; }
+  function toF(C,p){ return hmap(C.I2F,p.x*AR,p.y); }
+  function toI(C,f){ var r=hmap(C.F2I,f[0],f[1]); return {x:r[0]/AR,y:r[1]}; }
+  // ---- çizim yardımcıları ----
+  function px(p,W,H){ return [p.x*W,p.y*H]; }
+  function rgba(hex,a){ var h=hex.replace('#',''); var n=parseInt(h.length===3?h.split('').map(function(c){ return c+c; }).join(''):h,16); return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'; }
+  function arrowHead(c,x1,y1,x2,y2,sz){ var a=Math.atan2(y2-y1,x2-x1); c.beginPath(); c.moveTo(x2,y2); c.lineTo(x2-sz*Math.cos(a-0.45),y2-sz*Math.sin(a-0.45)); c.lineTo(x2-sz*Math.cos(a+0.45),y2-sz*Math.sin(a+0.45)); c.closePath(); c.fill(); }
+  function qpt(p0,cp,p1,u){ var a=1-u; return [a*a*p0[0]+2*a*u*cp[0]+u*u*p1[0],a*a*p0[1]+2*a*u*cp[1]+u*u*p1[1]]; }
+  function polyPts(C,pts,W,H){ return pts.map(function(p){ return [p.x*W,p.y*H]; }); }
+  function fieldPoly(C,fpts,W,H){ return fpts.map(function(f){ var p=toI(C,f); return [p.x*W,p.y*H]; }); }
+  function pathPoly(c,P){ c.beginPath(); P.forEach(function(q,i){ if(i) c.lineTo(q[0],q[1]); else c.moveTo(q[0],q[1]); }); c.closePath(); }
+  function ellPts(cx,cy,rx,ry,n){ var P=[]; for(var i=0;i<n;i++){ var a=i/n*Math.PI*2; P.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]); } return P; }
+  // çim maskesi: kare piksellerinden çim rengine benzeyen yerler 1, diğerleri 0
+  function hsv(r,g,b){ var mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn, h=0; if(d){ if(mx===r) h=((g-b)/d)%6; else if(mx===g) h=(b-r)/d+2; else h=(r-g)/d+4; h*=60; if(h<0) h+=360; } return [h,mx?d/mx:0,mx/255]; }
+  function grassSample(frame,W,H,cx,cy,rx){ try{ var x0=Math.max(0,Math.round(cx-rx*1.6)), y0=Math.max(0,Math.round(cy-rx*0.5)), w=Math.max(4,Math.min(W-x0,Math.round(rx*3.2))), h=Math.max(4,Math.min(H-y0,Math.round(rx*1.2)));
+      var D=frame.getContext('2d').getImageData(x0,y0,w,h).data, hs=[]; for(var i=0;i<D.length;i+=16){ var q=hsv(D[i],D[i+1],D[i+2]); if(q[0]>50&&q[0]<170&&q[1]>0.12) hs.push(q[0]); } if(hs.length<6) return null; hs.sort(function(a,b){ return a-b; }); return hs[hs.length>>1]; }catch(e){ return null; } }
+  function maskGrass(ctx2,frame,x0,y0,w,h,hue,sens){ if(!frame) return; try{ var D=frame.getContext('2d').getImageData(x0,y0,w,h), M=ctx2.getImageData(0,0,w,h), tol=12+(sens==null?0.5:sens)*40;
+      for(var i=0;i<D.data.length;i+=4){ var q=hsv(D.data[i],D.data[i+1],D.data[i+2]); var dh=Math.abs(q[0]-hue); var g=(dh<tol&&q[1]>0.1&&q[2]>0.12); if(!g) M.data[i+3]=0; }
+      ctx2.putImageData(M,0,0); }catch(e){} }
+  // ---- çizici: tek kare için tüm görünür çizimleri çizer (önizleme ve dışa aktarma ortak) ----
+  // frame: o anki video karesinin W×H tuval kopyası (çim maskesi ve büyüteç için)
+  // an: başka bir analiz (dışa aktarma editörden bağımsız çalışır)
+  function drawLayer(c,W,H,t,frame,ed,an){ if(an&&an!==A){ var keep=A; A=an; try{ return drawLayer(c,W,H,t,frame,ed); } finally{ A=keep; } } if(!A||!(A.draws||[]).length) return; var L=lay(A), o=null; for(var i=0;i<L.length;i++){ if(t<L[i].t1-1e-6||i===L.length-1){ o=L[i]; break; } } if(!o) return;
+    var lt=t-o.t0, m=o2s(o.s,lt), C=o.s.k==='v'?calAt(o.s,m.st):null, k=W/1280;
+    var vis=[]; drawsOf(o.s.id).forEach(function(d){ var v=dVis(d,o,m,lt); if(v&&ed&&ed.still) v={a:1,z:1}; if(v||(ed&&ed.sel===d.id&&d.type==='tag')) vis.push({d:d,v:v||{a:1,z:1,ghost:true}}); });
+    var tags={}; vis.forEach(function(x){ if(x.d.type==='tag'){ var p=tagPos(x.d,m.st); if(p) tags[x.d.id]={p:p,d:x.d,v:x.v}; } });
+    // bağlantılar başka bölümdeki etiketi göremez; aynı bölümdeki görünmeyen etiketlerin de yeri hesaplanır
+    drawsOf(o.s.id).forEach(function(d){ if(d.type==='tag'&&!tags[d.id]){ var p=tagPos(d,m.st); if(p) tags[d.id]={p:p,d:d,v:null}; } });
+    var ord={dim:0,zone:1,oline:1,chan:1,form:1,tag:2,link:3,dist:3,pass:4,run:4,drib:4,line:4,pen:4,text:5,num:5,xo:5,icon:5,mag:6};
+    vis.sort(function(a,b){ return (ord[a.d.type]||4)-(ord[b.d.type]||4); });
+    vis.forEach(function(x){ var d=x.d, v=x.v, al=(d.ain==='fade'||d.ain==='grow'?v.a:1)*v.z*(v.ghost?0.35:1), pr=d.ain==='draw'?v.a:1;
+      if(al<=0.001) return; c.save(); c.globalAlpha=al; try{ drawOne(c,W,H,k,d,m,C,tags,frame,pr,v,ed); }catch(e){ console.warn('çizim',d.type,e); } c.restore(); });
+    if(ed&&ed.sel){ var sd=dById(ed.sel); if(sd&&sd.seg===o.s.id){ c.save(); handles(sd,m,C,tags,W,H).forEach(function(h){ c.beginPath(); c.arc(h.x,h.y,h.r||7,0,Math.PI*2); c.fillStyle=h.kind==='dir'?'#5ad1ff':'#ffffff'; c.fill(); c.lineWidth=2; c.strokeStyle='#0f1a10'; c.stroke(); }); c.restore(); } } }
+  function lw(d,k){ return [2.5,4.5,7.5][(d.w||2)-1]*k; }
+  function stroke(c,d,k){ c.strokeStyle=d.col||'#ffdd57'; c.fillStyle=d.col||'#ffdd57'; c.lineWidth=lw(d,k); c.lineCap='round'; c.lineJoin='round'; c.setLineDash(d.dash?[lw(d,k)*2.6,lw(d,k)*2]:[]); }
+  function partial(P,pr){ if(pr>=1) return P; var len=0, seg=[]; for(var i=1;i<P.length;i++){ var l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]); seg.push(l); len+=l; } var want=len*pr, out=[P[0]];
+    for(var j=1;j<P.length;j++){ if(want<=seg[j-1]){ var u=want/Math.max(1e-6,seg[j-1]); out.push([P[j-1][0]+(P[j][0]-P[j-1][0])*u,P[j-1][1]+(P[j][1]-P[j-1][1])*u]); return out; } want-=seg[j-1]; out.push(P[j]); } return out; }
+  function poly(c,P,close){ c.beginPath(); P.forEach(function(q,i){ if(i) c.lineTo(q[0],q[1]); else c.moveTo(q[0],q[1]); }); if(close) c.closePath(); }
+  // zemin parçası: yarı saydam katmanı çim maskesiyle oyuncuların arkasına gönderir
+  function groundDraw(c,W,H,frame,hue,sens,occl,box,fn){ if(!frame||occl==='none'||hue==null&&occl!=='box'){ fn(c); return; }
+    var t=document.createElement('canvas'); t.width=W; t.height=H; var x=t.getContext('2d'); fn(x);
+    if(occl==='box'&&box){ x.clearRect(box[0],box[1],box[2],box[3]); }
+    else { // yalnızca çizilen bölgenin piksellerine bak
+      var D; try{ D=x.getImageData(0,0,W,H); }catch(e){ c.drawImage(t,0,0); return; } var minX=W,minY=H,maxX=-1,maxY=-1; for(var yy=0;yy<H;yy+=2){ for(var xx=0;xx<W;xx+=2){ if(D.data[(yy*W+xx)*4+3]){ if(xx<minX) minX=xx; if(xx>maxX) maxX=xx; if(yy<minY) minY=yy; if(yy>maxY) maxY=yy; } } }
+      if(maxX>=0){ minX=Math.max(0,minX-2); minY=Math.max(0,minY-2); var w=Math.min(W-minX,maxX-minX+4), h=Math.min(H-minY,maxY-minY+4); var t2=document.createElement('canvas'); t2.width=w; t2.height=h; var x2=t2.getContext('2d'); x2.drawImage(t,minX,minY,w,h,0,0,w,h); maskGrass(x2,frameCrop(frame,minX,minY,w,h),0,0,w,h,hue,sens); c.drawImage(t2,minX,minY); } return; }
+    c.drawImage(t,0,0); }
+  function frameCrop(frame,x,y,w,h){ var t=document.createElement('canvas'); t.width=w; t.height=h; t.getContext('2d').drawImage(frame,x,y,w,h,0,0,w,h); return t; }
+  function ringGeo(d,p,C,W,H,k){ var sz=[0.7,1,1.4][(d.size||2)-1], cx=p.x*W, cy=p.y*H, P, rx, ry;
+    if(C){ var f=toF(C,p), r=0.85*sz; P=[]; for(var i=0;i<48;i++){ var a=i/48*Math.PI*2; var q=toI(C,[f[0]+Math.cos(a)*r,f[1]+Math.sin(a)*r]); P.push([q.x*W,q.y*H]); } var xs=P.map(function(q){ return q[0]; }), ys=P.map(function(q){ return q[1]; }); rx=(Math.max.apply(null,xs)-Math.min.apply(null,xs))/2; ry=(Math.max.apply(null,ys)-Math.min.apply(null,ys))/2; }
+    else { rx=24*k*sz; ry=rx*0.36; P=ellPts(cx,cy,rx,ry,48); }
+    return {P:P,cx:cx,cy:cy,rx:Math.max(4,rx),ry:Math.max(2,ry),body:Math.max(4,rx)*3.4}; }
+  function drawOne(c,W,H,k,d,m,C,tags,frame,pr,v,ed){ var col=d.col||'#ffdd57', P;
+    switch(d.type){
+    case 'pass': case 'run': case 'drib': case 'line': { var p0=px(d.pts[0],W,H), p1=px(d.pts[1],W,H); stroke(c,d,k); if(d.type==='run') c.setLineDash([lw(d,k)*2.4,lw(d,k)*2]);
+      if(d.cp&&d.type!=='drib'){ var cp=px(d.cp,W,H); P=[]; for(var i=0;i<=40;i++) P.push(qpt(p0,cp,p1,i/40)); }
+      else if(d.type==='drib'){ P=[]; var L=Math.hypot(p1[0]-p0[0],p1[1]-p0[1]), n=Math.max(4,Math.round(L/(14*k))), nx=-(p1[1]-p0[1])/Math.max(1,L), ny=(p1[0]-p0[0])/Math.max(1,L), amp=6*k*((d.w||2)/2+0.5); for(var j=0;j<=n;j++){ var u=j/n, s=(j===0||j>=n-1)?0:(j%2?amp:-amp); P.push([p0[0]+(p1[0]-p0[0])*u+nx*s,p0[1]+(p1[1]-p0[1])*u+ny*s]); } }
+      else P=[p0,p1];
+      var Q=partial(P,pr); poly(c,Q,false); c.stroke(); c.setLineDash([]);
+      if(d.type!=='line'&&Q.length>1&&pr>=0.98){ var a=Q[Q.length-2], b=Q[Q.length-1]; if(d.type==='drib'){ a=P[0]; } arrowHead(c,a[0],a[1],b[0],b[1],lw(d,k)*3.4+6*k); } break; }
+    case 'pen': { stroke(c,d,k); poly(c,partial(polyPts(C,d.pts,W,H),pr),false); c.stroke(); break; }
+    case 'text': { var fs=[22,32,46][(d.size||2)-1]*k, tp=px(d.p,W,H); c.font='700 '+fs+'px "DM Sans",sans-serif'; c.textBaseline='middle'; var tw=c.measureText(d.text||'Metin').width;
+      if(d.bg!==false){ c.fillStyle='rgba(15,26,16,.72)'; c.beginPath(); if(c.roundRect) c.roundRect(tp[0]-8*k,tp[1]-fs*0.72,tw+16*k,fs*1.44,6*k); else c.rect(tp[0]-8*k,tp[1]-fs*0.72,tw+16*k,fs*1.44); c.fill(); }
+      c.fillStyle=col; c.fillText(d.text||'Metin',tp[0],tp[1]); break; }
+    case 'num': { var r=[13,17,23][(d.size||2)-1]*k, np=px(d.p,W,H); c.beginPath(); c.arc(np[0],np[1],r,0,Math.PI*2); c.fillStyle=col; c.fill(); c.lineWidth=2*k; c.strokeStyle='#0f1a10'; c.stroke(); c.fillStyle='#0f1a10'; c.font='800 '+(r*1.15)+'px "DM Sans",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(d.n||1),np[0],np[1]+1*k); break; }
+    case 'xo': { var r2=[12,17,24][(d.size||2)-1]*k, xp=px(d.p,W,H); stroke(c,d,k); c.setLineDash([]); c.lineWidth=lw(d,k)*1.2; if(d.kind==='o'){ c.beginPath(); c.arc(xp[0],xp[1],r2,0,Math.PI*2); c.stroke(); } else { c.beginPath(); c.moveTo(xp[0]-r2,xp[1]-r2); c.lineTo(xp[0]+r2,xp[1]+r2); c.moveTo(xp[0]+r2,xp[1]-r2); c.lineTo(xp[0]-r2,xp[1]+r2); c.stroke(); } break; }
+    case 'icon': { var r3=[9,13,18][(d.size||2)-1]*k, ip=px(d.p,W,H); if(d.kind==='cone'){ c.beginPath(); c.moveTo(ip[0],ip[1]-r3*1.6); c.lineTo(ip[0]+r3,ip[1]+r3*0.6); c.lineTo(ip[0]-r3,ip[1]+r3*0.6); c.closePath(); c.fillStyle='#ff8a2a'; c.fill(); c.fillStyle='#ffffff'; c.fillRect(ip[0]-r3*0.5,ip[1]-r3*0.35,r3,r3*0.28); }
+      else { c.beginPath(); c.arc(ip[0],ip[1],r3,0,Math.PI*2); c.fillStyle='#ffffff'; c.fill(); c.lineWidth=1.5*k; c.strokeStyle='#111'; c.stroke(); c.fillStyle='#111'; c.beginPath(); c.arc(ip[0],ip[1],r3*0.36,0,Math.PI*2); c.fill(); } break; }
+    case 'dim': { var a0=px(d.pts[0],W,H), a1=px(d.pts[1],W,H); c.beginPath(); c.rect(0,0,W,H); var cx2=(a0[0]+a1[0])/2, cy2=(a0[1]+a1[1])/2, rx2=Math.abs(a1[0]-a0[0])/2, ry2=Math.abs(a1[1]-a0[1])/2;
+      if(d.shape==='rect'){ c.rect(Math.min(a0[0],a1[0]),Math.min(a0[1],a1[1]),rx2*2,ry2*2); } else { c.ellipse(cx2,cy2,Math.max(1,rx2),Math.max(1,ry2),0,0,Math.PI*2); } c.fillStyle='rgba(0,0,0,'+(d.op!=null?d.op:0.6)+')'; c.fill('evenodd'); break; }
+    case 'mag': { var lp=px(d.p,W,H), tg=d.tag&&tags[d.tag]?px(tags[d.tag].p,W,H):px(d.t||d.p,W,H), R=(d.r||0.09)*W, z=d.zoom||2.2; if(tg&&d.tag){ tg=[tg[0],tg[1]-ringGeo(tags[d.tag].d,tags[d.tag].p,C,W,H,k).body*0.5]; }
+      c.strokeStyle=col; c.lineWidth=2*k; c.setLineDash([]); c.beginPath(); c.moveTo(tg[0],tg[1]); c.lineTo(lp[0],lp[1]); c.stroke();
+      c.save(); c.beginPath(); c.arc(lp[0],lp[1],R,0,Math.PI*2); c.clip(); c.fillStyle='#000'; c.fillRect(lp[0]-R,lp[1]-R,2*R,2*R); if(frame) c.drawImage(frame,tg[0]-R/z,tg[1]-R/z,2*R/z,2*R/z,lp[0]-R,lp[1]-R,2*R,2*R); c.restore();
+      c.beginPath(); c.arc(lp[0],lp[1],R,0,Math.PI*2); c.lineWidth=lw(d,k)+1; c.strokeStyle=col; c.stroke(); c.beginPath(); c.arc(tg[0],tg[1],5*k,0,Math.PI*2); c.fillStyle=col; c.fill(); break; }
+    case 'zone': { var hue=d.grass, F=null; if(C&&d.shape!=='poly'){ var f0=toF(C,d.pts[0]), f1=toF(C,d.pts[1]); if(d.shape==='rect') F=[[f0[0],f0[1]],[f1[0],f0[1]],[f1[0],f1[1]],[f0[0],f1[1]]]; else { F=[]; var fx=(f0[0]+f1[0])/2, fy=(f0[1]+f1[1])/2, frx=Math.abs(f1[0]-f0[0])/2, fry=Math.abs(f1[1]-f0[1])/2; for(var e=0;e<48;e++){ var an=e/48*Math.PI*2; F.push([fx+Math.cos(an)*frx,fy+Math.sin(an)*fry]); } } P=fieldPoly(C,F,W,H); }
+      else if(d.shape==='poly') P=polyPts(C,d.pts,W,H); else { var b0=px(d.pts[0],W,H), b1=px(d.pts[1],W,H); if(d.shape==='rect') P=[[b0[0],b0[1]],[b1[0],b0[1]],[b1[0],b1[1]],[b0[0],b1[1]]]; else P=ellPts((b0[0]+b1[0])/2,(b0[1]+b1[1])/2,Math.abs(b1[0]-b0[0])/2,Math.abs(b1[1]-b0[1])/2,48); }
+      groundDraw(c,W,H,frame,hue,d.sens,d.occl||'grass',null,function(x){ poly(x,P,true); x.fillStyle=rgba(col,d.fill!=null?d.fill:0.22); x.fill(); stroke(x,d,k); x.stroke(); }); break; }
+    case 'oline': { var g0=d.pts[0], g1=d.pts[1]||{x:g0.x,y:g0.y+0.3}, Q2;
+      if(C){ var fa=toF(C,g0); Q2=fieldPoly(C,[[fa[0]-300,fa[1]],[fa[0]+300,fa[1]]],W,H); if(d.axis==='y'){ Q2=fieldPoly(C,[[fa[0],fa[1]-300],[fa[0],fa[1]+300]],W,H); } }
+      else { var u0=px(g0,W,H), u1=px(g1,W,H), dx=u1[0]-u0[0], dy=u1[1]-u0[1], ll=Math.hypot(dx,dy)||1; Q2=[[u0[0]-dx/ll*3000,u0[1]-dy/ll*3000],[u0[0]+dx/ll*3000,u0[1]+dy/ll*3000]]; }
+      groundDraw(c,W,H,frame,d.grass,d.sens,d.occl||'grass',null,function(x){ stroke(x,d,k); x.lineWidth=lw(d,k)*1.4; poly(x,Q2,false); x.stroke(); }); break; }
+    case 'chan': { var h0=d.pts[0], h1=d.pts[1], Q3;
+      if(C){ var c0=toF(C,h0), c1=toF(C,h1), ddx=c1[0]-c0[0], ddy=c1[1]-c0[1], dl=Math.hypot(ddx,ddy)||1, hw=(d.wid||3); var nx=-ddy/dl*hw, ny=ddx/dl*hw; Q3=fieldPoly(C,[[c0[0]+nx,c0[1]+ny],[c1[0]+nx,c1[1]+ny],[c1[0]-nx,c1[1]-ny],[c0[0]-nx,c0[1]-ny]],W,H); }
+      else { var w0=px(h0,W,H), w1=px(h1,W,H), qx=w1[0]-w0[0], qy=w1[1]-w0[1], ql=Math.hypot(qx,qy)||1, hw2=(d.wid||3)*9*k; var mx=-qy/ql*hw2, my=qx/ql*hw2*0.5; Q3=[[w0[0]+mx,w0[1]+my],[w1[0]+mx,w1[1]+my],[w1[0]-mx,w1[1]-my],[w0[0]-mx,w0[1]-my]]; }
+      groundDraw(c,W,H,frame,d.grass,d.sens,d.occl||'grass',null,function(x){ poly(x,Q3,true); x.fillStyle=rgba(col,d.fill!=null?d.fill:0.2); x.fill(); stroke(x,d,k); x.setLineDash([lw(d,k)*2.5,lw(d,k)*2]); poly(x,[Q3[0],Q3[1]],false); x.stroke(); poly(x,[Q3[2],Q3[3]],false); x.stroke(); }); break; }
+    case 'form': { var T=(d.tags||[]).map(function(id){ return tags[id]; }).filter(Boolean); if(T.length<3) break; var pts=T.map(function(q){ return px(q.p,W,H); }), mx2=pts.reduce(function(a,q){ return a+q[0]; },0)/pts.length, my2=pts.reduce(function(a,q){ return a+q[1]; },0)/pts.length;
+      pts.sort(function(a,b){ return Math.atan2(a[1]-my2,a[0]-mx2)-Math.atan2(b[1]-my2,b[0]-mx2); }); var hue2=T.map(function(q){ return q.d.grass; }).find(function(h){ return h!=null; });
+      groundDraw(c,W,H,frame,hue2,d.sens,d.occl||'grass',null,function(x){ poly(x,pts,true); x.fillStyle=rgba(col,d.fill!=null?d.fill:0.2); x.fill(); stroke(x,d,k); x.stroke(); }); break; }
+    case 'link': case 'dist': { var e0=d.tags&&tags[d.tags[0]]?tags[d.tags[0]].p:(d.pts&&d.pts[0]), e1=d.tags&&tags[d.tags[1]]?tags[d.tags[1]].p:(d.pts&&d.pts[1]); if(!e0||!e1) break; var z0=px(e0,W,H), z1=px(e1,W,H);
+      stroke(c,d,k); if(d.type==='link'&&d.dash==null) c.setLineDash([]); poly(c,partial([z0,z1],pr),false); c.stroke(); c.setLineDash([]);
+      if(d.type==='dist'){ [z0,z1].forEach(function(q){ c.beginPath(); c.arc(q[0],q[1],4*k,0,Math.PI*2); c.fill(); }); var txt=C?(function(){ var f0=toF(C,e0), f1=toF(C,e1); return (Math.round(Math.hypot(f1[0]-f0[0],f1[1]-f0[1])*10)/10).toLocaleString('tr-TR')+' m'; })():'— m';
+        var mxp=(z0[0]+z1[0])/2, myp=(z0[1]+z1[1])/2; c.font='700 '+(18*k)+'px "DM Sans",sans-serif'; var tw2=c.measureText(txt).width; c.fillStyle='rgba(15,26,16,.82)'; c.fillRect(mxp-tw2/2-6*k,myp-14*k,tw2+12*k,24*k); c.fillStyle=col; c.textAlign='center'; c.textBaseline='middle'; c.fillText(txt,mxp,myp-2*k); } break; }
+    case 'tag': { var tp2=tagPos(d,m.st); if(!tp2) break; var G=ringGeo(d,tp2,C,W,H,k), parts=d.parts||{ring:1,light:0,name:1,view:0}, cx3=G.cx, cy3=G.cy;
+      var box=d.occl==='box'?[cx3-G.rx*0.9*(d.boxW||1),cy3-G.body*(d.boxH||1),G.rx*1.8*(d.boxW||1),G.body*(d.boxH||1)+G.ry*0.15]:null;
+      if(ed&&ed.sel===d.id&&d.occl==='box'&&box){ c.save(); c.setLineDash([5,4]); c.strokeStyle='#5ad1ff'; c.lineWidth=1.5; c.strokeRect(box[0],box[1],box[2],box[3]); c.restore(); }
+      if(parts.light){ var top=cy3-G.body*2.4, gr=c.createLinearGradient(0,top,0,cy3); gr.addColorStop(0,rgba(col,0)); gr.addColorStop(1,rgba(col,0.38)); c.beginPath(); c.moveTo(cx3-G.rx*0.35,top); c.lineTo(cx3+G.rx*0.35,top); c.lineTo(cx3+G.rx,cy3); c.lineTo(cx3-G.rx,cy3); c.closePath(); c.fillStyle=gr; c.fill(); }
+      if(parts.view){ var dir=tp2.dir!=null?tp2.dir:(d.dir!=null?d.dir:0), spread=(d.spread||60)*Math.PI/180, VP;
+        if(C){ var fc=toF(C,tp2), R2=(d.vlen||8); VP=[[fc[0],fc[1]]]; for(var q=0;q<=20;q++){ var aa=dir-spread/2+spread*q/20; VP.push([fc[0]+Math.cos(aa)*R2,fc[1]+Math.sin(aa)*R2]); } VP=fieldPoly(C,VP,W,H); }
+        else { VP=[[cx3,cy3]]; var R3=G.rx*5; for(var q2=0;q2<=20;q2++){ var ab=dir-spread/2+spread*q2/20; VP.push([cx3+Math.cos(ab)*R3,cy3+Math.sin(ab)*R3*0.36]); } }
+        groundDraw(c,W,H,frame,d.grass,d.sens,d.occl,box,function(x){ var g2=x.createRadialGradient(cx3,cy3,0,cx3,cy3,G.rx*5); g2.addColorStop(0,rgba(col,0.42)); g2.addColorStop(1,rgba(col,0.05)); poly(x,VP,true); x.fillStyle=g2; x.fill(); }); }
+      if(parts.ring!==0){ var back=[], front=[], cur=[], isB=null; G.P.concat([G.P[0]]).forEach(function(q){ var b=q[1]<cy3; if(isB!==null&&b!==isB){ (isB?back:front).push(cur); cur=[cur[cur.length-1]]; } cur.push(q); isB=b; }); (isB?back:front).push(cur);
+        var fm=d.fill||'none'; groundDraw(c,W,H,frame,d.grass,d.sens,d.occl||'grass',box,function(x){ if(fm!=='none'){ poly(x,G.P,true); x.fillStyle=rgba(d.fcol||col,fm==='full'?(d.fop!=null?d.fop:0.85):(d.fop!=null?d.fop:0.35)); x.fill(); } stroke(x,d,k); x.setLineDash([]); back.forEach(function(S){ poly(x,S,false); x.stroke(); }); });
+        stroke(c,d,k); c.setLineDash([]); front.forEach(function(S){ poly(c,S,false); c.stroke(); }); }
+      if(parts.name&&(d.label||d.num)){ var tx=(d.num?d.num+' · ':'')+(d.label||''), fs2=[13,16,20][(d.size||2)-1]*k; c.font='700 '+fs2+'px "DM Sans",sans-serif'; var tw3=c.measureText(tx).width, by=cy3-G.body-fs2*1.6; c.fillStyle=rgba(col,0.95); c.beginPath(); if(c.roundRect) c.roundRect(cx3-tw3/2-8*k,by,tw3+16*k,fs2*1.5,fs2*0.4); else c.rect(cx3-tw3/2-8*k,by,tw3+16*k,fs2*1.5); c.fill();
+        c.beginPath(); c.moveTo(cx3-5*k,by+fs2*1.5); c.lineTo(cx3+5*k,by+fs2*1.5); c.lineTo(cx3,by+fs2*1.5+6*k); c.closePath(); c.fill(); c.fillStyle='#0e1f10'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(tx,cx3,by+fs2*0.78); }
+      if(ed&&ed.sel===d.id){ var K=(d.kf||[]).slice().sort(function(a,b){ return a.s-b.s; }); if(K.length>1){ c.save(); c.setLineDash([6,5]); c.strokeStyle='rgba(255,255,255,.7)'; c.lineWidth=1.5; c.beginPath(); for(var u=0;u<=60;u++){ var pp=tagPos(d,K[0].s+(K[K.length-1].s-K[0].s)*u/60); if(u) c.lineTo(pp.x*W,pp.y*H); else c.moveTo(pp.x*W,pp.y*H); } c.stroke(); c.restore(); K.forEach(function(q){ c.beginPath(); c.arc(q.x*W,q.y*H,3.5,0,Math.PI*2); c.fillStyle='#ffdd57'; c.fill(); }); } }
+      break; }
+    } }
+  // düzenleme tutamakları (seçili çizimde)
+  function handles(d,m,C,tags,W,H){ var H2=[]; var add=function(k2,p,extra){ if(p) H2.push(Object.assign({k:k2,x:p.x*W,y:p.y*H},extra||{})); };
+    if(d.pts) d.pts.forEach(function(p,i){ add('pts'+i,p); }); if(d.cp) add('cp',d.cp,{r:6}); else if(d.type==='pass'&&d.pts) add('cp',{x:(d.pts[0].x+d.pts[1].x)/2,y:(d.pts[0].y+d.pts[1].y)/2},{r:5});
+    if(d.p&&d.type!=='mag') add('p',d.p); if(d.type==='mag'){ add('p',d.p,{r:9}); if(!d.tag) add('t',d.t||d.p,{r:6}); }
+    if(d.type==='tag'){ var tp=tagPos(d,m.st); if(tp){ add('tag',tp,{r:9}); if((d.parts||{}).view){ var dir=tp.dir!=null?tp.dir:(d.dir||0); add('dir',{x:tp.x+Math.cos(dir)*0.06,y:tp.y+Math.sin(dir)*0.06*AR*0.5},{kind:'dir',r:6}); } } }
+    if(d.pts&&(d.type==='pen'||d.shape==='poly')) return [];
+    return H2; }
+  // ---- çizim modu: araçlar, seçim, sürükleme ----
+  var DR=null; // sürükleme durumu
+  function cur2(){ var o=segAt(A,P.t); if(!o) return null; var m=o2s(o.s,P.t-o.t0); return {o:o,s:o.s,m:m,C:o.s.k==='v'?calAt(o.s,m.st):null}; }
+  function cvPt(e){ var cv=$('va-ov'), r=cv.getBoundingClientRect(), sc=Math.min(r.width/1280,r.height/720), w=1280*sc, h=720*sc, ox=r.left+(r.width-w)/2, oy=r.top+(r.height-h)/2; return {x:Math.max(0,Math.min(1,(e.clientX-ox)/w)),y:Math.max(0,Math.min(1,(e.clientY-oy)/h)),sc:sc}; }
+  function newD(type,x){ var c=cur2(); if(!c) return null; var s=c.s, st=c.m.st, d=Object.assign({id:nid('d'),type:type,seg:s.id,col:V.dcol||'#ffdd57',w:V.dw||2,dash:false,ain:(type==='tag'||type==='dim'||type==='mag')?'fade':'draw',aout:'fade'},x||{});
+    if(c.m.fz){ d.fz=c.m.fz.id; d.delay=Math.round((A.draws||[]).filter(function(x){ return x.fz===c.m.fz.id; }).length*0.8*10)/10; d.s0=st; d.s1=st; }
+    else if(s.k==='t'){ d.s0=Math.max(0,P.t-c.o.t0); d.s1=Math.min(s.d,d.s0+Math.max(1,s.d)); }
+    else { d.s0=st; d.s1=Math.min(s.b,st+(type==='tag'?6:4)*(s.sp||1)); }
+    return d; }
+  function grassAt(p){ try{ var fc=frameCanvas(); if(!fc) return null; return grassSample(fc,1280,720,p.x*1280,p.y*720,26); }catch(e){ return null; } }
+  function frameCanvas(){ var v=vid(); if(!v||v.readyState<2||v.style.visibility==='hidden') return null; if(!P.fc){ P.fc=document.createElement('canvas'); P.fc.width=1280; P.fc.height=720; } drawContain(P.fc.getContext('2d'),1280,720,v); return P.fc; }
+  function hitD(d,p,c){ var W=1280,H=720, x=p.x*W, y=p.y*H, near=function(q,r){ return q&&Math.hypot(q.x*W-x,q.y*H-y)<(r||14); };
+    var segD=function(a,b){ var ax=a.x*W, ay=a.y*H, bx=b.x*W, by=b.y*H, l=Math.hypot(bx-ax,by-ay)||1, u=Math.max(0,Math.min(1,((x-ax)*(bx-ax)+(y-ay)*(by-ay))/(l*l))); return Math.hypot(ax+(bx-ax)*u-x,ay+(by-ay)*u-y); };
+    if(d.type==='tag'){ var tp=tagPos(d,c.m.st); return tp&&Math.hypot(tp.x*W-x,(tp.y*H-y)*1.4)<30 || (tp&&x>tp.x*W-20&&x<tp.x*W+20&&y<tp.y*H&&y>tp.y*H-110); }
+    if(d.p&&near(d.p,24)) return true; if(d.type==='mag'&&d.p&&Math.hypot(d.p.x*W-x,d.p.y*H-y)<(d.r||0.09)*W) return true;
+    if(d.pts&&d.pts.length>=2){ if(d.type==='zone'||d.type==='dim'){ var xs=d.pts.map(function(q){ return q.x*W; }), ys=d.pts.map(function(q){ return q.y*H; }); return x>Math.min.apply(null,xs)-8&&x<Math.max.apply(null,xs)+8&&y>Math.min.apply(null,ys)-8&&y<Math.max.apply(null,ys)+8; }
+      for(var i=1;i<d.pts.length;i++) if(segD(d.pts[i-1],d.pts[i])<12) return true; if(d.cp&&(segD(d.pts[0],d.cp)<12||segD(d.cp,d.pts[1])<12)) return true; }
+    if(d.pts&&d.pts.length===1&&near(d.pts[0],16)) return true;
+    if((d.type==='link'||d.type==='dist'||d.type==='form')&&d.tags){ var T=d.tags.map(function(id){ var t=dById(id); return t?tagPos(t,c.m.st):null; }).filter(Boolean); for(var j=1;j<T.length;j++) if(segD(T[j-1],T[j])<12) return true; }
+    return false; }
+  function visibleNow(c){ return drawsOf(c.s.id).filter(function(d){ return dVis(d,c.o,c.m,P.t-c.o.t0); }); }
+  function setKf(d,p,st,dir){ d.kf=d.kf||[]; var k=d.kf.find(function(q){ return Math.abs(q.s-st)<0.04; }); if(k){ if(p){ k.x=p.x; k.y=p.y; } if(dir!=null) k.dir=dir; } else { var base=tagPos(d,st)||p; d.kf.push({s:st,x:(p||base).x,y:(p||base).y,dir:dir!=null?dir:base.dir}); } }
+  function ovDown(e){ if(V.mode!=='draw'||!A||e.button) return; e.preventDefault(); stopPlay(); var p=cvPt(e), c=cur2(); if(!c) return; var cv=$('va-ov'); try{ cv.setPointerCapture(e.pointerId); }catch(x){}
+    if(V.calEdit){ calDown(p,c,e); return; }
+    var T=V.dtool||'sel';
+    // seçili çizimin tutamağı
+    if(V.dsel){ var sd=dById(V.dsel); if(sd&&sd.seg===c.s.id){ var hs=handles(sd,c.m,c.C,{},1280,720), h=hs.find(function(q){ return Math.hypot(q.x-p.x*1280,q.y-p.y*720)<(q.r||7)+6; }); if(h){ DR={mode:'h',d:sd,h:h.k,before:snap(),c:c}; return; } } }
+    if(T==='sel'||T==='linkpick'){ var V2=visibleNow(c).reverse(); if(V.linkPick) V2=V2.filter(function(d){ return d.type==='tag'; }); var hit=V2.find(function(d){ return hitD(d,p,c); });
+      if(V.linkPick&&hit&&hit.type==='tag'){ linkPickTag(hit); return; }
+      if(hit){ V.dsel=hit.id; V.fsel=null; DR={mode:'move',d:hit,p0:p,orig:JSON.parse(JSON.stringify(hit)),before:snap(),c:c}; panelRender(); paintNow(); tlRender(); return; }
+      V.dsel=null; panelRender(); paintNow(); tlRender(); return; }
+    if(T==='freeze'){ addFreeze(); return; }
+    var base={pass:{pts:[p,p]},run:{pts:[p,p],dash:true},drib:{pts:[p,p]},line:{pts:[p,p]},pen:{pts:[p]},zone:(V.zshape==='poly'?{pts:[p],shape:'poly',fill:0.22}:{pts:[p,p],shape:V.zshape||'rect',fill:0.22}),dim:{pts:[p,p],shape:'ellipse',op:0.6},chan:{pts:[p,p],wid:3,fill:0.2},oline:{pts:[p,{x:p.x,y:Math.min(1,p.y+0.3)}]},
+      text:{p:p,text:'',size:2},num:{p:p,n:nextNum(c),size:2},xo:{p:p,kind:V.xok||'x',size:2},icon:{p:p,kind:V.icok||'ball',size:2},mag:{p:{x:Math.min(0.88,p.x+0.12),y:Math.max(0.14,p.y-0.18)},t:p,r:0.09,zoom:2.2,w:2},
+      tag:{kf:[],label:'',num:'',size:2,parts:{ring:1,light:0,name:1,view:0},fill:'none',occl:'grass',sens:0.5,motion:'smooth',dir:0}};
+    if(T==='link'||T==='form'||T==='dist'){ var hitT=visibleNow(c).filter(function(d){ return d.type==='tag'; }).find(function(d){ return hitD(d,p,c); }); if(!hitT){ toast('Önce oyuncu etiketine tıkla'); return; } startPick(T,hitT); return; }
+    var d=newD(T==='pass'||T==='run'||T==='drib'?T:T,base[T]); if(!d) return;
+    if(T==='tag'){ setKf(d,p,c.m.st,0); d.grass=grassAt(p); }
+    if(GROUND[T]) d.grass=grassAt(p);
+    V.undo.push(snap()); V.redo=[]; A.draws=(A.draws||[]).concat([d]); V.dsel=d.id;
+    if(['text','num','xo','icon','tag','mag','oline'].indexOf(T)>=0){ if(T==='text'){ textEdit(d); } else if(T==='oline'){ d.pts[1]={x:p.x+0.001,y:p.y+0.3}; } save(); edRefresh(); paintNow(); return; }
+    DR={mode:'create',d:d,p0:p,c:c}; paintNow(); }
+  function ovMove(e){ if(!DR||!A) return; var p=cvPt(e), d=DR.d;
+    if(DR.mode==='cal'){ DR.c.s.cal.kf.forEach(function(k){}); calMove(p); return; }
+    if(DR.mode==='create'){ if(d.type==='pen'||d.shape==='poly'){ var l=d.pts[d.pts.length-1]; if(Math.hypot(l.x-p.x,(l.y-p.y)/AR)>0.004) d.pts.push(p); } else if(d.pts) d.pts[1]=p; paintNow(); return; }
+    if(DR.mode==='move'){ var dx=p.x-DR.p0.x, dy=p.y-DR.p0.y, o=DR.orig; if(Math.abs(dx)+Math.abs(dy)<0.002&&!DR.moved) return; DR.moved=true;
+      var mv=function(q){ return {x:q.x+dx,y:q.y+dy}; }; if(o.pts) d.pts=o.pts.map(mv); if(o.cp) d.cp=mv(o.cp); if(o.p) d.p=mv(o.p); if(o.t) d.t=mv(o.t);
+      if(d.type==='tag'){ var b=tagPos(o,DR.c.m.st); setKf(d,{x:b.x+dx,y:b.y+dy},DR.c.m.st); } paintNow(); return; }
+    if(DR.mode==='h'){ var k=DR.h; DR.moved=true; if(k.indexOf('pts')===0) d.pts[+k.slice(3)]=p; else if(k==='cp') d.cp=p; else if(k==='p') d.p=p; else if(k==='t'){ d.t=p; }
+      else if(k==='tag') setKf(d,p,DR.c.m.st); else if(k==='dir'){ var tp=tagPos(d,DR.c.m.st); setKf(d,null,DR.c.m.st,Math.atan2((p.y-tp.y)/(AR*0.5),p.x-tp.x)); } paintNow(); } }
+  function ovUp(e){ if(!DR) return; var d=DR.d, m=DR.mode; if(m==='cal'){ DR=null; save(); return; }
+    if(m==='create'){ var free=d.type==='pen'||d.shape==='poly', tiny=!free&&d.pts&&d.pts.length>=2&&Math.hypot(d.pts[1].x-d.pts[0].x,d.pts[1].y-d.pts[0].y)<0.008; if(tiny||(free&&d.pts.length<3)){ A.draws=A.draws.filter(function(x){ return x!==d; }); V.undo.pop(); V.dsel=null; } }
+    else if(DR.moved){ V.undo.push(DR.before); V.redo=[]; }
+    DR=null; save(); edRefresh(); paintNow(); }
+  function nextNum(c){ var n=0; drawsOf(c.s.id).forEach(function(d){ if(d.type==='num') n=Math.max(n,d.n||0); }); return n+1; }
+  function textEdit(d){ nameDlg('Metin',d.text||'',function(v){ d.text=v; save(); paintNow(); panelRender(); }); setTimeout(function(){ var b=$('va-nm-c'); if(b) b.onclick=function(){ kdDlgClose(); if(!d.text){ A.draws=A.draws.filter(function(x){ return x!==d; }); V.dsel=null; edRefresh(); paintNow(); } }; },0); }
+  // oyuncular arası araçlar: etiketlere sırayla tıkla
+  function startPick(T,first){ V.linkPick={type:T,tags:[first.id]}; toast(T==='form'?'Diğer oyunculara tıkla, bitince Enter ya da "Bitir"':'İkinci oyuncuya tıkla'); panelRender(); paintNow(); V.dtool='sel'; V.dtoolPick=T; }
+  function linkPickTag(t){ var L=V.linkPick; if(L.tags.indexOf(t.id)>=0) return; L.tags.push(t.id); if(L.type!=='form'&&L.tags.length>=2) finishPick(); else panelRender(); }
+  function finishPick(){ var L=V.linkPick; V.linkPick=null; V.dtool=V.dtoolPick||'sel'; V.dtoolPick=null; if(!L||L.tags.length<(L.type==='form'?3:2)){ toast(L&&L.type==='form'?'Formasyon alanı için en az 3 oyuncu seç':'İki oyuncu seç'); panelRender(); return; }
+    var d=newD(L.type,{tags:L.tags.slice(),fill:0.2,dash:L.type==='dist'}); if(!d) return; var t0=dById(L.tags[0]); if(t0&&!d.fz){ d.s0=Math.max(d.s0,t0.s0); }
+    V.undo.push(snap()); V.redo=[]; A.draws.push(d); V.dsel=d.id; save(); edRefresh(); paintNow(); }
+  // ---- dondur ----
+  function addFreeze(){ var c=cur2(); if(!c) return; if(c.s.k!=='v'){ toast('Dondurma video bölümünde yapılır'); return; } if(c.m.fz){ V.fsel=c.m.fz.id; V.dsel=null; panelRender(); return; }
+    var f={id:nid('f'),at:c.m.st,d:3,after:'hide'}; change(function(){ c.s.fz=(c.s.fz||[]).concat([f]); }); V.fsel=f.id; V.dsel=null; seek(c.o.t0+s2o(c.s,f.at,false)+0.05); panelRender(); toast('Dondurma eklendi · bu sırada çizdiklerin sırayla belirir'); }
+  function fzFind(id){ for(var i=0;i<A.segs.length;i++){ var f=(A.segs[i].fz||[]).find(function(x){ return x.id===id; }); if(f) return {s:A.segs[i],f:f}; } return null; }
+  // ---- perspektif ----
+  var PRESETS=[['Ceza sahası',40.32,16.5],['Kale alanı',18.32,5.5],['Yarı saha (en × boy)',68,52.5],['Ceza sahası – orta çizgi',40.32,36]];
+  function calOpen(){ var c=cur2(); if(!c||c.s.k!=='v'){ toast('Perspektif video bölümünde ayarlanır'); return; } V.calEdit=true; V.dsel=null; if(!c.s.cal){ V.undo.push(snap()); V.redo=[]; var st=sets(); c.s.cal={fw:st.cfw||40.32,fh:st.cfh||16.5,kf:[{s:c.m.st,q:[{x:0.3,y:0.42},{x:0.7,y:0.42},{x:0.82,y:0.78},{x:0.18,y:0.78}]}]}; save(); } panelRender(); paintNow(); }
+  function calKfAt(c){ var K=c.s.cal.kf, k=K.find(function(q){ return Math.abs(q.s-c.m.st)<0.04; }); if(!k){ var C=calAt(c.s,c.m.st); k={s:c.m.st,q:JSON.parse(JSON.stringify(C?C.q:K[0].q))}; K.push(k); } return k; }
+  function calDown(p,c){ var C=calAt(c.s,c.m.st); if(!C) return; var i=C.q.findIndex(function(q){ return Math.hypot((q.x-p.x)*1280,(q.y-p.y)*720)<16; }); if(i<0) return; V.undo.push(snap()); V.redo=[]; var k=calKfAt(c); DR={mode:'cal',c:c,i:i,k:k}; }
+  function calMove(p){ DR.k.q[DR.i]={x:p.x,y:p.y}; paintNow(); }
+  function calDraw(c,W,H){ var o=segAt(A,P.t); if(!o||o.s.k!=='v') return; var m=o2s(o.s,P.t-o.t0), C=calAt(o.s,m.st); if(!C) return;
+    c.save(); c.strokeStyle='rgba(90,209,255,.75)'; c.lineWidth=1.5; var ok=function(f){ var w=C.F2I[6]*f[0]+C.F2I[7]*f[1]+C.F2I[8]; return w>0.05; }; var X0=-15, X1=C.fw+15, Y0=-15, Y1=C.fh+15;
+    for(var x=X0;x<=X1+1e-6;x+=5){ var pa=[], prev=null; for(var y0=Y0;y0<=Y1+1e-6;y0+=1){ if(!ok([x,y0])){ prev=null; continue; } var q=toI(C,[x,y0]); if(q.x<-0.5||q.x>1.5||q.y<-0.5||q.y>1.5){ prev=null; continue; } if(prev){ c.beginPath(); c.moveTo(prev.x*W,prev.y*H); c.lineTo(q.x*W,q.y*H); c.stroke(); } prev=q; } }
+    for(var y=Y0;y<=Y1+1e-6;y+=5){ var prev2=null; for(var x0=X0;x0<=X1+1e-6;x0+=1){ if(!ok([x0,y])){ prev2=null; continue; } var q2=toI(C,[x0,y]); if(q2.x<-0.5||q2.x>1.5||q2.y<-0.5||q2.y>1.5){ prev2=null; continue; } if(prev2){ c.beginPath(); c.moveTo(prev2.x*W,prev2.y*H); c.lineTo(q2.x*W,q2.y*H); c.stroke(); } prev2=q2; } }
+    c.strokeStyle='#5ad1ff'; c.lineWidth=3; poly(c,C.q.map(function(q){ return [q.x*W,q.y*H]; }),true); c.stroke(); C.q.forEach(function(q,i){ c.beginPath(); c.arc(q.x*W,q.y*H,9,0,Math.PI*2); c.fillStyle='#5ad1ff'; c.fill(); c.fillStyle='#0f1a10'; c.font='700 11px "DM Sans",sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText(String(i+1),q.x*W,q.y*H+0.5); }); c.restore(); }
+  function paintNow(){ var o=segAt(A,P.t); if(o) paintOv(o,lay(A)); }
+  // ---- çizim paneli ----
+  function drawToolsRender(R){ var c=cur2();
+    var top=el('div'); top.style.cssText='display:flex;align-items:center;gap:6px'; top.appendChild(el('span','va-lb','Çizim araçları')); var sp=el('span'); sp.style.flex='1'; top.appendChild(sp);
+    var hasCal=c&&c.s.k==='v'&&c.s.cal; var pb=btn('va-persp'+(hasCal?' on':''),'Perspektif'+(hasCal?' ✓':''),function(){ if(V.calEdit){ V.calEdit=false; panelRender(); paintNow(); } else calOpen(); }); pb.id='va-persp'; pb.title='Sahadaki 4 bilinen noktayı işaretle: zemin araçları çime yatık çizilir, mesafe metre gösterir'; top.appendChild(pb); R.appendChild(top);
+    if(V.calEdit){ calPanel(R,c); return; }
+    if(V.fsel){ var F0=fzFind(V.fsel); if(F0) fzPanel(R,F0); }
+    var d0=V.dsel?dById(V.dsel):null; if(d0) dPanel(R,d0,c);
+    var sel=el('div','va-dgrid'); var sb=btn('va-dt'+((V.dtool||'sel')==='sel'?' on':''),null,function(){ dtool('sel'); }); sb.innerHTML='Seç / taşı<small>V</small>'; sb.dataset.dt='sel'; sel.appendChild(sb); R.appendChild(sel);
+    DGROUPS.forEach(function(g){ R.appendChild(el('div','va-dgh',g[0])); var gr=el('div','va-dgrid'); g[1].forEach(function(t){ var b=btn('va-dt'+(V.dtool===t?' on':''),null,function(){ dtool(t); }); b.dataset.dt=t; b.innerHTML='<span></span><small></small>'; b.querySelector('span').textContent=TD[t][0]; b.querySelector('small').textContent=TD[t][1]; b.title=TD[t][0]+(TD[t][1]?' ('+TD[t][1]+')':''); gr.appendChild(b); }); R.appendChild(gr); });
+    var opt=function(lab,key,list){ var w=el('div','va-sp'); w.title=lab; list.forEach(function(x){ w.appendChild(btn((V[key]||list[0][0])===x[0]?'on':'',x[1],function(){ V[key]=x[0]; panelRender(); })); }); R.appendChild(w); };
+    if(V.dtool==='zone') opt('Bölge şekli','zshape',[['rect','Dikdörtgen'],['ellipse','Daire'],['poly','Serbest']]);
+    if(V.dtool==='xo') opt('İşaret','xok',[['x','X'],['o','O']]);
+    if(V.dtool==='icon') opt('Simge','icok',[['ball','Top'],['cone','Koni']]);
+    if(V.linkPick){ var lp=el('div','va-box rng'); lp.appendChild(el('h4',null,TD[V.linkPick.type][0].toLocaleUpperCase('tr')+' · '+V.linkPick.tags.length+' oyuncu')); lp.appendChild(el('p',null,'Oyuncu etiketlerine sırayla tıkla. Her uç o oyuncuya bağlanır ve onunla hareket eder.')); var r=el('div','va-sp'); r.appendChild(btn('va-b2 y','Bitir',finishPick)); r.appendChild(btn('va-b2','Vazgeç',function(){ V.linkPick=null; V.dtool=V.dtoolPick||'sel'; panelRender(); })); lp.appendChild(r); R.appendChild(lp); }
+    R.appendChild(el('p','va-sub',GROUND[V.dtool]||V.dtool==='tag'?'Zemin araçları çimin üstüne yatık çizilir ve oyuncuların arkasından geçer. Perspektif ayarlıysa sahaya göre eğilir.':'Videonun üstüne çiz. Çizim beyaz çizginin olduğu andan başlar; zaman çizelgesindeki Ç1 çubuğunun uçlarından süresini değiştir.'));
+    if(c){ var VS=visibleNow(c); if(VS.length){ R.appendChild(el('div','va-dgh','BU ANDAKİ KATMANLAR')); VS.forEach(function(x){ var b=btn('va-layer'+(x.id===V.dsel?' on':''),null,function(){ V.dsel=x.id; V.fsel=null; panelRender(); paintNow(); tlRender(); }); var i=el('i'); i.style.background=x.col||'#ffdd57'; b.appendChild(i); b.appendChild(el('span',null,dName(x))); R.appendChild(b); }); } } }
+  function dName(d){ var n=TD[d.type==='pass'?'pass':d.type]?TD[d.type][0]:d.type; if(d.type==='tag') n='Etiket'+(d.num||d.label?' · '+[d.num,d.label].filter(Boolean).join(' '):''); if(d.type==='text') n='Metin · '+(d.text||''); if(d.type==='num') n='Numara '+(d.n||''); return n; }
+  function dtool(t){ V.dtool=t; V.linkPick=null; V.calEdit=false; if(t!=='sel'){ V.dsel=null; } if(t==='freeze'){ addFreeze(); V.dtool='sel'; } panelRender(); paintNow(); var cv=$('va-ov'); if(cv) cv.style.cursor=t==='sel'?'default':'crosshair'; }
+  function dchg(fn){ V.undo.push(snap()); V.redo=[]; fn(); save(); paintNow(); tlRender(); }
+  function row(R,lab,node){ var w=el('div','va-prow'); w.appendChild(el('span','va-lb',lab)); w.appendChild(node); R.appendChild(w); return w; }
+  function seg2(list,cur,fn){ var w=el('div','va-sp'); list.forEach(function(x){ var b=btn(cur===x[0]?'on':'',x[1],function(){ fn(x[0]); }); b.dataset.v=x[0]; w.appendChild(b); }); return w; }
+  function slider(v,min,max,step,fn){ var i=el('input','va-range'); i.type='range'; i.min=min; i.max=max; i.step=step; i.value=v; var started=false; i.oninput=function(){ if(!started){ V.undo.push(snap()); V.redo=[]; started=true; } fn(+i.value); save(); paintNow(); }; i.onchange=function(){ started=false; panelRender(); }; return i; }
+  function dPanel(R,d,c){ var B=el('div','va-box sel'); var h=el('h4',null,'SEÇİLİ · '+dName(d).toLocaleUpperCase('tr')); B.appendChild(h);
+    var o=lay(A).find(function(x){ return x.s.id===d.seg; });
+    if(d.type!=='icon'){ var cs=el('div','va-cols'); DCOL.forEach(function(cc){ var b=btn(((d.col||'#ffdd57')===cc?'on':''),'',function(){ dchg(function(){ d.col=cc; }); panelRender(); }); b.style.background=cc; b.setAttribute('aria-label','Renk '+cc); cs.appendChild(b); }); B.appendChild(cs); }
+    if(['pass','run','drib','line','pen','zone','chan','oline','link','dist','form','tag','mag'].indexOf(d.type)>=0){ var r1=el('div','va-sp'); [[1,'İnce'],[2,'Orta'],[3,'Kalın']].forEach(function(x){ r1.appendChild(btn((d.w||2)===x[0]?'on':'',x[1],function(){ dchg(function(){ d.w=x[0]; }); panelRender(); })); });
+      if(['pass','line','zone','chan','oline','link','dist','form','pen'].indexOf(d.type)>=0){ r1.appendChild(btn(!d.dash?'on':'','Düz',function(){ dchg(function(){ d.dash=false; }); panelRender(); })); r1.appendChild(btn(d.dash?'on':'','Kesikli',function(){ dchg(function(){ d.dash=true; }); panelRender(); })); } B.appendChild(r1); }
+    if(['text','num','xo','icon','tag'].indexOf(d.type)>=0) row(B,'Boyut',seg2([[1,'Küçük'],[2,'Orta'],[3,'Büyük']],d.size||2,function(v){ dchg(function(){ d.size=v; }); panelRender(); }));
+    if(d.type==='text'){ var ti=el('input','va-in'); ti.value=d.text||''; ti.setAttribute('aria-label','Metin'); ti.onfocus=function(){ V.undo.push(snap()); V.redo=[]; }; ti.oninput=function(){ d.text=ti.value; save(); paintNow(); }; row(B,'Metin',ti); }
+    if(d.type==='num'){ var ni=el('input','va-in'); ni.type='number'; ni.value=d.n||1; ni.setAttribute('aria-label','Numara'); ni.oninput=function(){ d.n=+ni.value||1; save(); paintNow(); }; row(B,'Numara',ni); }
+    if(d.type==='xo') row(B,'İşaret',seg2([['x','X'],['o','O']],d.kind||'x',function(v){ dchg(function(){ d.kind=v; }); panelRender(); }));
+    if(d.type==='icon') row(B,'Simge',seg2([['ball','Top'],['cone','Koni']],d.kind||'ball',function(v){ dchg(function(){ d.kind=v; }); panelRender(); }));
+    if(d.type==='zone'&&d.shape!=='poly') row(B,'Şekil',seg2([['rect','Dikdörtgen'],['ellipse','Daire']],d.shape||'rect',function(v){ dchg(function(){ d.shape=v; }); panelRender(); }));
+    if(d.type==='dim'){ row(B,'Şekil',seg2([['ellipse','Daire'],['rect','Dikdörtgen']],d.shape||'ellipse',function(v){ dchg(function(){ d.shape=v; }); panelRender(); })); row(B,'Karartma',slider(d.op!=null?d.op:0.6,0.2,0.9,0.05,function(v){ d.op=v; })); }
+    if(d.type==='mag'){ row(B,'Büyütme',slider(d.zoom||2.2,1.5,4,0.1,function(v){ d.zoom=v; })); row(B,'Mercek',slider(d.r||0.09,0.05,0.18,0.005,function(v){ d.r=v; }));
+      var tagsHere=drawsOf(d.seg).filter(function(x){ return x.type==='tag'; }); if(tagsHere.length){ var ts=el('select','va-in'); ts.setAttribute('aria-label','Büyüteç hedefi'); var o0=el('option',null,'Sabit nokta'); o0.value=''; ts.appendChild(o0); tagsHere.forEach(function(t){ var oo=el('option',null,dName(t)); oo.value=t.id; ts.appendChild(oo); }); ts.value=d.tag||''; ts.onchange=function(){ dchg(function(){ d.tag=ts.value||null; }); }; row(B,'Takip et',ts); } }
+    if(['zone','chan','form'].indexOf(d.type)>=0) row(B,'Dolgu',slider(d.fill!=null?d.fill:0.22,0,0.8,0.02,function(v){ d.fill=v; }));
+    if(d.type==='chan') row(B,'Genişlik',slider(d.wid||3,1,8,0.5,function(v){ d.wid=v; }));
+    if(d.type==='oline'&&c&&c.C) row(B,'Yön',seg2([['x','Kale çizgisine paralel'],['y','Taç çizgisine paralel']],d.axis||'x',function(v){ dchg(function(){ d.axis=v; }); panelRender(); }));
+    if(GROUND[d.type]&&d.type!=='form'||d.type==='tag') occlUI(B,d);
+    if(d.type==='tag') tagUI(B,d,c);
+    // zaman
+    if(o&&!d.fz){ var ti0=o.t0+(o.s.k==='t'?d.s0:s2o(o.s,d.s0,false)), ti1=o.t0+(o.s.k==='t'?d.s1:s2o(o.s,d.s1,true)); var tg=el('div','va-tgrid2');
+      var tcell=function(lab,val,fn){ var w=el('div'); w.appendChild(el('div','va-lb',lab)); var b=btn('va-tval',fmtT(val),fn); b.title='Beyaz çizginin olduğu ana al'; w.appendChild(b); return w; };
+      tg.appendChild(tcell('Görünme',ti0,function(){ var m=o2s(o.s,P.t-o.t0); if(P.t<o.t0||P.t>o.t1) return; dchg(function(){ d.s0=Math.min(m.st,d.s1-0.1); }); panelRender(); }));
+      tg.appendChild(tcell('Kaybolma',ti1,function(){ var m=o2s(o.s,P.t-o.t0); if(P.t<o.t0||P.t>o.t1) return; dchg(function(){ d.s1=Math.max(m.st,d.s0+0.1); }); panelRender(); })); B.appendChild(tg);
+      B.appendChild(el('p',null,'Saate tıkla: beyaz çizginin olduğu ana alır. Ç1 çubuğunun uçlarını da sürükleyebilirsin.')); }
+    if(d.fz) B.appendChild(el('p',null,'Bu çizim dondurmanın içinde: '+(d.delay||0).toLocaleString('tr-TR')+' sn sonra belirir.'));
+    var an=el('div','va-tgrid2'); var mk=function(lab,key,list){ var w=el('div'); w.appendChild(el('div','va-lb',lab)); var s=el('select','va-in'); s.setAttribute('aria-label',lab); list.forEach(function(x){ var oo=el('option',null,x[1]); oo.value=x[0]; s.appendChild(oo); }); s.value=d[key]||list[0][0]; s.onchange=function(){ dchg(function(){ d[key]=s.value; }); }; w.appendChild(s); return w; };
+    an.appendChild(mk('Giriş','ain',[['draw','Çizilerek'],['fade','Belirerek'],['grow','Büyüyerek'],['none','Yok']])); an.appendChild(mk('Çıkış','aout',[['fade','Solarak'],['none','Yok']])); B.appendChild(an);
+    var r9=el('div','va-sp'); r9.appendChild(btn('va-b2','Çoğalt',function(){ dchg(function(){ var n=JSON.parse(JSON.stringify(d)); n.id=nid('d'); var sh=function(q){ return {x:Math.min(1,q.x+0.03),y:Math.min(1,q.y+0.03)}; }; if(n.pts) n.pts=n.pts.map(sh); if(n.p) n.p=sh(n.p); if(n.kf) n.kf=n.kf.map(function(k){ return Object.assign({},k,sh(k)); }); A.draws.push(n); V.dsel=n.id; }); panelRender(); }));
+    r9.appendChild(btn('va-b2 r','Sil',delDraw)); B.appendChild(r9); R.appendChild(B); }
+  function occlUI(B,d){ row(B,'Oyuncunun arkasından geçme',seg2([['grass','Çim rengine göre'],['box','Oyuncu kutusu'],['none','Kapalı']].filter(function(x){ return d.type==='tag'||x[0]!=='box'; }),d.occl||'grass',function(v){ dchg(function(){ d.occl=v; if(v==='grass'&&d.grass==null){ var p=d.type==='tag'?tagPos(d,cur2().m.st):(d.pts?d.pts[0]:d.p); if(p) d.grass=grassAt(p); } }); panelRender(); }));
+    if((d.occl||'grass')==='grass'){ row(B,'Hassasiyet',slider(d.sens!=null?d.sens:0.5,0,1,0.05,function(v){ d.sens=v; })); if(d.grass==null) B.appendChild(el('p',null,'Çim rengi alınamadı; çimin göründüğü bir yerde "Çim rengini yeniden al" de.')); B.appendChild(btn('va-b2','Çim rengini yeniden al',function(){ var c=cur2(), p=d.type==='tag'?tagPos(d,c.m.st):(d.pts?d.pts[0]:d.p); var h=p?grassAt(p):null; if(h==null){ toast('Burada çim rengi bulunamadı'); return; } dchg(function(){ d.grass=h; }); toast('Çim rengi alındı'); })); }
+    if(d.occl==='box'){ row(B,'Kutu eni',slider(d.boxW||1,0.5,2.5,0.05,function(v){ d.boxW=v; })); row(B,'Kutu boyu',slider(d.boxH||1,0.5,2.5,0.05,function(v){ d.boxH=v; })); } }
+  function tagUI(B,d,c){ var t=team(), pl=t?(t.players||[]).filter(function(p){ return plStatus(p)!=='passive'; }):[];
+    if(pl.length){ var ps=el('select','va-in'); ps.setAttribute('aria-label','Oyuncu'); var o0=el('option',null,'Kadrodan seç…'); o0.value=''; ps.appendChild(o0); pl.forEach(function(p){ var oo=el('option',null,(p.num!=null&&p.num!==''?p.num+' · ':'')+p.name); oo.value=p.pid; ps.appendChild(oo); }); ps.value=d.pid||''; ps.onchange=function(){ var p=pl.find(function(x){ return x.pid===ps.value; }); dchg(function(){ d.pid=ps.value||null; if(p){ d.num=p.num!=null?String(p.num):''; d.label=String(p.name||'').split(' ')[0]; } }); panelRender(); }; row(B,'Oyuncu',ps); }
+    var w=el('div','va-tgrid2'); var ni=el('input','va-in'); ni.value=d.num||''; ni.placeholder='No'; ni.setAttribute('aria-label','Forma numarası'); ni.oninput=function(){ d.num=ni.value; save(); paintNow(); }; var li=el('input','va-in'); li.value=d.label||''; li.placeholder='İsim'; li.setAttribute('aria-label','Etiket adı'); li.oninput=function(){ d.label=li.value; save(); paintNow(); }; ni.onfocus=li.onfocus=function(){ V.undo.push(snap()); V.redo=[]; }; w.appendChild(ni); w.appendChild(li); B.appendChild(w);
+    var parts=d.parts||(d.parts={ring:1,light:0,name:1,view:0}); var pw=el('div','va-parts'); [['ring','Zemin halkası'],['light','Işık'],['name','İsim / numara'],['view','Görüş açısı']].forEach(function(x){ var lb=el('label','va-ck'); var i=el('input'); i.type='checkbox'; i.checked=!!parts[x[0]]; i.onchange=function(){ dchg(function(){ parts[x[0]]=i.checked?1:0; }); }; lb.appendChild(i); lb.appendChild(document.createTextNode(' '+x[1])); pw.appendChild(lb); }); B.appendChild(pw);
+    row(B,'Dolgu',seg2([['none','Yok'],['semi','Yarı saydam'],['full','Dolu']],d.fill||'none',function(v){ dchg(function(){ d.fill=v; }); panelRender(); }));
+    if(d.fill&&d.fill!=='none'){ row(B,'Saydamlık',slider(d.fop!=null?d.fop:(d.fill==='full'?0.85:0.35),0.1,1,0.05,function(v){ d.fop=v; })); var fc=el('div','va-cols'); [null].concat(DCOL).forEach(function(cc){ var b=btn(((d.fcol||null)===cc?'on':''),cc?'':'=',function(){ dchg(function(){ d.fcol=cc; }); panelRender(); }); if(cc) b.style.background=cc; b.title=cc?'Dolgu rengi':'Halkanın rengi'; fc.appendChild(b); }); row(B,'Dolgu rengi',fc); }
+    row(B,'Hareket',seg2([['smooth','Yumuşak'],['linear','Doğrusal']],d.motion||'smooth',function(v){ dchg(function(){ d.motion=v; }); panelRender(); }));
+    var K=(d.kf||[]).slice().sort(function(a,b){ return a.s-b.s; }), o=lay(A).find(function(x){ return x.s.id===d.seg; });
+    var kh=el('div','va-lb','Anahtar kareler · '+K.length); B.appendChild(kh);
+    var kr=el('div','va-sp'); kr.appendChild(btn('va-b2','◀ Önceki',function(){ var st=c.m.st, p=K.filter(function(k){ return k.s<st-0.02; }).pop(); if(p&&o) seek(o.t0+s2o(o.s,p.s,false)); })); kr.appendChild(btn('va-b2 y','+ Kare (K)',function(){ addTagKf(d); })); kr.appendChild(btn('va-b2','Sonraki ▶',function(){ var st=c.m.st, n=K.find(function(k){ return k.s>st+0.02; }); if(n&&o) seek(o.t0+s2o(o.s,n.s,false)); })); B.appendChild(kr);
+    B.appendChild(el('p',null,'Videoyu biraz ilerlet, halkayı oyuncunun yeni yerine sürükle: anahtar kare kendiliğinden eklenir. Aradaki hareketi program hesaplar.'));
+    var near=K.find(function(k){ return Math.abs(k.s-c.m.st)<0.04; }); if(near&&K.length>1) B.appendChild(btn('va-b2 r','Bu anahtar kareyi sil',function(){ dchg(function(){ d.kf=d.kf.filter(function(k){ return k!==near; }); }); panelRender(); })); }
+  function addTagKf(d){ var c=cur2(); if(!c||d.seg!==c.s.id) return; dchg(function(){ setKf(d,tagPos(d,c.m.st),c.m.st); if(c.m.st>d.s1) d.s1=c.m.st; if(c.m.st<d.s0) d.s0=c.m.st; }); panelRender(); toast('Anahtar kare eklendi'); }
+  function delDraw(){ var d=V.dsel?dById(V.dsel):null; if(!d) return; dchg(function(){ A.draws=A.draws.filter(function(x){ return x!==d; }); cleanDraws(); V.dsel=null; }); panelRender(); }
+  function cleanDraws(){ var ids={}; A.segs.forEach(function(s){ ids[s.id]=1; }); A.draws=(A.draws||[]).filter(function(d){ return ids[d.seg]; }); var tg={}; A.draws.forEach(function(d){ if(d.type==='tag') tg[d.id]=1; });
+    A.draws=A.draws.filter(function(d){ if(!d.tags) return true; d.tags=d.tags.filter(function(id){ return tg[id]; }); return d.tags.length>=(d.type==='form'?3:2); }); }
+  function fzPanel(R,F){ var f=F.f, s=F.s, B=el('div','va-box rng'); B.appendChild(el('h4',null,'DONDUR · '+String(f.d).replace('.',',')+' SN'));
+    row(B,'Süre',seg2([[1,'1'],[2,'2'],[3,'3'],[5,'5'],[8,'8']],f.d,function(v){ change(function(){ f.d=v; }); }));
+    row(B,'Video devam edince çizimler',seg2([['hide','Kaybolsun'],['keep','2 sn kalsın']],f.after||'hide',function(v){ change(function(){ f.after=v; }); }));
+    var L=(A.draws||[]).filter(function(d){ return d.fz===f.id; }).sort(function(a,b){ return (a.delay||0)-(b.delay||0); });
+    B.appendChild(el('div','va-lb','Çizim sırası')); if(!L.length) B.appendChild(el('p',null,'Beyaz çizgi dondurmanın içindeyken çiz: çizimler burada sırayla listelenir.'));
+    L.forEach(function(d,i){ var r=el('div','va-layer'); var b=el('span',null,(i+1)+'. '+dName(d)+' · '+(d.delay||0).toLocaleString('tr-TR')+' sn'); b.style.flex='1'; r.appendChild(b);
+      var up=btn('va-mkx','↑',function(){ if(!i) return; change(function(){ var x=L[i-1].delay; L[i-1].delay=d.delay; d.delay=x; }); }); up.setAttribute('aria-label','Yukarı'); var dn=btn('va-mkx','↓',function(){ if(i>=L.length-1) return; change(function(){ var x=L[i+1].delay; L[i+1].delay=d.delay; d.delay=x; }); }); dn.setAttribute('aria-label','Aşağı'); r.appendChild(up); r.appendChild(dn); B.appendChild(r); });
+    if(L.length>1) B.appendChild(btn('va-b2','Eşit aralıkla diz (0,8 sn)',function(){ change(function(){ L.forEach(function(d,i){ d.delay=Math.round(i*0.8*10)/10; }); }); }));
+    B.appendChild(btn('va-b2 r','Dondurmayı sil',function(){ change(function(){ s.fz=(s.fz||[]).filter(function(x){ return x!==f; }); A.draws=(A.draws||[]).filter(function(d){ return d.fz!==f.id; }); V.fsel=null; }); })); R.appendChild(B); }
+  function calPanel(R,c){ var B=el('div','va-box sel'); B.appendChild(el('h4',null,'PERSPEKTİF · SAHA KALİBRASYONU')); if(!c||!c.s.cal){ B.appendChild(el('p',null,'Bir video bölümünde aç.')); R.appendChild(B); return; } var cal=c.s.cal;
+    B.appendChild(el('p',null,'Mavi 4 noktayı sahadaki bilinen bir dikdörtgenin köşelerine sürükle (1-2 uzak kenar, 3-4 yakın kenar). Mavi ızgara çim çizgileriyle örtüşüyorsa doğrudur.'));
+    var ps=el('select','va-in'); ps.setAttribute('aria-label','Referans dikdörtgen'); PRESETS.forEach(function(p,i){ var o=el('option',null,p[0]+' · '+String(p[1]).replace('.',',')+' × '+String(p[2]).replace('.',',')+' m'); o.value=i; ps.appendChild(o); }); var oc=el('option',null,'Özel ölçü'); oc.value='c'; ps.appendChild(oc);
+    var pi=PRESETS.findIndex(function(p){ return Math.abs(p[1]-cal.fw)<0.01&&Math.abs(p[2]-cal.fh)<0.01; }); ps.value=pi>=0?pi:'c'; ps.onchange=function(){ if(ps.value==='c') return; var p=PRESETS[+ps.value]; change(function(){ cal.fw=p[1]; cal.fh=p[2]; }); setsPut({cfw:p[1],cfh:p[2]}); paintNow(); }; row(B,'Referans',ps);
+    var w=el('div','va-tgrid2'); var fi=function(lab,key){ var x=el('div'); x.appendChild(el('div','va-lb',lab)); var i=el('input','va-in'); i.type='number'; i.step='0.1'; i.value=cal[key]; i.setAttribute('aria-label',lab); i.onchange=function(){ var v=+i.value; if(!(v>0)) return; change(function(){ cal[key]=v; }); var o={}; o[key==='fw'?'cfw':'cfh']=v; setsPut(o); paintNow(); }; x.appendChild(i); return x; }; w.appendChild(fi('En (1→2, m)','fw')); w.appendChild(fi('Boy (2→3, m)','fh')); B.appendChild(w);
+    B.appendChild(el('div','va-lb','Kalibrasyon anahtar kareleri · '+cal.kf.length)); B.appendChild(el('p',null,'Kamera dönüyorsa görüntünün değiştiği yere git ve noktaları yeniden yerleştir; yeni anahtar kare kendiliğinden eklenir.'));
+    var near=cal.kf.find(function(k){ return Math.abs(k.s-c.m.st)<0.04; }); if(near&&cal.kf.length>1) B.appendChild(btn('va-b2 r','Bu anahtar kareyi sil',function(){ change(function(){ cal.kf=cal.kf.filter(function(k){ return k!==near; }); }); }));
+    var r=el('div','va-sp'); r.appendChild(btn('va-b2 r','Perspektifi kaldır',function(){ change(function(){ delete c.s.cal; }); V.calEdit=false; panelRender(); paintNow(); })); r.appendChild(btn('va-b2 y','Bitti',function(){ V.calEdit=false; panelRender(); paintNow(); })); B.appendChild(r); R.appendChild(B); }
+  // Ç1 izi: çizim çubukları (uçlardan sürüklenir) · V1 üstünde dondurma blokları
+  function drawTrack(c1,v1,k,L){ c1.innerHTML=''; var rows=[[],[],[]];
+    L.forEach(function(o){ var s=o.s;
+      (s.fz||[]).forEach(function(f){ if(f.at<s.a||f.at>=s.b) return; var t0=o.t0+s2o(s,f.at,false); var b=el('div','va-fzb'+(V.fsel===f.id?' sel':'')); b.style.left=(t0*k)+'px'; b.style.width=Math.max(4,f.d*k)+'px'; b.textContent='Dondur '+String(f.d).replace('.',',')+' sn'; b.title='Dondurma: tıkla, ayarla'; b.onpointerdown=function(e){ e.stopPropagation(); V.fsel=f.id; V.dsel=null; setMode('draw'); seek(t0+0.05); panelRender(); tlRender(); }; v1.appendChild(b); });
+      drawsOf(s.id).forEach(function(d){ var t0,t1; if(d.fz){ var f=(s.fz||[]).find(function(x){ return x.id===d.fz; }); if(!f) return; var fp=o.t0+s2o(s,f.at,false); t0=fp+(d.delay||0); t1=fp+f.d+(f.after==='keep'?2:0); } else if(s.k==='t'){ t0=o.t0+d.s0; t1=o.t0+d.s1; } else { t0=o.t0+s2o(s,Math.max(s.a,d.s0),false); t1=o.t0+s2o(s,Math.min(s.b,d.s1),true); } if(t1<=t0) return;
+        var ri=0; for(;ri<2;ri++){ if(!rows[ri].some(function(q){ return q[0]<t1&&q[1]>t0; })) break; } rows[ri].push([t0,t1]);
+        var b=el('div','va-dbar'+(V.dsel===d.id?' sel':'')); b.style.left=(t0*k)+'px'; b.style.width=Math.max(4,(t1-t0)*k-1)+'px'; b.style.top=(2+ri*7)+'px'; b.style.background=d.col||'#ffdd57'; b.title=dName(d)+' · '+fmtT(t0)+'–'+fmtT(t1); b.dataset.id=d.id;
+        if(!d.fz){ var ha=el('div','h a'), hb=el('div','h b'); b.appendChild(ha); b.appendChild(hb); }
+        b.onpointerdown=function(e){ e.stopPropagation(); e.preventDefault(); var side=e.target.classList.contains('a')?'a':e.target.classList.contains('b')?'b':null; V.dsel=d.id; V.fsel=null; setMode('draw'); if(!side){ seek(t0+0.01); panelRender(); tlRender(); return; }
+          var before=snap(), x0=e.clientX; try{ b.setPointerCapture(e.pointerId); }catch(x){}
+          b.onpointermove=function(ev){ var t=(side==='a'?t0:t1)+(ev.clientX-x0)/pps(); t=Math.max(o.t0,Math.min(o.t1,t)); var st=s.k==='t'?t-o.t0:o2s(s,t-o.t0).st; if(side==='a') d.s0=Math.min(st,d.s1-0.1); else d.s1=Math.max(st,d.s0+0.1); paintNow(); b.style.left=((side==='a'?t:t0)*k)+'px'; };
+          b.onpointerup=function(){ b.onpointermove=null; V.undo.push(before); V.redo=[]; save(); tlRender(); panelRender(); }; };
+        c1.appendChild(b); }); });
+    if(!(A.draws||[]).length&&!L.some(function(o){ return (o.s.fz||[]).length; })) c1.appendChild(el('span','hint','Çizim sekmesinde çizdiklerin burada görünür')); }
+  function setMode(m){ if(V.mode===m) return; V.mode=m; if(m==='cut'){ V.calEdit=false; V.linkPick=null; } var vw=$('va-view'); if(vw) vw.classList.toggle('draw',m==='draw'); var tb=document.querySelectorAll('#va-mtabs button'); tb.forEach(function(b){ b.classList.toggle('on',b.dataset.m===m); }); if(ui().tab!=='tools') setsPut({tab:'tools'}); panelRender(); paintNow(); }
+
   // ---- önizleme oynatıcı ----
   function vid(){ return $('va-v'); }
   function ovc(){ var c=$('va-ov'); return c?c.getContext('2d'):null; }
@@ -8244,17 +8670,20 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function paintOv(o,L){ var c=ovc(); if(!c) return; c.clearRect(0,0,1280,720);
     if(o&&o.s.k==='t'){ var v=vid(); drawTitle(c,1280,720,o.s,(o.s.bg==='dim'&&v&&v.readyState>=2)?v:null); }
     else { var x=crossAt(L,P.t); if(x>0&&P.xf){ c.globalAlpha=x; c.drawImage(P.xf,0,0,1280,720); c.globalAlpha=1; } }
-    var f=fadeAt(L,P.t); if(f>0){ c.fillStyle='rgba(0,0,0,'+f+')'; c.fillRect(0,0,1280,720); } }
+    if(o&&(A.draws||[]).some(function(d){ return d.seg===o.s.id; })){ var fr=o.s.k==='v'?frameCanvas():null; drawLayer(c,1280,720,P.t,fr,V.mode==='draw'?{sel:V.dsel,still:!P.playing}:null); }
+    if(V.calEdit&&V.mode==='draw') calDraw(c,1280,720);
+    var f=fadeAt(L,P.t); if(f>0){ c.fillStyle='rgba(0,0,0,'+f+')'; c.fillRect(0,0,1280,720); }
+    var fz=o&&o.s.k==='v'?o2s(o.s,P.t-o.t0).fz:null; badge(fz?'Dondurma · '+String(fz.d).replace('.',',')+' sn':(o&&o.s.k==='v'&&o.s.sp!==1?spTxt(o.s.sp)+(o.s.sp<1?' · ağır çekim':''):'')); }
   function dimSrcFor(o){ var L=lay(A); for(var i=o.i+1;i<L.length;i++) if(L[i].s.k==='v') return L[i].s; for(var j=o.i-1;j>=0;j--) if(L[j].s.k==='v') return L[j].s; return null; }
   async function seek(t){ if(!A) return; P.t=Math.max(0,Math.min(total(A),t)); var tok=++P.tok; timeRender(); var o=segAt(A,P.t), v=vid(); if(!o||!v) return;
     var L=lay(A); badge(o.s.k==='v'&&o.s.sp!==1?spTxt(o.s.sp)+(o.s.sp<1?' · ağır çekim':''):'');
-    if(o.s.k==='v'){ var src=srcOf(A,o.s.src); if(!src) return; var ok=await setSrc(v,src); if(tok!==P.tok) return; vmsg(ok?'':'Video açılamadı: '+src.name); if(!ok) return; await seekVid(v,Math.min(o.s.b-0.001,o.s.a+(P.t-o.t0)*o.s.sp)); if(tok!==P.tok) return; v.style.visibility=''; }
+    if(o.s.k==='v'){ var src=srcOf(A,o.s.src); if(!src) return; var ok=await setSrc(v,src); if(tok!==P.tok) return; vmsg(ok?'':'Video açılamadı: '+src.name); if(!ok) return; await seekVid(v,Math.min(o.s.b-0.001,o2s(o.s,P.t-o.t0).st)); if(tok!==P.tok) return; v.style.visibility=''; }
     else { var ds=o.s.bg==='dim'?dimSrcFor(o):null; if(ds){ var s2=srcOf(A,ds.src); if(s2&&await setSrc(v,s2)){ if(tok!==P.tok) return; await seekVid(v,ds.a); } } v.style.visibility='hidden'; }
     if(tok!==P.tok) return; paintOv(o,L); }
   function vmsg(t){ var m=$('va-vmsg'); if(m){ m.textContent=t; m.style.display=t?'flex':'none'; } }
   function seekRel(d){ if(P.mode==='src'){ var s=srcOf(A,P.srcId); previewSrc(P.srcId,Math.max(0,Math.min(s.dur,P.srcT+d))); return; } seek(P.t+d); }
   function togglePlay(){ if(P.playing) stopPlay(); else startPlay(); }
-  function stopPlay(){ P.playing=false; cancelAnimationFrame(P.raf); var v=vid(); if(v) try{ v.pause(); }catch(e){} timeRender(); }
+  function stopPlay(){ P.playing=false; P.frz=null; cancelAnimationFrame(P.raf); var v=vid(); if(v) try{ v.pause(); }catch(e){} timeRender(); }
   async function startPlay(){ if(!A) return; var v=vid(); if(!v) return; P.playing=true; timeRender();
     if(P.mode==='src'){ v.playbackRate=P.rate; v.muted=false; try{ await v.play(); }catch(e){} var tick=function(){ if(!P.playing) return; P.srcT=v.currentTime; timeRender(); if(v.ended){ stopPlay(); return; } P.raf=requestAnimationFrame(tick); }; tick(); return; }
     if(P.t>=total(A)-0.05) await seek(0);
@@ -8262,13 +8691,20 @@ If you want to offset all timestamps of a track such that the first one is zero,
     var enter=async function(i,fromPrev){ var o=L[i]; if(!o){ stopPlay(); return false; } P.lastSeg=i;
       if(fromPrev&&trOf(o.s)&&trOf(o.s).t==='cross'){ try{ var c=P.xf||document.createElement('canvas'); c.width=1280; c.height=720; var cx=c.getContext('2d'); if(L[i-1].s.k==='t') drawTitle(cx,1280,720,L[i-1].s,null); else drawContain(cx,1280,720,v); P.xf=c; }catch(e){} }
       if(o.s.k==='v'){ var src=srcOf(A,o.s.src); var ok=await setSrc(v,src); if(!P.playing) return false; if(!ok){ stopPlay(); vmsg('Video açılamadı: '+src.name); return false; } v.style.visibility='';
-        await seekVid(v,o.s.a+(Math.max(P.t,o.t0)-o.t0)*o.s.sp); if(!P.playing) return false; v.playbackRate=o.s.sp*P.rate; v.muted=o.s.sp<1; badge(o.s.sp!==1?spTxt(o.s.sp)+(o.s.sp<1?' · ağır çekim':''):''); try{ await v.play(); }catch(e){} }
+        var mm=o2s(o.s,Math.max(P.t,o.t0)-o.t0); P.fzDone={}; fzList(o.s).forEach(function(f){ if(f.at<mm.st-1e-6) P.fzDone[f.id]=1; }); P.frz=null;
+        await seekVid(v,mm.st); if(!P.playing) return false; v.playbackRate=o.s.sp*P.rate; v.muted=o.s.sp<1;
+        if(mm.fz){ P.fzDone[mm.fz.id]=1; var ft0=o.t0+s2o(o.s,mm.fz.at,false); P.frz={f:mm.fz,t0:ft0,t1:ft0+mm.fz.d,w0:performance.now()-(P.t-ft0)/P.rate*1000}; } else { try{ await v.play(); }catch(e){} } }
       else { try{ v.pause(); }catch(e){} var ds=o.s.bg==='dim'?dimSrcFor(o):null; if(ds){ var s2=srcOf(A,ds.src); if(await setSrc(v,s2)) await seekVid(v,ds.a); } v.style.visibility='hidden'; badge(''); }
       last=performance.now(); return true; };
     if(!(await enter(idx,false))) return;
     var busy=false;
     var tick=async function(){ if(!P.playing) return; var o=L[idx], now=performance.now();
-      if(!busy){ if(o.s.k==='v'){ P.t=o.t0+(v.currentTime-o.s.a)/o.s.sp; if(v.currentTime>=o.s.b-0.03||v.ended) P.t=o.t1; } else P.t+=(now-last)/1000*P.rate;
+      if(!busy){ if(o.s.k==='v'){
+          if(P.frz){ P.t=P.frz.t0+(now-P.frz.w0)/1000*P.rate; if(P.t>=P.frz.t1){ P.t=P.frz.t1; P.frz=null; try{ v.play(); }catch(e){} } }
+          else { var ct=v.currentTime, nf=fzList(o.s).find(function(f){ return !P.fzDone[f.id]&&f.at<=ct+0.02&&f.at>=o.s.a-1e-6; });
+            if(nf){ P.fzDone[nf.id]=1; try{ v.pause(); }catch(e){} v.currentTime=nf.at; var ft=o.t0+s2o(o.s,nf.at,false); P.frz={f:nf,t0:ft,t1:ft+nf.d,w0:now}; P.t=ft; }
+            else { P.t=o.t0+s2o(o.s,Math.min(ct,o.s.b),true); if(ct>=o.s.b-0.03||v.ended) P.t=o.t1; } } }
+        else P.t+=(now-last)/1000*P.rate;
         last=now; if(P.t>=o.t1-0.001){ idx++; if(idx>=L.length){ P.t=total(A); stopPlay(); paintOv(L[L.length-1],L); return; } busy=true; P.t=L[idx].t0; var ok=await enter(idx,true); busy=false; if(!ok) return; }
         paintOv(L[idx],L); timeRender(); }
       P.raf=requestAnimationFrame(tick); };
@@ -8282,14 +8718,20 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // ---- klavye (ana pencere ve ayrı video penceresi) ----
   function onKey(e){ var sc=$('screen-va'); if(!sc||!sc.classList.contains('show')||V.view!=='edit'||!A) return;
     if(window.kdDlgOpen&&kdDlgOpen()) return; var k=e.key, c=e.ctrlKey||e.metaKey, h=true, kl=(k||'').toLocaleLowerCase('tr');
-    var tg=e.target, tn=tg&&tg.tagName, typing=(tn==='INPUT'||tn==='TEXTAREA'||(tg&&tg.isContentEditable));
+    var tg=e.target, tn=tg&&tg.tagName, typing=((tn==='INPUT'&&!/^(checkbox|radio|range|button)$/i.test(tg.type||''))||tn==='TEXTAREA'||(tg&&tg.isContentEditable));
     // Ctrl+Z / Ctrl+Y her yerde programın geri al / yinele işi
     if(c&&(kl==='z'||kl==='y')){ e.preventDefault(); if(typing) try{ tg.blur(); }catch(x){} popClose(); if(kl==='z'&&!e.shiftKey) undo(); else redo(); return; }
-    if(typing||tn==='SELECT') return; if(document.querySelector('.va-pop')) { if(k==='Escape') popClose(); else if(k==='Delete'){ popClose(); delAny(); e.preventDefault(); } return; }
+    if(typing) return; if(tn==='SELECT'){ if(/^(ArrowUp|ArrowDown|Enter| )$/.test(k)) return; try{ tg.blur(); }catch(x){} } if(document.querySelector('.va-pop')) { if(k==='Escape') popClose(); else if(k==='Delete'){ popClose(); delAny(); e.preventDefault(); } return; }
+    if(V.mode==='draw'&&!c&&!e.altKey&&P.mode==='tl'){ var DK={v:'sel'}; Object.keys(TD).forEach(function(t){ if(TD[t][1]) DK[TD[t][1].toLocaleLowerCase('tr')]=t; });
+      if(k==='Escape'){ if(V.linkPick){ V.linkPick=null; V.dtool=V.dtoolPick||'sel'; } else if(V.calEdit) V.calEdit=false; else if(V.dsel) V.dsel=null; else V.dtool='sel'; panelRender(); paintNow(); e.preventDefault(); return; }
+      if(k==='Enter'&&V.linkPick){ finishPick(); e.preventDefault(); return; }
+      if((k==='Delete'||k==='Backspace')&&(V.dsel||V.fsel)){ if(V.dsel) delDraw(); else { var F=fzFind(V.fsel); if(F) change(function(){ F.s.fz=F.s.fz.filter(function(x){ return x!==F.f; }); A.draws=(A.draws||[]).filter(function(d){ return d.fz!==F.f.id; }); V.fsel=null; }); } e.preventDefault(); return; }
+      if(kl==='k'&&V.dsel){ var dd=dById(V.dsel); if(dd&&dd.type==='tag'){ addTagKf(dd); e.preventDefault(); return; } }
+      if(k!==' '&&kl!=='i'&&kl!=='o'&&DK[kl]){ dtool(DK[kl]); e.preventDefault(); return; } }
     if(c&&kl==='d') dupSel();
     else if(c||e.altKey) h=false;
     else if(k===' ') togglePlay(); else if(kl==='i'||kl==='ı') markRange('i'); else if(kl==='o') markRange('o');
-    else if(kl==='s'||kl==='ş') tool('sel'); else if(kl==='c'||kl==='ç') split(); else if(kl==='a') tool('fwd'); else if(kl==='m') addMark();
+    else if(V.mode!=='draw'&&(kl==='s'||kl==='ş')) tool('sel'); else if(V.mode!=='draw'&&(kl==='c'||kl==='ç')) split(); else if(V.mode!=='draw'&&kl==='a') tool('fwd'); else if(kl==='m') addMark();
     else if(k==='Delete'||k==='Backspace') delAny(); else if(kl==='g'||kl==='ğ') showInSrc();
     else if(k==='ArrowLeft') seekRel(e.shiftKey?-1:-1/FPS); else if(k==='ArrowRight') seekRel(e.shiftKey?1:1/FPS);
     else if(k==='Escape'){ if(P.mode==='src') tlMode(); else if(V.rng){ V.rng=null; edRefresh(); } else if(V.sels&&V.sels.length){ setSel([]); edRefresh(); } }
@@ -8298,7 +8740,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
   // =================== DIŞA AKTARMA (MP4: H.264 + AAC) ===================
   function maxH(a){ return Math.max.apply(null,(a.sources||[]).map(function(s){ return s.h||0; }).concat([0])); }
-  function expDlg(rangeOnly){ if(!A) return; stopPlay(); var st=sets(), mh=maxH(A), q=(st.q===1080&&mh>=1080)?1080:720, scope=(rangeOnly&&V.rng)?'rng':'all', dl=!!st.dl;
+  function expDlg(rangeOnly){ if(!A) return; stopPlay(); var st0=sets(), lgT=teamsAll().find(function(t){ return t.id===A.teamId; }), lgOk=!!(lgT&&lgT.logo), LG={on:st0.lgOn!==false,pos:st0.lgPos||'tr',size:st0.lgSize||2,op:st0.lgOp!=null?st0.lgOp:0.85}; var st=st0, mh=maxH(A), q=(st.q===1080&&mh>=1080)?1080:720, scope=(rangeOnly&&V.rng)?'rng':'all', dl=!!st.dl;
     var mixed=A.sources.some(function(s){ return (s.h||0)<1000; })&&mh>=1080;
     var draw=function(){ var dur=scope==='rng'&&V.rng?V.rng[1]-V.rng[0]:total(A), mb=Math.round(dur*((q===1080?8:5)+0.13)/8);
       var h='<h3>Kaydet / dışa aktar</h3><div class="va-lb" style="margin:6px 0">Ne kaydedilsin</div><div class="va-opt">'+
@@ -8309,16 +8751,18 @@ If you want to offset all timestamps of a track such that the first one is zero,
         '<button type="button" class="va-optb'+(q===1080?' on':'')+'" data-q="1080"'+(mh>=1080?'':' disabled')+'>1080p<small>'+(mh>=1080?(q===1080?'≈ '+mb+' MB':''):'kaynak videolar 720p')+'</small></button></div>'+
         (q===1080&&mixed?'<p class="va-sub" style="margin:6px 0 0">720p bölümler 1080p\'ye büyütülür.</p>':'')+
         '<p class="va-sub" style="margin:10px 0 0">Format: MP4 (H.264) · her cihazda ve WhatsApp\'ta açılır. Kayıt yeri: Belgeler › TacTech › Video Analiz › '+esc(team()?team().name:'Kişisel')+'</p>'+
+        (lgOk?'<div class="va-lb" style="margin:12px 0 6px">Takım logosu</div><label class="va-ck"><input type="checkbox" id="va-lg"'+(LG.on?' checked':'')+'> Logoyu videoya ekle</label><div class="va-row" style="gap:8px"><select class="va-in" id="va-lgpos" aria-label="Logo konumu">'+[['tr','Sağ üst'],['tl','Sol üst'],['br','Sağ alt'],['bl','Sol alt']].map(function(x){ return '<option value="'+x[0]+'"'+(LG.pos===x[0]?' selected':'')+'>'+x[1]+'</option>'; }).join('')+'</select><select class="va-in" id="va-lgsz" aria-label="Logo boyutu">'+[[1,'Küçük'],[2,'Orta'],[3,'Büyük']].map(function(x){ return '<option value="'+x[0]+'"'+(LG.size===x[0]?' selected':'')+'>'+x[1]+'</option>'; }).join('')+'</select><select class="va-in" id="va-lgop" aria-label="Logo saydamlığı">'+[[1,'Opak'],[0.85,'%85'],[0.6,'%60'],[0.4,'%40']].map(function(x){ return '<option value="'+x[0]+'"'+(LG.op===x[0]?' selected':'')+'>'+x[1]+'</option>'; }).join('')+'</select></div>':'')+
         '<label class="va-ck"><input type="checkbox" id="va-dl"'+(dl?' checked':'')+'> Bilgisayara da MP4 olarak indir (İndirilenler klasörü)</label>'+
         '<p class="va-sub" style="margin:0">Proje (kesimler, başlıklar, geçişler) her zaman kaydedilir; analiz sonradan açılıp değiştirilebilir.</p>'+
         '<div class="kd-acts"><button type="button" class="kd-btn" id="va-x-c">İptal</button><div style="flex:1"></div><button type="button" class="kd-btn" id="va-x-p">Yalnızca projeyi kaydet</button><button type="button" class="kd-btn kd-pri" id="va-x-go">Dışa aktar</button></div>';
       var box=kdDlgShow(h);
-      box.querySelectorAll('[data-sc]').forEach(function(b){ b.onclick=function(){ scope=b.dataset.sc; dl=$('va-dl').checked; draw(); }; });
-      box.querySelectorAll('[data-q]').forEach(function(b){ b.onclick=function(){ q=+b.dataset.q; dl=$('va-dl').checked; draw(); }; });
+      var keepLg=function(){ if(!lgOk) return; LG.on=$('va-lg').checked; LG.pos=$('va-lgpos').value; LG.size=+$('va-lgsz').value; LG.op=+$('va-lgop').value; };
+      box.querySelectorAll('[data-sc]').forEach(function(b){ b.onclick=function(){ keepLg(); scope=b.dataset.sc; dl=$('va-dl').checked; draw(); }; });
+      box.querySelectorAll('[data-q]').forEach(function(b){ b.onclick=function(){ keepLg(); q=+b.dataset.q; dl=$('va-dl').checked; draw(); }; });
       $('va-x-c').onclick=kdDlgClose;
       $('va-x-p').onclick=function(){ clearTimeout(saveT); recPut(VA_KEY,A,'va'); kdDlgClose(); toast('Proje kaydedildi'); };
-      $('va-x-go').onclick=function(){ dl=$('va-dl').checked; setsPut({q:q,dl:dl}); kdDlgClose(); clearTimeout(saveT); recPut(VA_KEY,A,'va');
-        var job={id:A.id,q:q,range:scope==='rng'&&V.rng?V.rng.slice():null,dl:dl,pc:0,name:A.name}; queue(job); leaveEdit(); }; };
+      $('va-x-go').onclick=function(){ dl=$('va-dl').checked; keepLg(); setsPut({q:q,dl:dl,lgOn:LG.on,lgPos:LG.pos,lgSize:LG.size,lgOp:LG.op}); kdDlgClose(); clearTimeout(saveT); recPut(VA_KEY,A,'va');
+        var job={id:A.id,q:q,range:scope==='rng'&&V.rng?V.rng.slice():null,dl:dl,pc:0,name:A.name,logo:lgOk?{on:LG.on,pos:LG.pos,size:LG.size,op:LG.op}:null}; queue(job); leaveEdit(); }; };
     draw(); }
   function queue(job){ V.jobs.push(job); var a=recGet(VA_KEY,job.id); if(a){ a.pending={at:Date.now(),q:job.q}; recPut(VA_KEY,a,'va'); } jobsRender(); pump(); }
   async function pump(){ if(V.active||!V.jobs.length) return; var job=V.jobs[0]; V.active=job; try{ N().busy(true); }catch(e){}
@@ -8367,8 +8811,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
     function hookAudio(){ if(!ac||msrc) return; try{ msrc=ac.createMediaElementSource(v); msrc.connect(node); }catch(e){ console.warn('ses bağlanamadı',e); } }
     var fk=0, thumb='', t0=performance.now(), aSamples=0;
     function prog(t){ job.pc=Math.min(99.5,(t-r0)/OUT*100); var el2=(performance.now()-t0)/1000; job.eta=job.pc>2?el2*(100-job.pc)/job.pc:0; if(!job._r||performance.now()-job._r>500){ job._r=performance.now(); jobsRender(); if(V.view==='lib'){ var c=document.querySelector('#va-grid .va-card[data-id="'+a.id+'"] .va-chip.y'); if(c) c.textContent='Dışa aktarılıyor %'+Math.floor(job.pc); } } }
+    // takım logosu: köşe, boyut, saydamlık
+    var logo=null, LG=job.logo||{}; if(LG.on){ var lt=teamsAll().find(function(t){ return t.id===a.teamId; }); if(lt&&lt.logo){ logo=new Image(); logo.src=lt.logo; try{ await logo.decode(); }catch(e){ logo=null; } } }
+    function drawLogo(c,W,H){ var sz=[0.07,0.1,0.14][(LG.size||2)-1]*H, r=logo.naturalWidth/Math.max(1,logo.naturalHeight), w=sz*r, h=sz, m=H*0.035, x=(LG.pos||'tr').indexOf('r')>=0?W-w-m:m, y=(LG.pos||'tr').indexOf('b')>=0?H-h-m:m; c.save(); c.globalAlpha=LG.op!=null?LG.op:0.85; c.drawImage(logo,x,y,w,h); c.restore(); }
     async function emitUntil(tEnd){ // tEnd: çıktı zamanı (aralık başına göre değil, zaman çizelgesine göre)
-      while(r0+fk/FPS<tEnd-1e-6){ var tt=r0+fk/FPS; cx.drawImage(base,0,0); var x=crossAt(L,tt); if(x>0&&hasXf){ cx.globalAlpha=x; cx.drawImage(xf,0,0); cx.globalAlpha=1; } var f=fadeAt(L,tt); if(f>0){ cx.fillStyle='rgba(0,0,0,'+f+')'; cx.fillRect(0,0,W,H); }
+      while(r0+fk/FPS<tEnd-1e-6){ var tt=r0+fk/FPS; cx.drawImage(base,0,0); var x=crossAt(L,tt); if(x>0&&hasXf){ cx.globalAlpha=x; cx.drawImage(xf,0,0); cx.globalAlpha=1; } try{ drawLayer(cx,W,H,tt,base,null,a); }catch(e){ console.warn(e); } var f=fadeAt(L,tt); if(f>0){ cx.fillStyle='rgba(0,0,0,'+f+')'; cx.fillRect(0,0,W,H); } if(logo) drawLogo(cx,W,H);
         if(!thumb&&fk===Math.min(15,Math.floor(OUT*FPS/2))){ try{ var tc=document.createElement('canvas'); tc.width=320; tc.height=180; tc.getContext('2d').drawImage(cv,0,0,320,180); thumb=tc.toDataURL('image/jpeg',0.72); }catch(e){} }
         var fr=new VideoFrame(cv,{timestamp:Math.round(fk*1e6/FPS),duration:Math.round(1e6/FPS)}); venc.encode(fr,{keyFrame:fk%(FPS*2)===0}); fr.close(); fk++;
         while(venc.encodeQueueSize>8){ await new Promise(function(r){ setTimeout(r,5); }); } if(werr) throw werr; } }
@@ -8386,17 +8833,27 @@ If you want to offset all timestamps of a track such that the first one is zero,
         var src=srcOf(a,s.src); if(!src) throw new Error('Kaynak video yok');
         if(v.dataset.src!==src.id){ v.dataset.src=src.id; v.src=n.url(src.path); var okm=await new Promise(function(r){ v.onloadedmetadata=function(){ r(true); }; v.onerror=function(){ r(false); }; }); if(!okm) throw new Error(src.name+' açılamadı'); }
         hookAudio();
-        var ia=s.a+(s0-o.t0)*s.sp, ib=s.a+(s1-o.t0)*s.sp; await seekVid(v,ia); drawContain(bx,W,H,v);
+        var ia=o2s(s,s0-o.t0).st, ib=o2s(s,s1-o.t0).st; await seekVid(v,ia); drawContain(bx,W,H,v);
+        var fzs=fzList(s).filter(function(f){ return f.at>=ia-1e-6&&f.at<ib+1e-6; }), fzDone={}, ins=[]; fzList(s).forEach(function(f){ if(f.at<ia-1e-6) fzDone[f.id]=1; });
+        // tam başlangıçta dondurma varsa önce o
+        for(var q0=0;q0<fzs.length;q0++){ var f0=fzs[q0]; if(Math.abs(f0.at-ia)<1e-3&&!fzDone[f0.id]){ fzDone[f0.id]=1; await emitUntil(Math.min(s1,o.t0+s2o(s,f0.at,false)+f0.d)); ins.push({pos:0,n:Math.round(f0.d*SR)}); } }
         if(!hasXf&&fk===0){} 
         v.playbackRate=s.sp; v.muted=!aenc; var useAud=aenc&&s.sp>=1; abuf=[]; alen=0; rec=!!useAud; // ses kodlanmıyorsa video sessiz oynatılır (hoparlörden ses gelmez)
         await new Promise(function(done,fail){ var fin=false; var end=function(){ if(fin) return; fin=true; try{ v.pause(); }catch(e){} done(); };
-          var onF=function(now,md){ if(fin) return; if(job.cancel){ end(); return; } var mt=md.mediaTime; drawContain(bx,W,H,v); var ot=o.t0+(mt-s.a)/s.sp;
+          var onF=function(now,md){ if(fin) return; if(job.cancel){ end(); return; } var mt=md.mediaTime;
+            var nf=fzs.find(function(f){ return !fzDone[f.id]&&f.at<=mt+0.5/FPS*s.sp; });
+            if(nf){ // dondurma: video durur, o kare süre boyunca çizimlerle birlikte yazılır, ses yerine sessizlik girer
+              fzDone[nf.id]=1; try{ v.pause(); }catch(x){} var capPos=alen; seekVid(v,nf.at).then(function(){ drawContain(bx,W,H,v); var ft=o.t0+s2o(s,nf.at,false); return emitUntil(Math.min(s1,ft)).then(function(){ return emitUntil(Math.min(s1,ft+nf.d)); }); })
+                .then(function(){ ins.push({pos:capPos,n:Math.round(nf.d*SR)}); prog(Math.min(s1,o.t0+s2o(s,nf.at,true))); if(o.t0+s2o(s,nf.at,true)>=s1-1e-3||nf.at>=ib-1e-3){ end(); return; } v.requestVideoFrameCallback(onF); return v.play(); }).catch(function(e){ fin=true; try{ v.pause(); }catch(x){} fail(e); }); return; }
+            drawContain(bx,W,H,v); var ot=o.t0+s2o(s,Math.min(mt,s.b),true);
             emitUntil(Math.min(s1,ot+1/FPS)).then(function(){ prog(Math.min(s1,ot)); if(mt>=ib-0.5/FPS*s.sp||v.ended){ end(); return; } if(!fin) v.requestVideoFrameCallback(onF); }).catch(function(e){ fin=true; try{ v.pause(); }catch(x){} fail(e); }); };
-          v.requestVideoFrameCallback(onF); v.onended=end; v.play().catch(function(e){ fin=true; fail(new Error('Video oynatılamadı')); }); var guard=setInterval(function(){ if(fin){ clearInterval(guard); return; } if(v.currentTime>=ib+0.3||v.ended){ clearInterval(guard); end(); } },500); });
+          v.requestVideoFrameCallback(onF); v.onended=end; v.play().catch(function(e){ fin=true; fail(new Error('Video oynatılamadı')); }); var guard=setInterval(function(){ if(fin){ clearInterval(guard); return; } if(!v.paused&&(v.currentTime>=ib+0.3||v.ended)){ clearInterval(guard); end(); } },500); });
         if(job.cancel) break;
         await emitUntil(s1);
         if(aenc){ await new Promise(function(r){ setTimeout(r,120); }); rec=false; var need=Math.round((s1-s0)*SR);
-          if(useAud){ var Lc=new Float32Array(need), Rc=new Float32Array(need), p=0; for(var b=0;b<abuf.length&&p<need;b++){ var cL=abuf[b][0], cR=abuf[b][1], m=Math.min(cL.length,need-p); Lc.set(cL.subarray(0,m),p); Rc.set(cR.subarray(0,m),p); p+=m; } pushAudio([Lc,Rc],audGain,s0); }
+          if(useAud){ var Lc=new Float32Array(need), Rc=new Float32Array(need), p=0, got=0, ii=0; ins.sort(function(x,y){ return x.pos-y.pos; });
+            for(var b=0;b<abuf.length&&p<need;b++){ var cL=abuf[b][0], cR=abuf[b][1], off=0; while(off<cL.length&&p<need){ while(ii<ins.length&&ins[ii].pos<=got){ p=Math.min(need,p+ins[ii].n); ii++; } if(p>=need) break; var lim=ii<ins.length?Math.min(cL.length-off,ins[ii].pos-got):cL.length-off; var m=Math.min(lim,need-p); if(m<=0){ m=0; } Lc.set(cL.subarray(off,off+m),p); Rc.set(cR.subarray(off,off+m),p); p+=m; off+=m; got+=m; if(m===0&&ii>=ins.length) break; } }
+            pushAudio([Lc,Rc],audGain,s0); }
           else silence(s1-s0); var want=Math.round(fk*SR/FPS); if(aSamples<want) silence((want-aSamples)/SR); }
         prog(s1); }
       if(job.cancel) throw new Error('iptal');
@@ -8476,7 +8933,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // menü kartı
   window.vaMenuCard=function(){ var c=document.querySelector('#screen-menu [data-soon="Video Analiz"]'); if(!c) return; c.classList.remove('mm-soon'); c.classList.add('mm-on'); c.setAttribute('data-go','video'); var tg=c.querySelector('.mm-tag'); if(tg) tg.style.display='none'; var ds=c.querySelector('.mm-ds'); if(ds) ds.textContent='Kesme, analiz videosu (MP4)'; };
   window.vaIsBusy=function(){ return !!V.active; };
-  window.__va={V:V,lay:lay,total:total,refresh:function(){ edRefresh(); },get A(){ return A; },seek:seek,split:split,cutAt:cutAt,runExport:runExport,edit:edit,P:P};
+  window.__va={V:V,lay:lay,total:total,tagPos:tagPos,refresh:function(){ edRefresh(); },get A(){ return A; },seek:seek,split:split,cutAt:cutAt,runExport:runExport,edit:edit,P:P};
 })();
 </script>
 <!-- OYUNCU PROFİLİ (her modülden açılan ortak ekran) -->
