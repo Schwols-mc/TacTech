@@ -41,7 +41,7 @@
     "xlsx": "^0.18.5"
   },
   "scripts": {
-    "app": "rm -rf app && mkdir -p app/mp && cp -r ../index.html ../sw.js ../manifest.json ../icons app/ && cp vendor/mediapipe/* app/mp/",
+    "app": "node prep.js",
     "start": "npm run app && electron ."
   }
 }
