@@ -181,7 +181,12 @@ async function vaInfo(p) { try { const st = await fs.promises.stat(p); if (!st.i
 function vaRegisterProtocol() {
   protocol.handle('ttvideo', async (req) => {
     try {
-      const u = new URL(req.url); const p = decodeURIComponent(u.pathname.replace(/^\//, ''));
+      const u = new URL(req.url);
+      // Otomatik oyuncu ayırma (MediaPipe, Apache-2.0) dosyaları: yalnızca uygulamanın içindeki app/mp klasöründen
+      if (u.host === 'mp') { const n = path.basename(decodeURIComponent(u.pathname)); if (!/^selfie_segmentation[\w.-]*$/.test(n)) return new Response('yok', { status: 404 });
+        const f = path.join(__dirname, 'app', 'mp', n); const ext = path.extname(n).toLowerCase(); const ct = ext === '.wasm' ? 'application/wasm' : ext === '.js' ? 'text/javascript' : 'application/octet-stream';
+        const b = await fs.promises.readFile(f); return new Response(b, { status: 200, headers: { 'Content-Type': ct, 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'max-age=86400' } }); }
+      const p = decodeURIComponent(u.pathname.replace(/^\//, ''));
       if (!vaIsOk(p)) return new Response('izin yok', { status: 403 });
       const st = await fs.promises.stat(p); const size = st.size;
       const ext = path.extname(p).toLowerCase(), type = ext === '.webm' ? 'video/webm' : ext === '.mkv' ? 'video/x-matroska' : ext === '.avi' ? 'video/x-msvideo' : 'video/mp4';
