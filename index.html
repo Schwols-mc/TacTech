@@ -8515,7 +8515,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     // bağlantılar başka bölümdeki etiketi göremez; aynı bölümdeki görünmeyen etiketlerin de yeri hesaplanır
     drawsOf(o.s.id).forEach(function(d){ if(d.type==='tag'&&!tags[d.id]){ var p=tagPos(d,m.st); if(p) tags[d.id]={p:p,d:d,v:null}; } });
     SHAPES=[]; Object.keys(tags).forEach(function(id){ var T=tags[id]; if(!T.v||laneHid(T.d)) return; try{ var G=ringGeo(T.d,T.p,C,W,H,k); SHAPES.push({cx:G.cx,cy:G.cy,rx:G.rx,body:G.body,sw:T.d.shW||1,sh:T.d.shH||1}); }catch(e){} });
-    AIK=(ed?'p'+Math.round(t*30):'e'+Math.round(t*10))+'|'+W; SHOWMASK=!!(ed&&V.showMask);
+    AIK=(ed?'p'+Math.round(t*30):'e'+Math.round(t*10))+'|'+W; SHOWMASK=!!(ed&&V.showMask); CURT=t;
     var ord={dim:0,zone:1,oline:1,chan:1,form:1,tag:2,link:3,dist:3,pass:4,run:4,drib:4,line:4,pen:4,text:5,num:5,xo:5,icon:5,mag:6};
     vis=vis.filter(function(x){ return !laneHid(x.d); }); vis.sort(function(a,b){ return ((b.d.lane||0)-(a.d.lane||0))||((ord[a.d.type]||4)-(ord[b.d.type]||4)); });
     vis.forEach(function(x){ var d=x.d, v=x.v, al=(d.ain==='fade'||d.ain==='grow'?v.a:1)*v.z*(v.ghost?0.35:1), pr=d.ain==='draw'?v.a:1;
@@ -8535,19 +8535,6 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // grass: çim rengine göre (her karede yeniden örneklenir, beyaz saha çizgileri çim sayılır)
   // ai: MediaPipe ile insan ayırma (yalnızca Windows uygulaması, çevrimdışı, ücretsiz) · shape: oyuncu şekli
   var SHAPES=[], AIK='', SHOWMASK=false;
-  function grassMask(D,w,h,hue,sens){ var n=w*h, H0=new Float32Array(n), occ=new Uint8Array(n), wht=new Uint8Array(n), hs=[];
-    for(var i=0,j=0;i<n;i++,j+=4){ var r=D[j],g=D[j+1],b=D[j+2], q=hsv(r,g,b); H0[i]=q[0]; if(g>r&&g>b&&q[1]>0.15&&q[2]>0.15&&(i%7===0)) hs.push(q[0]); }
-    var hu=hue; if(hs.length>20){ hs.sort(function(a,b){ return a-b; }); var md=hs[hs.length>>1]; hu=hue==null||Math.abs(md-hue)<35?md:hue; } if(hu==null) hu=110;
-    var tol=12+(sens==null?0.5:sens)*40;
-    for(var i2=0,j2=0;i2<n;i2++,j2+=4){ var r2=D[j2],g2=D[j2+1],b2=D[j2+2], mx=Math.max(r2,g2,b2), mn=Math.min(r2,g2,b2), s=mx?(mx-mn)/mx:0, v=mx/255, dh=Math.abs(H0[i2]-hu); if(dh>180) dh=360-dh;
-      var grass=(dh<tol&&s>0.1&&v>0.1)||(g2>r2*1.06&&g2>b2*1.06&&v>0.14&&dh<tol+25);
-      if(!grass){ if(s<0.22&&v>0.62) wht[i2]=1; occ[i2]=1; } }
-    // ince beyaz çizgiler (saha çizgisi) çim sayılır; geniş beyaz (forma) sayılmaz
-    for(var y=0;y<h;y++) for(var x=0;x<w;x++){ var p=y*w+x; if(!wht[p]) continue; var L=0,R=0,U=0,Dn=0; for(var d=1;d<=5;d++){ if(!L&&x-d>=0&&!occ[p-d]) L=1; if(!R&&x+d<w&&!occ[p+d]) R=1; if(!U&&y-d>=0&&!occ[p-d*w]) U=1; if(!Dn&&y+d<h&&!occ[p+d*w]) Dn=1; } if((L&&R)||(U&&Dn)) occ[p]=2; }
-    var out=new Uint8Array(n); // gürültü temizliği: 3×3 çoğunluk
-    for(var y2=0;y2<h;y2++) for(var x2=0;x2<w;x2++){ var c=0; for(var dy=-1;dy<=1;dy++){ var yy=y2+dy; if(yy<0||yy>=h) continue; for(var dx=-1;dx<=1;dx++){ var xx=x2+dx; if(xx<0||xx>=w) continue; if(occ[yy*w+xx]===1) c++; } } out[y2*w+x2]=c>=5?1:0; }
-    return out; }
-  function maskCanvas(bits,w,h){ var t=document.createElement('canvas'); t.width=w; t.height=h; var x=t.getContext('2d'), I=x.createImageData(w,h); for(var i=0;i<bits.length;i++){ if(bits[i]){ I.data[i*4+3]=255; } } x.putImageData(I,0,0); return t; }
   function shapeMask(x0,y0,w,h,k){ var t=document.createElement('canvas'); t.width=w; t.height=h; var x=t.getContext('2d'); x.fillStyle='#000';
     SHAPES.forEach(function(S){ var cx=S.cx-x0, cy=S.cy-y0, bw=S.rx*0.42*S.sw, bh=S.body*S.sh; x.beginPath(); x.ellipse(cx,cy-bh*0.46,bw,bh*0.47,0,0,Math.PI*2); x.fill(); x.beginPath(); x.arc(cx,cy-bh*0.98,bw*0.5,0,Math.PI*2); x.fill();
       x.beginPath(); x.moveTo(cx-bw*0.75,cy-bh*0.3); x.lineTo(cx-bw*0.9,cy+S.rx*0.05); x.lineTo(cx-bw*0.2,cy+S.rx*0.05); x.lineTo(cx,cy-bh*0.2); x.lineTo(cx+bw*0.2,cy+S.rx*0.05); x.lineTo(cx+bw*0.9,cy+S.rx*0.05); x.lineTo(cx+bw*0.75,cy-bh*0.3); x.closePath(); x.fill(); });
@@ -8576,14 +8563,47 @@ If you want to offset all timestamps of a track such that the first one is zero,
     tiles.forEach(function(t){ var key=AIK+'|'+t.join(','); if(AI.cache.has(key)){ ms.push([t,AI.cache.get(key)]); return; } ready=false; if(!AI.q.some(function(q){ return q.key===key; })){ var c=document.createElement('canvas'); c.width=256; c.height=256; var x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,256,256); x.drawImage(frame,t[0],t[1],t[2],t[2],0,0,256,256); AI.q.push({key:key,img:c,live:live}); } });
     if(live&&AI.q.length>48) AI.q=AI.q.slice(-48); if(!ready){ if(live) aiPump(true); return null; }
     var o=document.createElement('canvas'); o.width=w; o.height=h; var ox=o.getContext('2d'); ms.forEach(function(q){ if(q[1]) ox.drawImage(q[1],q[0][0]-x0,q[0][1]-y0,q[0][2],q[0][2]); }); return o; }
+  // ---- arkadan geçme maskesi v2: yalnızca oyuncu boyunda (dik, büyük) lekeler siler; kareler arası yumuşatma; yumuşak kenar ----
+  var OCC={}, OCCD=null, CURT=0;
+  // çim: renk tonu yakın VE doygunluğu çime yakın (beyaz/gri forma, çorap, ten çim sayılmaz)
+  function grassBits(D,w,h,hu,sens,gs,gv){ var n=w*h, occ=new Uint8Array(n), wht=new Uint8Array(n), sv=(sens==null?0.5:sens), tol=10+sv*36, smin=Math.max(0.12,(gs||0.45)*(0.62-sv*0.3)), vmin=(gv||0.45)*0.35;
+    for(var i=0,j=0;i<n;i++,j+=4){ var r=D[j],g=D[j+1],b=D[j+2], q=hsv(r,g,b), dh=Math.abs(q[0]-hu); if(dh>180) dh=360-dh;
+      var grass=dh<tol&&q[1]>=smin&&q[2]>=vmin;
+      if(!grass){ if(q[1]<0.22&&q[2]>0.6) wht[i]=1; occ[i]=1; } }
+    return occ; }
+  function sampleHue(D,n){ var hs=[],ss=[],vs=[]; for(var i=0,j=0;i<n;i+=3,j+=12){ var r=D[j],g=D[j+1],b=D[j+2]; if(g>r*1.05&&g>b*1.05){ var q=hsv(r,g,b); if(q[1]>0.18&&q[2]>0.12){ hs.push(q[0]); ss.push(q[1]); vs.push(q[2]); } } } if(hs.length<20) return null; var md=function(a){ a.sort(function(x,y){ return x-y; }); return a[a.length>>1]; }; return {h:md(hs),s:md(ss),v:md(vs)}; }
+  // bağlı lekeler: yalnızca yeterince uzun (oyuncu boyu) olanlar kalır
+  function keepTall(bits,w,h,minH,minA,needTop,lineW){ var lab=new Int32Array(w*h), out=new Uint8Array(w*h), st=[], id=0;
+    for(var s=0;s<bits.length;s++){ if(!bits[s]||lab[s]) continue; id++; var top=h,bot=-1,lft=w,rgt=-1,area=0, list=[]; st.push(s); lab[s]=id;
+      while(st.length){ var p=st.pop(), y=(p/w)|0, x=p-y*w; list.push(p); area++; if(y<top) top=y; if(y>bot) bot=y; if(x<lft) lft=x; if(x>rgt) rgt=x;
+        if(x>0&&bits[p-1]&&!lab[p-1]){ lab[p-1]=id; st.push(p-1); } if(x<w-1&&bits[p+1]&&!lab[p+1]){ lab[p+1]=id; st.push(p+1); }
+        if(y>0&&bits[p-w]&&!lab[p-w]){ lab[p-w]=id; st.push(p-w); } if(y<h-1&&bits[p+w]&&!lab[p+w]){ lab[p+w]=id; st.push(p+w); } }
+      // saha çizgisi: bölgeyi boydan boya geçen ince uzun leke (bulanık/gri olsa da) → silmez
+      var sides=(lft<=1?1:0)+(rgt>=w-2?1:0)+(top<=1?1:0)+(bot>=h-2?1:0), len=Math.max(bot-top+1,rgt-lft+1), mw=area/Math.max(1,len);
+      if(sides>=2&&mw<=lineW) continue;
+      if(bot-top+1>=minH&&area>=minA&&(needTop<0||top<=needTop)) for(var q=0;q<list.length;q++) out[list[q]]=1; }
+    return out; }
   function groundDraw(c,W,H,frame,hue,sens,occl,box,fn,G){ if(!frame||occl==='none'){ fn(c); return; }
     var t=document.createElement('canvas'); t.width=W; t.height=H; var x=t.getContext('2d'); fn(x);
     if(occl==='box'&&box){ x.clearRect(box[0],box[1],box[2],box[3]); c.drawImage(t,0,0); return; }
     var D; try{ D=x.getImageData(0,0,W,H); }catch(e){ c.drawImage(t,0,0); return; } var minX=W,minY=H,maxX=-1,maxY=-1; for(var yy=0;yy<H;yy+=2){ for(var xx=0;xx<W;xx+=2){ if(D.data[(yy*W+xx)*4+3]){ if(xx<minX) minX=xx; if(xx>maxX) maxX=xx; if(yy<minY) minY=yy; if(yy>maxY) maxY=yy; } } }
-    if(maxX<0) return; minX=Math.max(0,minX-2); minY=Math.max(0,minY-2); var w=Math.min(W-minX,maxX-minX+4), h=Math.min(H-minY,maxY-minY+4), k=W/1280, Mk=null;
-    if(occl==='shape') Mk=shapeMask(minX,minY,w,h,k);
-    else if(occl==='ai'){ var py=Math.round(90*k), ay=Math.max(0,minY-py), ah=Math.min(H-ay,h+(minY-ay)); var am=aiMask(frame,minX,ay,w,ah,k,!!SHOWMASK||c.canvas&&c.canvas.id==='va-ov'); if(am){ Mk=document.createElement('canvas'); Mk.width=w; Mk.height=h; Mk.getContext('2d').drawImage(am,0,minY-ay,w,h,0,0,w,h); } }
-    if(!Mk){ try{ var fd=frame.getContext('2d').getImageData(minX,minY,w,h).data; Mk=maskCanvas(grassMask(fd,w,h,hue,sens),w,h); }catch(e){ Mk=null; } }
+    if(maxX<0) return; minX=Math.max(0,minX-3); minY=Math.max(0,minY-3); var w=Math.min(W-minX,maxX-minX+6), h=Math.min(H-minY,maxY-minY+6), k=W/1280;
+    var key=(OCCD?OCCD.id:'?')+(G?':r':':o'), S=OCC[key]||(OCC[key]={}), ax=G?G.cx:minX, ay=G?G.cy:minY, alpha=null;
+    // inceleme alanı: çizimin üstüne doğru oyuncu boyu kadar genişletilir (oyuncu dik durur)
+    var up=Math.round(G?G.body*1.15:60*k), y0=Math.max(0,minY-up), hh=minY+h-y0, minH=Math.max(8,10*k), minA=Math.max(30,25*k*k), needTop=G?(minY-y0)+Math.round(G.ry*0.3):-1;
+    if(occl==='shape'){ var sm=shapeMask(minX,minY,w,h,k).getContext('2d').getImageData(0,0,w,h).data; alpha=new Float32Array(w*h); for(var i=0;i<w*h;i++) alpha[i]=sm[i*4+3]/255; }
+    else { var bits=null;
+      if(occl==='ai'){ var am=aiMask(frame,minX,y0,w,hh,k,!!SHOWMASK||c.canvas&&c.canvas.id==='va-ov'); if(am){ var ad=am.getContext('2d').getImageData(0,0,w,hh).data; bits=new Uint8Array(w*hh); for(var i2=0;i2<w*hh;i2++) bits[i2]=ad[i2*4+3]>110?1:0; }
+        else if(S.a&&S.w===w&&S.h===h&&Math.abs(CURT-S.t)<0.6){ alpha=S.a; } }
+      if(!bits&&!alpha){ try{ var fd=frame.getContext('2d').getImageData(minX,y0,w,hh).data; var sm2=sampleHue(fd,w*hh); var hu=S.hue!=null?S.hue:(sm2?sm2.h:(hue!=null?hue:110)), gs=S.gs!=null?S.gs:(sm2?sm2.s:0.45), gv=S.gv!=null?S.gv:(sm2?sm2.v:0.45);
+          if(sm2){ var dd=sm2.h-hu; if(dd>180) dd-=360; if(dd<-180) dd+=360; if(Math.abs(dd)<30){ hu=(hu+dd*0.1+360)%360; gs+=(sm2.s-gs)*0.1; gv+=(sm2.v-gv)*0.1; } } S.hue=hu; S.gs=gs; S.gv=gv; bits=grassBits(fd,w,hh,hu,sens,gs,gv); }catch(e){ bits=null; } }
+      if(bits){ var kt=keepTall(bits,w,hh,minH,minA,needTop,Math.max(8*k,G?G.body*0.075:0)), off=(minY-y0)*w; var kd=new Uint8Array(kt.length); for(var yd=0;yd<hh;yd++) for(var xd=0;xd<w;xd++){ var pd=yd*w+xd; if(kt[pd]||(xd>0&&kt[pd-1])||(xd<w-1&&kt[pd+1])||(yd>0&&kt[pd-w])||(yd<hh-1&&kt[pd+w])) kd[pd]=1; } kt=kd; alpha=new Float32Array(w*h); for(var i3=0;i3<w*h;i3++) alpha[i3]=kt[off+i3]; } }
+    // kareler arası yumuşatma (oyuncuyla birlikte kayar)
+    if(alpha&&alpha!==S.a&&S.a&&Math.abs(CURT-S.t)<0.25&&CURT>=S.t){ var dx=Math.round((ax-S.ax)-(minX-S.x)), dy=Math.round((ay-S.ay)-(minY-S.y)), sx0=minX-S.x, sy0=minY-S.y, nb=new Float32Array(w*h);
+      for(var yy2=0;yy2<h;yy2++) for(var xx2=0;xx2<w;xx2++){ var px=xx2+sx0-dx, py=yy2+sy0-dy, pv=(px>=0&&py>=0&&px<S.w&&py<S.h)?S.a[py*S.w+px]:alpha[yy2*w+xx2]; nb[yy2*w+xx2]=alpha[yy2*w+xx2]*0.55+pv*0.45; } alpha=nb; }
+    if(alpha&&alpha!==S.a){ S.a=alpha; S.w=w; S.h=h; S.x=minX; S.y=minY; S.ax=ax; S.ay=ay; S.t=CURT; }
+    var Mk=null; if(alpha){ Mk=document.createElement('canvas'); Mk.width=w; Mk.height=h; var mx=Mk.getContext('2d'), I=mx.createImageData(w,h); for(var i4=0;i4<w*h;i4++) I.data[i4*4+3]=Math.min(255,alpha[i4]*1.6*255)|0; mx.putImageData(I,0,0);
+      var Ms=document.createElement('canvas'); Ms.width=w; Ms.height=h; var msx=Ms.getContext('2d'); msx.filter='blur('+Math.max(0.6,k)+'px)'; msx.drawImage(Mk,0,0); Mk=Ms; }
     var t2=document.createElement('canvas'); t2.width=w; t2.height=h; var x2=t2.getContext('2d'); x2.drawImage(t,minX,minY,w,h,0,0,w,h);
     if(Mk){ x2.globalCompositeOperation='destination-out'; x2.drawImage(Mk,0,0); x2.globalCompositeOperation='source-over'; }
     c.drawImage(t2,minX,minY);
@@ -8593,7 +8613,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if(C){ var f=toF(C,p), r=0.85*sz; P=[]; for(var i=0;i<48;i++){ var a=i/48*Math.PI*2; var q=toI(C,[f[0]+Math.cos(a)*r,f[1]+Math.sin(a)*r]); P.push([q.x*W,q.y*H]); } var xs=P.map(function(q){ return q[0]; }), ys=P.map(function(q){ return q[1]; }); rx=(Math.max.apply(null,xs)-Math.min.apply(null,xs))/2; ry=(Math.max.apply(null,ys)-Math.min.apply(null,ys))/2; }
     else { rx=24*k*sz; ry=rx*0.36; P=ellPts(cx,cy,rx,ry,48); }
     return {P:P,cx:cx,cy:cy,rx:Math.max(4,rx),ry:Math.max(2,ry),body:Math.max(4,rx)*3.4}; }
-  function drawOne(c,W,H,k,d,m,C,tags,frame,pr,v,ed){ var col=d.col||'#ffdd57', P;
+  function drawOne(c,W,H,k,d,m,C,tags,frame,pr,v,ed){ var col=d.col||'#ffdd57', P; OCCD=d;
     switch(d.type){
     case 'pass': case 'run': case 'drib': case 'line': { var p0=px(d.pts[0],W,H), p1=px(d.pts[1],W,H); stroke(c,d,k); if(d.type==='run') c.setLineDash([lw(d,k)*2.4,lw(d,k)*2]);
       if(d.cp&&d.type!=='drib'){ var cp=px(d.cp,W,H); P=[]; for(var i=0;i<=40;i++) P.push(qpt(p0,cp,p1,i/40)); }
