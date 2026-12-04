@@ -1,0 +1,5 @@
+OpenCV.js 4.10.0 (@techstark/opencv-js 4.10.0-release.1)
+Copyright OpenCV team. Licensed under the Apache License, Version 2.0
+https://www.apache.org/licenses/LICENSE-2.0
+https://opencv.org
+TacTech, Video Analiz'de kamera takibi (perspektif) için bu dosyayı değiştirmeden ve çevrimdışı kullanır.
