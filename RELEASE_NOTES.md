@@ -1,3 +1,15 @@
+## TacTech 0.7.7.1
+
+**Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz · Sahayı otomatik bul (PC)
+- **Düzeltme:** Bazı bilgisayarlarda tarama "Model süreci kapandı" hatasıyla yarıda kalıyordu. Model artık Türkçe karakterli klasör yollarında da açılıyor; ekran kartında sorun çıkarsa aynı kare kendiliğinden işlemciyle yeniden denenir.
+- Tek bir karedeki hata taramayı durdurmaz; üst üste 3 hatada durur ve nedenini yazar. Sorunlar `%APPDATA%\TacTech\models\kp-log.txt` dosyasına kaydedilir.
+- Model yeniden indirilmez.
+
+### Sürüm sayfası
+- GitHub sürüm sayfasında artık yalnızca o sürümün notları görünür.
+
 ## TacTech 0.7.7.0
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.

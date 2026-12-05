@@ -8862,11 +8862,11 @@ If you want to offset all timestamps of a track such that the first one is zero,
     if(V.camJob) V.camJob.cancel=true; var keepQ=CAMQ.slice(); CAMQ=[]; markPanel();
     while(V.camJob) await new Promise(function(r){ setTimeout(r,100); });
     var c9=document.createElement('canvas'); c9.width=960; c9.height=540; var x9=c9.getContext('2d',{willReadFrequently:true}), c6=document.createElement('canvas'); c6.width=TW; c6.height=TH; var x6=c6.getContext('2d',{willReadFrequently:true});
-    var v=hiddenVideo(src), T=[], lastT=null, lt=0, ms=[];
+    var v=hiddenVideo(src), T=[], lastT=null, lt=0, ms=[], errN=0;
     for(var t=seg.a+Math.min(1,(seg.b-seg.a)/2);t<seg.b-0.2;t+=AUTO_STEP) T.push(t);
     try{ await new Promise(function(r,j){ v.onloadedmetadata=r; v.onerror=function(){ j(new Error('Video açılamadı')); }; });
       for(var i=0;i<T.length&&!J.cancel;i++){ var t1=T[i]; if(A!==an){ J.cancel=true; break; }
-        await seekCam(v,t1); drawContain(x9,960,540,v); var o=await autoOne(n,cal,x9,x6); if(o&&o.ms) ms.push(o.ms); if(o&&o.ep) J.ep=o.ep;
+        await seekCam(v,t1); drawContain(x9,960,540,v); var o=null; try{ o=await autoOne(n,cal,x9,x6); errN=0; }catch(e1){ errN++; J.err=String(e1&&e1.message||e1).replace(/^Error invoking remote method '[^']*':\s*(Error:\s*)?/,''); console.warn('model',J.err); if(errN>=3) throw new Error(J.err); J.done=i+1; J.pc=(i+1)/T.length; continue; } if(o&&o.ms) ms.push(o.ms); if(o&&o.ep) J.ep=o.ep;
         // bu aralıktaki eski model karesi yerine yenisi
         var lo=t1-AUTO_STEP/2, hi=t1+AUTO_STEP/2; cal.kf=cal.kf.filter(function(k){ return !(k.auto&&k.s>=lo&&k.s<hi); });
         if(o&&o.F){ cal.kf.push({s:Math.round(t1*1000)/1000,pts:{},auto:1,F:o.F,fl:cal.fl||105,fw:cal.fwid||68,q:Math.round(o.q*100)/100}); J.found++; }
@@ -8877,7 +8877,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if(lastT!=null){ var lo2=seg.a, hi2=Math.min(seg.b,lastT+AUTO_STEP/2); camInval(seg,(lo2+hi2)/2,(hi2-lo2)/2+0.5); }
       J.ms=ms.length?ms.slice().sort(function(a,b){ return a-b; })[ms.length>>1]:0;
       toast((J.cancel?'Durduruldu · ':'')+J.done+' karenin '+J.found+'\'inde saha bulundu'+(J.found?'; kamera hesabı başlıyor':''));
-    }catch(e){ console.warn('otomatik bulma',e); toast('Otomatik bulma yarıda kaldı: '+(e&&e.message||e)); }
+    }catch(e){ console.warn('otomatik bulma',e); toast('Otomatik bulma yarıda kaldı: '+String(e&&e.message||e).replace(/^Error invoking remote method '[^']*':\s*(Error:\s*)?/,'')); }
     finally{ try{ v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }catch(e){} V.autoLast={seg:seg.id,done:J.done,found:J.found,ms:J.ms,ep:J.ep}; V.autoJob=null; CAMQ=keepQ.concat(CAMQ); if(V.calEdit) markPanel(); paintNow(); camHere(); camPump(); } }
   function autoBadge(J){ if(!V.calEdit) return; var b=document.querySelector('#va-mpanel .va-abadge'); if(b&&V.autoJob===J) b.textContent='Bulunuyor %'+Math.round(J.pc*100)+' · '+J.found+' kare'; else markPanel(); }
   // dışa aktarmadan önce: çizimlerin aralıkları hazır olsun

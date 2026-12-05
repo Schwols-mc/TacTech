@@ -324,17 +324,42 @@ const KP = { file: 'tt_saha_kp_v1.onnx', url: 'https://github.com/Schwols-mc/Tac
 const KP_TEST = (!app.isPackaged && /^http:\/\/127\.0\.0\.1:\d+\/\S+$/.test(process.env.TT_KP_TEST || '')) ? process.env.TT_KP_TEST : '';
 const kpDir = () => path.join(app.getPath('userData'), 'models');
 const kpFile = () => path.join(kpDir(), KP.file);
-let kpW = null, kpEP = '', kpCancel = false, kpBusy = false, kpSeq = 0, kpCpu = false;
+let kpW = null, kpEP = '', kpCancel = false, kpBusy = false, kpSeq = 0, kpCpu = false, kpOkOnce = false;
 const kpWait = new Map();
+const KP_FAKE = (!app.isPackaged && /^(dml-crash|all-crash)$/.test(process.env.TT_KP_FAKE || '')) ? process.env.TT_KP_FAKE : '';
 function kpHave() { try { return fs.statSync(kpFile()).size === KP.size; } catch (e) { return false; } }
 function kpShaFile(f) { return new Promise((res, rej) => { const h = crypto.createHash('sha256'); fs.createReadStream(f).on('data', d => h.update(d)).on('end', () => res(h.digest('hex'))).on('error', rej); }); }
-// Model ayrı süreçte çalışır (Electron ana sürecinde büyük model çalıştırmak süreci düşürüyor); süreç çökerse sonraki kare yeniden başlatır
+// sorun olursa tanı için: userData/models/kp-log.txt (son 200 KB)
+function kpLog(line) { try { const f = path.join(kpDir(), 'kp-log.txt'); fs.mkdirSync(kpDir(), { recursive: true }); let old = ''; try { old = fs.readFileSync(f, 'utf8'); } catch (e) {} if (old.length > 200000) old = old.slice(-150000); fs.writeFileSync(f, old + new Date().toISOString() + ' ' + line + '\n'); } catch (e) {} }
+// Model ayrı süreçte çalışır (Electron ana sürecinde büyük model çalıştırmak süreci düşürüyor); süreç çökerse sonraki istek yeniden başlatır
 function kpWorker() {
   if (kpW) return kpW;
-  const w = require('child_process').fork(path.join(__dirname, 'kpworker.js'), [], { execPath: process.execPath, env: Object.assign({}, process.env, { ELECTRON_RUN_AS_NODE: '1' }), serialization: 'advanced', stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
-  w.on('message', (m) => { const f = kpWait.get(m && m.id); if (!f) return; kpWait.delete(m.id); if (m.ep) kpEP = m.ep; f(m); });
-  w.on('exit', () => { if (kpW === w) kpW = null; if (kpEP === 'dml') kpCpu = true; for (const [id, f] of kpWait) f({ id, error: 'Model süreci kapandı' }); kpWait.clear(); });
+  const env = Object.assign({}, process.env, { ELECTRON_RUN_AS_NODE: '1' }); delete env.TT_KP_FAKE; if (KP_FAKE) env.TT_KP_FAKE = KP_FAKE;
+  const w = require('child_process').fork(path.join(__dirname, 'kpworker.js'), [], { execPath: process.execPath, env, serialization: 'advanced', stdio: ['ignore', 'ignore', 'pipe', 'ipc'] });
+  w._err = ''; w._ep = ''; w._ready = false;
+  if (w.stderr) w.stderr.on('data', (d) => { w._err = (w._err + d.toString()).slice(-4000); });
+  w.on('message', (m) => {
+    if (!m) return;
+    if (m.ready) { w._ready = true; return; }
+    if (m.stage) { w._ep = m.ep || ''; return; }
+    const f = kpWait.get(m.id); if (!f) return; kpWait.delete(m.id); if (m.ep) kpEP = m.ep; if (m.p) kpOkOnce = true; f(m);
+  });
+  w.on('error', (err) => { w._err = (w._err + '\n' + String(err && err.message || err)).slice(-4000); });
+  w.on('exit', (code, sig) => {
+    if (kpW === w) kpW = null;
+    const det = 'çıkış ' + (code == null ? '-' : code) + (sig ? ' ' + sig : '') + (w._ready ? '' : ' (süreç başlayamadı)') + (w._ep ? ' · yol: ' + w._ep : '') + (w._err.trim() ? ' · ' + w._err.trim().split('\n').slice(-3).join(' | ') : '');
+    if (kpWait.size || code) kpLog('model süreci kapandı: ' + det);
+    // ekran kartı denenirken çöktüyse ya da hiç başarılı çalışmadıysa bir dahakine yalnız işlemci
+    const gpuDied = w._ep === 'dml' || !kpOkOnce;
+    if (gpuDied) kpCpu = true;
+    for (const [id, f] of kpWait) f({ id, error: 'Model süreci kapandı', crash: true, det, ep: w._ep });
+    kpWait.clear();
+  });
   kpW = w; return w;
+}
+function kpAsk(data, cpu) {
+  const id = ++kpSeq, wk = kpWorker();
+  return new Promise((res) => { kpWait.set(id, res); try { wk.send({ id, file: kpFile(), data, cpu }); } catch (err) { kpWait.delete(id); res({ id, error: 'Model sürecine ulaşılamadı', crash: true, det: String(err && err.message || err) }); } });
 }
 app.on('before-quit', () => { if (kpW) { try { kpW.kill(); } catch (e) {} kpW = null; } });
 ipcMain.handle('va-kp-status', () => ({ have: kpHave(), size: KP.size, ep: kpEP }));
@@ -382,9 +407,11 @@ ipcMain.handle('va-kp-pick', async (e) => {
 // Bir kare (960x540 RGBA) → 57 saha noktası için ısı haritası tepeleri [x, y, güven] (ısı haritası ölçeği 480x270)
 ipcMain.handle('va-kp-run', async (e, data, w, h) => {
   if (w !== 960 || h !== 540 || !data || data.length !== w * h * 4 || !kpHave()) return null;
-  const id = ++kpSeq, wk = kpWorker();
-  const r = await new Promise((res) => { kpWait.set(id, res); wk.send({ id, file: kpFile(), data: new Uint8Array(data.buffer ? data.buffer : data, data.byteOffset || 0, data.length), cpu: kpCpu }); });
-  if (r.error) throw new Error(r.error);
+  const buf = new Uint8Array(data.buffer ? data.buffer : data, data.byteOffset || 0, data.length);
+  let r = await kpAsk(buf, kpCpu);
+  // süreç çöktüyse: bir kez de yalnız işlemciyle yeni süreçte dene
+  if (r.crash) { kpCpu = true; const r2 = await kpAsk(buf, true); if (!r2.crash) r = r2; else r = { error: 'Model süreci kapandı (' + (r2.det || r.det || '') + ')' }; }
+  if (r.error) { kpLog('kare hatası: ' + r.error); throw new Error(r.error); }
   return { p: r.p, ms: r.ms, ep: r.ep };
 });
 

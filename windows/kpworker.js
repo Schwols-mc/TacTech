@@ -1,16 +1,28 @@
 // Saha tanıma modeli için ayrı süreç (Electron'un Node kipi). Ana süreçte büyük modelle çalıştırma Electron'u düşürüyor;
 // burada çökse bile uygulama etkilenmez. Mesaj: {id, file, data(RGBA 960x540), cpu} → {id, p, ms, ep} | {id, error}
-const os = require('os');
-let ort = null, sess = null, sessFile = '', ep = '';
+// Ara bildirimler: {ready} başlangıçta, {stage:'load', ep} model açılmadan hemen önce (çökerse ana süreç hangi yolda çöktüğünü bilir).
+const os = require('os'), fs = require('fs');
+const FAKE = process.env.TT_KP_FAKE || '';   // yalnızca geliştirme testleri (paketli uygulamada ana süreç bunu hiç geçirmez)
+let ort = null, sess = null, sessFile = '', ep = '', modelBuf = null;
+function say(m) { try { process.send(m); } catch (e) {} }
 async function session(file, cpuOnly) {
   if (sess && sessFile === file && !(cpuOnly && ep !== 'cpu')) return sess;
   if (!ort) ort = require('onnxruntime-node');
+  // dosya yolu yerine bayt olarak verilir: Windows'ta Türkçe karakterli kullanıcı klasörü yolları (ç, ş, ğ…) model açılışını bozabiliyor
+  if (!modelBuf || sessFile !== file) { const b = fs.readFileSync(file); modelBuf = new Uint8Array(b.buffer, b.byteOffset, b.length); }
   const th = Math.max(1, Math.min(8, os.cpus().length - 1));
-  const tries = (process.platform === 'win32' && !cpuOnly) ? ['dml', 'cpu'] : ['cpu'];
+  const gpuOk = (process.platform === 'win32' || FAKE) && !cpuOnly;
+  const tries = gpuOk ? ['dml', 'cpu'] : ['cpu'];
   let last = null;
   for (const e of tries) {
-    try { sess = await ort.InferenceSession.create(file, { executionProviders: [e], intraOpNumThreads: th, graphOptimizationLevel: 'all' }); sessFile = file; ep = e; return sess; }
-    catch (err) { last = err; }
+    say({ stage: 'load', ep: e });
+    if (FAKE === 'dml-crash' && e === 'dml') process.exit(3);
+    if (FAKE === 'all-crash') { process.stderr.write('sahte çökme: ' + e + '\n'); process.exit(5); }
+    try {
+      const o = { executionProviders: [FAKE && e === 'dml' ? 'cpu' : e], intraOpNumThreads: th, graphOptimizationLevel: 'all' };
+      if (e === 'dml') { o.enableMemPattern = false; o.executionMode = 'sequential'; }   // DirectML bu ikisini istiyor
+      sess = await ort.InferenceSession.create(modelBuf, o); sessFile = file; ep = e; return sess;
+    } catch (err) { last = err; }
   }
   throw last || new Error('Model açılamadı');
 }
@@ -27,6 +39,7 @@ function peaks(d, C, H, W) {
   }
   return out;
 }
+process.on('uncaughtException', (err) => { try { process.stderr.write('yakalanmamış hata: ' + (err && err.stack || err) + '\n'); } catch (e) {} process.exit(7); });
 process.on('message', async (m) => {
   if (!m || m.id == null) return;
   try {
@@ -39,6 +52,7 @@ process.on('message', async (m) => {
     try { r = await run(!!m.cpu); }
     catch (err) { if (ep !== 'dml') throw err; sess = null; r = await run(true); }   // ekran kartı sorun çıkarırsa işlemciyle devam
     const dm = r.t.dims;
-    process.send({ id: m.id, p: peaks(r.t.data, Math.min(57, dm[1] - 1), dm[2], dm[3]), ms: r.ms, ep });
-  } catch (err) { process.send({ id: m.id, error: String(err && err.message || err) }); }
+    say({ id: m.id, p: peaks(r.t.data, Math.min(57, dm[1] - 1), dm[2], dm[3]), ms: r.ms, ep });
+  } catch (err) { say({ id: m.id, error: String(err && err.message || err) }); }
 });
+say({ ready: 1 });

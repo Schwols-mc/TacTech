@@ -19,6 +19,15 @@ jobs:
         shell: bash
         run: echo "APP_VERSION=$(tr -d ' \r\n' < VERSION)" >> "$GITHUB_ENV"
 
+      # Sürüm sayfasına yalnız bu sürümün notları konur (RELEASE_NOTES.md eski sürümleri de tutar)
+      - name: Bu sürümün notlarını ayır
+        shell: bash
+        working-directory: .
+        run: |
+          awk -v v="## TacTech $APP_VERSION" '$0==v{p=1;print;next} /^## TacTech /{p=0} p' RELEASE_NOTES.md > NOTES_CURRENT.md
+          if [ ! -s NOTES_CURRENT.md ]; then awk '/^## TacTech /{n++} n==1' RELEASE_NOTES.md > NOTES_CURRENT.md; fi
+          cat NOTES_CURRENT.md
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -55,7 +64,7 @@ jobs:
         with:
           tag_name: v${{ env.APP_VERSION }}
           name: TacTech ${{ env.APP_VERSION }}
-          body_path: RELEASE_NOTES.md
+          body_path: NOTES_CURRENT.md
           files: TacTech_AndTab.apk
           make_latest: true
 
@@ -75,6 +84,15 @@ jobs:
         shell: bash
         working-directory: .
         run: echo "APP_VERSION=$(tr -d ' \r\n' < VERSION)" >> "$GITHUB_ENV"
+
+      # Sürüm sayfasına yalnız bu sürümün notları konur (RELEASE_NOTES.md eski sürümleri de tutar)
+      - name: Bu sürümün notlarını ayır
+        shell: bash
+        working-directory: .
+        run: |
+          awk -v v="## TacTech $APP_VERSION" '$0==v{p=1;print;next} /^## TacTech /{p=0} p' RELEASE_NOTES.md > NOTES_CURRENT.md
+          if [ ! -s NOTES_CURRENT.md ]; then awk '/^## TacTech /{n++} n==1' RELEASE_NOTES.md > NOTES_CURRENT.md; fi
+          cat NOTES_CURRENT.md
 
       - uses: actions/setup-node@v4
         with:
@@ -108,5 +126,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.APP_VERSION }}
-          body_path: RELEASE_NOTES.md
+          body_path: NOTES_CURRENT.md
           files: windows/dist/TacTech_win.exe
