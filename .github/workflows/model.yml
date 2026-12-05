@@ -1,0 +1,32 @@
+name: Saha tanıma modeli
+
+# Bu dal yalnızca Video Analiz saha tanıma modelini taşır. Parçalar birleştirilir, doğrulanır ve
+# "model-saha-v1" sürümüne konur; TacTech uygulaması modeli oradan indirir.
+on:
+  push:
+    branches: [model-files]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Parçaları birleştir ve doğrula
+        run: |
+          cat model/tt_saha_kp_v1.onnx.part* > tt_saha_kp_v1.onnx
+          echo "85322eb2a1f795d1aad54bba155e17698f645aed09a9f1556260b8ac52e32864  tt_saha_kp_v1.onnx" | sha256sum -c -
+          test "$(stat -c %s tt_saha_kp_v1.onnx)" = "132220290"
+
+      - name: Sürüme koy
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: model-saha-v1
+          name: Saha tanıma modeli v1 (Video Analiz)
+          body_path: model/NOTICE.md
+          files: tt_saha_kp_v1.onnx
+          make_latest: false
