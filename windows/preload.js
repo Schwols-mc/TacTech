@@ -18,6 +18,13 @@ contextBridge.exposeInMainWorld('tactechNative', {
     driveTrash: (ids) => ipcRenderer.invoke('va-drive-trash', ids),
     onDriveProg: (fn) => { ipcRenderer.removeAllListeners('va-drive-prog'); ipcRenderer.on('va-drive-prog', (ev, id, pc) => fn(id, pc)); },
     stat: (p) => ipcRenderer.invoke('va-stat', p),
+    // Saha tanıma modeli (otomatik referans)
+    kpStatus: () => ipcRenderer.invoke('va-kp-status'),
+    kpGet: () => ipcRenderer.invoke('va-kp-get'),
+    kpCancel: () => ipcRenderer.invoke('va-kp-cancel'),
+    kpPick: () => ipcRenderer.invoke('va-kp-pick'),
+    kpRun: (data, w, h) => ipcRenderer.invoke('va-kp-run', data, w, h),
+    onKpProg: (fn) => { ipcRenderer.removeAllListeners('va-kp-prog'); ipcRenderer.on('va-kp-prog', (ev, pc) => fn(pc)); },
     relocate: (name, others) => ipcRenderer.invoke('va-relocate', name, others || []),
     libDir: () => ipcRenderer.invoke('va-libdir'),
     outOpen: (sub, name) => ipcRenderer.invoke('va-out-open', sub, name),

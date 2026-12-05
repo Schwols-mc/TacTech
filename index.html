@@ -7913,6 +7913,7 @@ select.va-in{padding-right:8px}
 .va-lylist{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
 .va-layer b{width:16px;text-align:center;font-weight:400;color:#c8e6c9;flex:none}.va-layer span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .va-camrow{display:flex;align-items:center;gap:7px}.va-camrow .va-lb{margin:0}
+.va-kpbar{position:relative;height:18px;border-radius:9px;background:#1b2a1c;overflow:hidden;margin:10px 0 4px}.va-kpbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#4caf50;transition:width .3s}.va-kpbar span{position:relative;display:block;text-align:center;font-size:11.5px;font-weight:700;line-height:18px;color:#fff}
 .va-cbadge{padding:3px 8px;border-radius:20px;font-size:11.5px;font-weight:700;white-space:nowrap}.va-cbadge.ok{background:#1d3a20;color:#7CFF6B}.va-cbadge.wk{background:#3a3320;color:#ffdd57}.va-cbadge.no{background:#3a2420;color:#ffb4a8}
 .va-sbtn{height:26px;padding:0 10px;border-radius:7px;border:1px solid #3d5a40;background:#1c2a1d;color:#c8e6c9;font-size:11.5px;font-weight:700;cursor:pointer;flex:none}.va-sbtn.y{background:#3a3320;border-color:#6a5a2a;color:#ffdd57}.va-sbtn.r{color:#ffb4a8}
 .va-calcur{display:flex;align-items:center;gap:6px}.va-calcur span{flex:1;min-width:0}
@@ -8663,13 +8664,13 @@ If you want to offset all timestamps of a track such that the first one is zero,
   var CAMS={}, REFF={}, CAMQ=[], CAMDIRTY={};
   function camKey(seg,a){ return ((a||A)&&(a||A).id||'?')+'_'+seg.id; }
   function camOf(seg,a){ var k=camKey(seg,a); return CAMS[k]||(CAMS[k]={v:3,t:[],r:[],h:[],refs:[],cov:[]}); }
-  function uRefId(k){ return 'u'+Math.round(k.s*1000); }
+  function uRefId(k){ return (k.auto?'m':'u')+Math.round(k.s*1000); }
   // referansın saha→görüntü dönüşümü (kullanıcı: noktalardan; otomatik: üst referanstan)
   function refF(cal,cam,id,memo,depth){ memo=memo||{}; if(id in memo) return memo[id]; var F=null; if((depth||0)>40) return null;
-    if(id[0]==='u'){ var k=(cal.kf||[]).find(function(q){ return uRefId(q)===id; }); F=k?kfH(cal,k):null; }
+    if(id[0]==='u'||id[0]==='m'){ var k=(cal.kf||[]).find(function(q){ return uRefId(q)===id; }); F=k?kfH(cal,k):null; }
     else { var r=cam.refs.find(function(q){ return q.id===id; }); if(r){ var P=refF(cal,cam,r.p,memo,(depth||0)+1), hi=P?inv3(r.h):null; F=hi?mm3(hi,P):null; } }
     memo[id]=F; return F; }
-  function camRefList(cal,cam){ var L=[]; (cal.kf||[]).forEach(function(k){ if(kfH(cal,k)) L.push({id:uRefId(k),s:k.s,user:1}); }); (cam?cam.refs:[]).forEach(function(r){ L.push({id:r.id,s:r.s,user:0}); }); return L; }
+  function camRefList(cal,cam){ var L=[]; kfUse(cal).forEach(function(k){ L.push({id:uRefId(k),s:k.s,user:k.auto?2:1}); }); (cam?cam.refs:[]).forEach(function(r){ L.push({id:r.id,s:r.s,user:0}); }); return L; }
   // bu andaki kamera (saha→görüntü), yoksa null
   function camAt(seg,st,a){ var cam=CAMS[camKey(seg,a)], cal=seg.cal; if(!cam||!cam.t.length||!cal) return null; var t=cam.t, n=t.length;
     var lo=0, hi=n-1; if(st<t[0]-0.12||st>t[n-1]+0.12) return null; while(hi-lo>1){ var md=(lo+hi)>>1; if(t[md]<=st) lo=md; else hi=md; }
@@ -8742,7 +8743,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     v.addEventListener('seeked',f); to=setTimeout(function(){ v.removeEventListener('seeked',f); if(!v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-t)<=0.06) done(); else fail(new Error('Video konumlanamadı')); },15000); v.currentTime=t; }); }
   async function grabAt(v,x,t){ await seekCam(v,t); drawContain(x,TW,TH,v); var im=x.getImageData(0,0,TW,TH), cv=CV.cv, rgba=cv.matFromImageData(im), g=new cv.Mat(); cv.cvtColor(rgba,g,cv.COLOR_RGBA2GRAY); rgba.delete(); return g; }
   function hiddenVideo(src){ var v=document.createElement('video'); v.muted=true; v.preload='auto'; v.style.cssText='position:fixed;left:-9999px;width:64px;height:36px'; document.body.appendChild(v); v.src=N().url(src.path); return v; }
-  async function refFeats(seg,cam,v,x,an){ var cv=CV.cv, key=camKey(seg,an), RF=REFF[key]||(REFF[key]={}), L=camRefList(seg.cal,cam), out=[];
+  async function refFeats(seg,cam,v,x,an,a,b){ var cv=CV.cv, key=camKey(seg,an), RF=REFF[key]||(REFF[key]={}), L=camRefList(seg.cal,cam).filter(function(r){ return a==null||r.user===1||(r.s>=a-120&&r.s<=b+120); }), out=[];
     for(var i=0;i<L.length;i++){ var r=L[i]; if(!RF[r.id]){ var g=await grabAt(v,x,r.s); RF[r.id]=orbOf(cv,g); g.delete(); } out.push(Object.assign({f:RF[r.id]},r)); } return out; }
   // ---- bir aralığı hesapla: [a,b] kaynak saniyesi ----
   function nearS(cam,mt){ var t=cam.t, lo=0, hi=t.length-1; if(hi<0) return -1; while(hi-lo>1){ var md=(lo+hi)>>1; if(t[md]<=mt) lo=md; else hi=md; } var j=Math.abs(t[lo]-mt)<=Math.abs(t[hi]-mt)?lo:hi; return Math.abs(t[j]-mt)<=0.12?j:-1; }
@@ -8753,7 +8754,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     var winS=new cv.Size(21,21), crit=new cv.TermCriteria(cv.TERM_CRITERIA_EPS|cv.TERM_CRITERIA_COUNT,20,0.03), none=new cv.Mat();
     var detect=function(g){ var m=new cv.Mat(); cv.goodFeaturesToTrack(g,m,400,0.01,8,none,5); var p=Array.from(m.data32F); m.delete(); return p; };
     try{ await new Promise(function(r,j){ v.onloadedmetadata=r; v.onerror=function(){ j(new Error('Video açılamadı')); }; });
-      var refs=await refFeats(seg,cam,v,x,an); if(!refs.length) return 0; await seekCam(v,a);
+      var refs=await refFeats(seg,cam,v,x,an,a,b); if(!refs.length) return 0; await seekCam(v,a);
       var klt=function(g){ var n0=St.pts.length/2; if(n0<15) return null; var P0=cv.matFromArray(n0,1,cv.CV_32FC2,St.pts), P1=new cv.Mat(), P2=new cv.Mat(), s1=new cv.Mat(), s2=new cv.Mat(), e1=new cv.Mat(), e2=new cv.Mat(), res=null;
         try{ cv.calcOpticalFlowPyrLK(St.g,g,P0,P1,s1,e1,winS,4,crit); cv.calcOpticalFlowPyrLK(g,St.g,P1,P2,s2,e2,winS,4,crit); var a1=[],b1=[];
           for(var i=0;i<n0;i++){ if(!s1.data[i]||!s2.data[i]) continue; var bx=P1.data32F[i*2], by=P1.data32F[i*2+1]; if(bx<1||by<1||bx>TW-2||by>TH-2) continue; if(Math.hypot(P2.data32F[i*2]-St.pts[i*2],P2.data32F[i*2+1]-St.pts[i*2+1])>1) continue; a1.push(bx,by); b1.push(St.pts[i*2],St.pts[i*2+1]); }
@@ -8799,7 +8800,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // ---- iş sırası: bulunduğun anın ve çizimlerin çevresi arka planda hesaplanır ----
   function camReady(seg,an){ return !!(N()&&seg&&seg.cal&&seg.cal.v===2&&camRefList(seg.cal,CAMS[camKey(seg,an)]).length); }
   function camEnsure(seg,a,b,front,an){ an=an||A; if(!an||!camReady(seg,an)) return; a=Math.max(seg.a,a); b=Math.min(seg.b,b); var cam=camOf(seg,an); covGaps(cam,a,b).forEach(function(g){ for(var x=g[0];x<g[1];x+=60){ var j={seg:seg.id,a:x,b:Math.min(g[1],x+60),an:an}; if(CAMQ.some(function(q){ return q.seg===j.seg&&Math.abs(q.a-j.a)<0.5; })||(V.camJob&&V.camJob.seg===j.seg&&Math.abs(V.camJob.a-j.a)<0.5)) continue; if(front) CAMQ.unshift(j); else CAMQ.push(j); } }); camPump(); }
-  async function camPump(){ if(V.camJob||!CAMQ.length) return; var j=CAMQ.shift(), an=j.an, seg=an&&an.segs.find(function(s){ return s.id===j.seg; }); if(!seg||!camReady(seg,an)){ camPump(); return; }
+  async function camPump(){ if(V.camJob||V.autoJob||!CAMQ.length) return; var j=CAMQ.shift(), an=j.an, seg=an&&an.segs.find(function(s){ return s.id===j.seg; }); if(!seg||!camReady(seg,an)){ camPump(); return; }
     var ok=await cvLoad(); if(!ok){ CAMQ=[]; toast('Kamera takibi başlatılamadı: '+(CV.err||'')); return; }
     var cam0=CAMS[camKey(seg,an)]; if(cam0&&cam0.cov.some(function(c){ return c[0]<=j.a+0.05&&c[1]>=j.b-0.05; })){ camPump(); return; }
     V.camJob=Object.assign({pc:0,cancel:false},j); var J=V.camJob, lt=0; J.onp=function(){ var t=Date.now(); if(t-lt>400){ lt=t; if(!V.calEdit) return; var b=document.querySelector('#va-mpanel .va-cbadge'); if(b&&V.camJob===J){ b.className='va-cbadge wk'; b.textContent='Hesaplanıyor %'+Math.round((J.pc||0)*100); } else markPanel(); } };
@@ -8811,6 +8812,74 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // çizimlerin olduğu aralıklar
   function camDraws(a){ a=a||A; if(!a) return; var L=lay(a); L.forEach(function(o){ if(o.s.k!=='v'||!camReady(o.s,a)) return; (a.draws||[]).forEach(function(d){ if(d.seg!==o.s.id) return; var s0=d.fz?null:d.s0, s1=d.fz?null:d.s1; if(d.fz){ var f=(o.s.fz||[]).find(function(x){ return x.id===d.fz; }); if(f){ s0=f.at-1; s1=f.at+1; } } if(s0!=null) camEnsure(o.s,s0-2,s1+2,false,a); }); }); }
   function camWhole(seg){ camEnsure(seg,seg.a,seg.b,false); }
+  // kullanılacak tam anahtar kareler: kullanıcının kareleri + ona 3 sn'den uzak model kareleri
+  function kfUse(cal){ var K=cal.kf||[], U=K.filter(function(k){ return !k.auto&&kfH(cal,k); }); return K.filter(function(k){ if(!kfH(cal,k)) return false; if(!k.auto) return true; return !U.some(function(u){ return Math.abs(u.s-k.s)<3; }); }); }
+  // ---- otomatik referans: saha tanıma modeli (yalnız Windows) ----
+  // Model 57 saha noktasının görüntüdeki yerini verir. Sabit saha geometrisiyle homografi kurulur, TacTech çizgi oturtmasından geçen
+  // kareler "otomatik anahtar kare" olarak projeye yazılır (tablete de gider); kamera takibi bunları referans alır.
+  function kpWorld(L,Wd){ var h=L/2, w=Wd/2, C={0:[-h,-w],1:[0,-w],2:[h,-w],3:[-h,-20.16],4:[-h+16.5,-20.16],5:[h-16.5,-20.16],6:[h,-20.16],7:[-h,-9.16],8:[-h+5.5,-9.16],9:[h-5.5,-9.16],10:[h,-9.16],
+      12:[-h,-3.66],13:[h,-3.66],16:[-h,3.66],17:[h,3.66],19:[-h,9.16],20:[-h+5.5,9.16],21:[h-5.5,9.16],22:[h,9.16],23:[-h,20.16],24:[-h+16.5,20.16],25:[h-16.5,20.16],26:[h,20.16],
+      27:[-h,w],28:[0,w],29:[h,w],30:[-h+16.5,-7.31],31:[0,-9.15],32:[h-16.5,-7.31],33:[-h+16.5,7.31],34:[0,9.15],35:[h-16.5,7.31],
+      44:[-h+11,0],45:[-h+16.5,0],46:[-h+20.15,0],47:[-6.47,-6.47],48:[6.47,-6.47],49:[-9.15,0],50:[0,0],51:[9.15,0],52:[-6.47,6.47],53:[6.47,6.47],54:[h-20.15,0],55:[h-16.5,0],56:[h-11,0]}, o={};
+    Object.keys(C).forEach(function(k){ o[k]=[C[k][0]+h,C[k][1]+w]; }); return o; }
+  var KPT=0.3;
+  // tepe noktaları (ısı haritası 480x270) → saha→görüntü homografisi (RANSAC + aynı doğru üzerinde olmayan en az 4 nokta)
+  function kpF(P,cal){ var cv=CV.cv, W=kpWorld(cal.fl||105,cal.fwid||68), S=[], D=[];
+    (P||[]).forEach(function(q,c){ if(!W[c]||!q||!(q[2]>=KPT)) return; S.push(W[c]); D.push([(q[0]*2+0.75)/960*AR,(q[1]*2+0.75)/540]); });
+    if(S.length<4) return null; var a=cv.matFromArray(S.length,1,cv.CV_32FC2,[].concat.apply([],S)), b=cv.matFromArray(D.length,1,cv.CV_32FC2,[].concat.apply([],D)), msk=new cv.Mat(), H=null, S2=[], D2=[];
+    try{ H=cv.findHomography(a,b,cv.RANSAC,0.02,msk); if(H.empty()) return null; for(var i=0;i<msk.rows;i++) if(msk.data[i]){ S2.push(S[i]); D2.push(D[i]); } }
+    finally{ a.delete(); b.delete(); msk.delete(); if(H) H.delete(); }
+    if(S2.length<4||!genPos(S2)) return null; var F=homogLS(S2,D2); return F&&inv3(F)&&camSane(F,cal)?F:null; }
+  // çizgi oturtma (kamera takibindeki adımların aynısı): en iyi sonuç ve puanı
+  function lineFit(cv,dt,F,cal){ var sc0=lineScore(dt,F,cal), Fb=F;
+    for(var it=0;it<4;it++){ var Fx=lineRefine(cv,dt,Fb,cal,it===0?16:it===1?10:6,it===0?40:it===1?20:10); if(!Fx) continue; var sx=lineScore(dt,Fx,cal); if(sx&&camSane(Fx,cal)&&(!sc0||sx.med<sc0.med||(sx.med===sc0.med&&sx.frac>sc0.frac+0.03))){ Fb=Fx; sc0=sx; } }
+    return {F:Fb,sc:sc0}; }
+  var AUTO_STEP=8;
+  // bir kare: 960x540 tuvalden model, 640x360 tuvalden çizgi kanıtı → kabul edilirse saha→görüntü homografisi
+  async function autoOne(n,cal,x9,x6){ var im=x9.getImageData(0,0,960,540), r=await n.kpRun(im.data,960,540); if(!r||!r.p) return null;
+    var F0=kpF(r.p,cal); if(!F0) return {ms:r.ms,ep:r.ep};
+    var cv=CV.cv; x6.drawImage(x9.canvas,0,0,TW,TH); var d6=x6.getImageData(0,0,TW,TH), rgba=cv.matFromImageData(d6), g=new cv.Mat(), rgb=new cv.Mat(), hsv=new cv.Mat(), ch=new cv.MatVector(), sm=new cv.Mat(), dt=null, out={ms:r.ms,ep:r.ep};
+    try{ cv.cvtColor(rgba,g,cv.COLOR_RGBA2GRAY); cv.cvtColor(rgba,rgb,cv.COLOR_RGBA2RGB); cv.cvtColor(rgb,hsv,cv.COLOR_RGB2HSV); cv.split(hsv,ch); cv.threshold(ch.get(1),sm,89,255,cv.THRESH_BINARY_INV);
+      dt=lineDT(cv,g,sm); var fit=lineFit(cv,dt,F0,cal); if(fit.sc&&fit.sc.med<=2.2&&camSane(fit.F,cal)){ var F=fixSign(fit.F), s8=F[8]; out.F=F.map(function(q){ return r6(q/s8); }); out.q=fit.sc.med; } }
+    finally{ rgba.delete(); g.delete(); rgb.delete(); hsv.delete(); ch.delete(); sm.delete(); if(dt) dt.delete(); }
+    return out; }
+  // modeli kur: yoksa indirme (ya da dosyadan seçme) penceresi
+  function kpInstall(){ return new Promise(function(done){ var n=N(); if(!n||!n.kpGet){ done(false); return; }
+    kdDlgShow('<h3>Saha tanıma modeli</h3><p style="font-size:13.5px;color:#c8e6c9;line-height:1.5">Sahayı otomatik bulmak için yaklaşık 132 MB\'lık model bir kez indirilir; sonra internetsiz çalışır.</p><p class="va-sub">Model: PnLCalib (M. Gutiérrez-Pérez, A. Agudo), CC BY 4.0 lisanslı.</p><div class="va-kpbar" id="va-kp-bar" style="display:none"><i></i><span>%0</span></div><div class="kd-acts"><button type="button" class="kd-btn" id="va-kp-c">Vazgeç</button><button type="button" class="kd-btn" id="va-kp-f">Dosyadan seç</button><div style="flex:1"></div><button type="button" class="kd-btn kd-pri" id="va-kp-o">İndir</button></div>');
+    var busy=false, end=function(v){ kdDlgClose(); done(v); };
+    $('va-kp-c').onclick=function(){ if(busy){ n.kpCancel(); return; } end(false); };
+    $('va-kp-f').onclick=async function(){ if(busy) return; var r=await n.kpPick(); if(r&&r.ok){ toast('Model yüklendi'); end(true); } else if(r&&!r.cancelled) toast(r.error||'Model yüklenemedi'); };
+    $('va-kp-o').onclick=async function(){ if(busy) return; busy=true; var bar=$('va-kp-bar'); bar.style.display=''; $('va-kp-o').disabled=true; $('va-kp-f').disabled=true; $('va-kp-c').textContent='İptal';
+      n.onKpProg(function(pc){ var b=$('va-kp-bar'); if(!b) return; b.querySelector('i').style.width=pc+'%'; b.querySelector('span').textContent='%'+pc; });
+      var r=await n.kpGet(); busy=false; if(r&&r.ok){ toast('Model indirildi'); end(true); return; }
+      if(r&&r.cancelled){ end(false); return; } toast('Model indirilemedi: '+((r&&r.error)||'')); if($('va-kp-o')){ $('va-kp-o').disabled=false; $('va-kp-f').disabled=false; $('va-kp-c').textContent='Vazgeç'; bar.style.display='none'; } }; }); }
+  // bölüm boyunca aralıklı kareler → otomatik anahtar kareler
+  async function autoFind(seg,an){ an=an||A; var n=N(); if(!n||!n.kpRun||V.autoJob||!seg||seg.k!=='v'||!seg.cal||seg.cal.v!==2) return;
+    var st=await n.kpStatus(); if(!st||!st.have){ if(!(await kpInstall())) return; }
+    var ok=await cvLoad(); if(!ok){ toast('Otomatik bulma başlatılamadı: '+(CV.err||'')); return; }
+    var src=srcOf(an,seg.src); if(!src){ toast('Video bulunamadı'); return; }
+    var cal=seg.cal, J=V.autoJob={seg:seg.id,pc:0,done:0,found:0,cancel:false,a:seg.a,b:seg.b,ep:''};
+    if(V.camJob) V.camJob.cancel=true; var keepQ=CAMQ.slice(); CAMQ=[]; markPanel();
+    while(V.camJob) await new Promise(function(r){ setTimeout(r,100); });
+    var c9=document.createElement('canvas'); c9.width=960; c9.height=540; var x9=c9.getContext('2d',{willReadFrequently:true}), c6=document.createElement('canvas'); c6.width=TW; c6.height=TH; var x6=c6.getContext('2d',{willReadFrequently:true});
+    var v=hiddenVideo(src), T=[], lastT=null, lt=0, ms=[];
+    for(var t=seg.a+Math.min(1,(seg.b-seg.a)/2);t<seg.b-0.2;t+=AUTO_STEP) T.push(t);
+    try{ await new Promise(function(r,j){ v.onloadedmetadata=r; v.onerror=function(){ j(new Error('Video açılamadı')); }; });
+      for(var i=0;i<T.length&&!J.cancel;i++){ var t1=T[i]; if(A!==an){ J.cancel=true; break; }
+        await seekCam(v,t1); drawContain(x9,960,540,v); var o=await autoOne(n,cal,x9,x6); if(o&&o.ms) ms.push(o.ms); if(o&&o.ep) J.ep=o.ep;
+        // bu aralıktaki eski model karesi yerine yenisi
+        var lo=t1-AUTO_STEP/2, hi=t1+AUTO_STEP/2; cal.kf=cal.kf.filter(function(k){ return !(k.auto&&k.s>=lo&&k.s<hi); });
+        if(o&&o.F){ cal.kf.push({s:Math.round(t1*1000)/1000,pts:{},auto:1,F:o.F,fl:cal.fl||105,fw:cal.fwid||68,q:Math.round(o.q*100)/100}); J.found++; }
+        lastT=t1; J.done=i+1; J.pc=(i+1)/T.length;
+        if(i%10===9) { cal.kf.sort(function(a,b){ return a.s-b.s; }); save(); }
+        var now=Date.now(); if(now-lt>400){ lt=now; autoBadge(J); } }
+      cal.kf.sort(function(a,b){ return a.s-b.s; }); save();
+      if(lastT!=null){ var lo2=seg.a, hi2=Math.min(seg.b,lastT+AUTO_STEP/2); camInval(seg,(lo2+hi2)/2,(hi2-lo2)/2+0.5); }
+      J.ms=ms.length?ms.slice().sort(function(a,b){ return a-b; })[ms.length>>1]:0;
+      toast((J.cancel?'Durduruldu · ':'')+J.done+' karenin '+J.found+'\'inde saha bulundu'+(J.found?'; kamera hesabı başlıyor':''));
+    }catch(e){ console.warn('otomatik bulma',e); toast('Otomatik bulma yarıda kaldı: '+(e&&e.message||e)); }
+    finally{ try{ v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }catch(e){} V.autoLast={seg:seg.id,done:J.done,found:J.found,ms:J.ms,ep:J.ep}; V.autoJob=null; CAMQ=keepQ.concat(CAMQ); if(V.calEdit) markPanel(); paintNow(); camHere(); camPump(); } }
+  function autoBadge(J){ if(!V.calEdit) return; var b=document.querySelector('#va-mpanel .va-abadge'); if(b&&V.autoJob===J) b.textContent='Bulunuyor %'+Math.round(J.pc*100)+' · '+J.found+' kare'; else markPanel(); }
   // dışa aktarmadan önce: çizimlerin aralıkları hazır olsun
   async function camPrepareExport(a){ if(!N()) return; await camLoadAll(a); camDraws(a); var t0=Date.now(); while((V.camJob||CAMQ.length)&&Date.now()-t0<15*60*1000) await new Promise(function(r){ setTimeout(r,500); }); }
   function chainPts(cal,ch){ var T=cal.trk, ids={}; (cal.kf||[]).forEach(function(k){ var tr=trkAt(T,k.s); if(!tr||tr.c!==ch) return; Object.keys(k.pts||{}).forEach(function(id){ ids[id]=1; }); }); return Object.keys(ids).length; }
@@ -8836,7 +8905,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // perspektif için noktalardan en az dördü 'genel konumda' olmalı (üçü aynı çizgide olmayan 4 nokta); ör. hepsi orta çizgideyse tam perspektif çıkmaz
   function genPos(S){ var n=S.length, col=function(a,b,c){ var ar=Math.abs((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])), l=Math.max(Math.hypot(b[0]-a[0],b[1]-a[1]),Math.hypot(c[0]-a[0],c[1]-a[1]),Math.hypot(c[0]-b[0],c[1]-b[1])); return ar<0.02*l*l; };
     for(var a=0;a<n;a++) for(var b=a+1;b<n;b++) for(var c=b+1;c<n;c++){ if(col(S[a],S[b],S[c])) continue; for(var d=c+1;d<n;d++) if(!col(S[a],S[b],S[d])&&!col(S[a],S[c],S[d])&&!col(S[b],S[c],S[d])) return true; } return false; }
-  function kfH(cal,k){ if(k._h&&k._hk===JSON.stringify(k.pts)+cal.fl+cal.fwid) return k._h; var M=lmMap(cal), S=[], D=[]; Object.keys(k.pts||{}).forEach(function(id){ var l=M[id]; if(!l) return; S.push([l[2],l[3]]); D.push([k.pts[id].x*AR,k.pts[id].y]); }); var H=S.length>=4&&genPos(S)?homogLS(S,D):null; if(H&&!inv3(H)) H=null;
+  function kfH(cal,k){ if(k.auto) return (k.F&&k.fl===(cal.fl||105)&&k.fw===(cal.fwid||68))?k.F:null; if(k._h&&k._hk===JSON.stringify(k.pts)+cal.fl+cal.fwid) return k._h; var M=lmMap(cal), S=[], D=[]; Object.keys(k.pts||{}).forEach(function(id){ var l=M[id]; if(!l) return; S.push([l[2],l[3]]); D.push([k.pts[id].x*AR,k.pts[id].y]); }); var H=S.length>=4&&genPos(S)?homogLS(S,D):null; if(H&&!inv3(H)) H=null;
     try{ Object.defineProperty(k,'_h',{value:H,writable:true,configurable:true,enumerable:false}); Object.defineProperty(k,'_hk',{value:JSON.stringify(k.pts)+cal.fl+cal.fwid,writable:true,configurable:true,enumerable:false}); }catch(e){} return H; }
   function calAt(s,st){ var c=s&&s.cal; if(!c||!c.kf||!c.kf.length) return null;
     if(c.v!==2) return calAtV1(c,st);
@@ -8844,7 +8913,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
     var Fc=camAt(s,st); if(Fc) return mkC(camCorr(s,st,Fc),L,Wd);
     if(c.trk&&trkAt(c.trk,st)){ var b=baseAt(c,st); if(!b) return null; var F=b.F, KC=chainCorr(c,b.ch); if(KC.length) F=mm3(interpT(KC,st),F); return mkC(F,L,Wd); }
     // elle mod: 4+ noktalı anahtar kareler tam; 1–3 noktalı kareler o anki perspektifi kaydırır/düzeltir
-    var full=c.kf.filter(function(k){ return kfH(c,k); }).map(function(k){ return {s:k.s,H:kfH(c,k)}; }); if(!full.length) return null; full.sort(function(a,b){ return a.s-b.s; });
+    var full=kfUse(c).map(function(k){ return {s:k.s,H:kfH(c,k)}; }); if(!full.length) return null; full.sort(function(a,b){ return a.s-b.s; });
     var part=c.kf.filter(function(k){ var n=Object.keys(k.pts||{}).length; return n>0&&!kfH(c,k); }).map(function(k){ var B=interpH(full,k.s,L,Wd), H=B?corrH(c,k,B):null; return H?{s:k.s,H:H}:null; }).filter(Boolean);
     var all=full.concat(part).sort(function(a,b){ return a.s-b.s; }); return mkC(interpH(all,st,L,Wd),L,Wd); }
   function interpH(K,st,L,Wd){ if(!K.length) return null; var R=[[0,0],[L,0],[L,Wd],[0,Wd]]; if(st<=K[0].s) return K[0].H; if(st>=K[K.length-1].s) return K[K.length-1].H;
@@ -9112,7 +9181,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
       if(d.type==='tag'){ var b=tagPos(o,DR.c.m.st); setKf(d,{x:b.x+dx,y:b.y+dy},DR.c.m.st); } paintNow(); return; }
     if(DR.mode==='h'){ var k=DR.h; DR.moved=true; if(k.indexOf('pts')===0) d.pts[+k.slice(3)]=p; else if(k==='cp') d.cp=p; else if(k==='p') d.p=p; else if(k==='t'){ d.t=p; }
       else if(k==='tag') setKf(d,p,DR.c.m.st); else if(k==='dir'){ var tp=tagPos(d,DR.c.m.st); setKf(d,null,DR.c.m.st,Math.atan2((p.y-tp.y)/(AR*0.5),p.x-tp.x)); } paintNow(); } }
-  function ovUp(e){ if(!DR) return; var d=DR.d, m=DR.mode; if(m==='cal'){ var cc=DR.c; DR=null; if(cc&&cc.s.cal) cc.s.cal.kf=cc.s.cal.kf.filter(function(q){ return Object.keys(q.pts||{}).length; }); save(); panelRender(); paintNow(); if(cc){ fxSoon(cc.s.id); var kq=calKfExact(cc); if(kq&&cc.s.cal&&kfH(cc.s.cal,kq)) camInval(cc.s,kq.s,20); clearTimeout(V.camT); V.camT=setTimeout(camHere,700); } return; }
+  function ovUp(e){ if(!DR) return; var d=DR.d, m=DR.mode; if(m==='cal'){ var cc=DR.c; DR=null; if(cc&&cc.s.cal) cc.s.cal.kf=cc.s.cal.kf.filter(function(q){ return q.auto||Object.keys(q.pts||{}).length; }); save(); panelRender(); paintNow(); if(cc){ fxSoon(cc.s.id); var kq=calKfExact(cc); if(kq&&cc.s.cal&&kfH(cc.s.cal,kq)) camInval(cc.s,kq.s,20); clearTimeout(V.camT); V.camT=setTimeout(camHere,700); } return; }
     if(m==='create'){ var free=d.type==='pen'||d.shape==='poly', tiny=!free&&d.pts&&d.pts.length>=2&&Math.hypot(d.pts[1].x-d.pts[0].x,d.pts[1].y-d.pts[0].y)<0.008; if(tiny||(free&&d.pts.length<3)){ A.draws=A.draws.filter(function(x){ return x!==d; }); V.undo.pop(); V.dsel=null; } }
     else if(DR.moved){ V.undo.push(DR.before); V.redo=[]; }
     DR=null; save(); edRefresh(); paintNow(); }
@@ -9133,7 +9202,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function calOpen(){ var c=cur2(); if(!c||c.s.k!=='v'){ toast('Perspektif video bölümünde ayarlanır'); return; } V.calEdit=true; V.dsel=null;
     if(!c.s.cal||c.s.cal.v!==2){ V.undo.push(snap()); V.redo=[]; var pd=pitchDim(); c.s.cal={v:2,fl:pd.l,fwid:pd.w,kf:[]}; save(); }
     if(!V.calLm) V.calLm=nextLm(c); panelRender(); paintNow(); camHere(); }
-  function calKfExact(c){ return (c.s.cal.kf||[]).find(function(q){ return Math.abs(q.s-c.m.st)<0.04; }); }
+  function calKfExact(c){ return (c.s.cal.kf||[]).find(function(q){ return !q.auto&&Math.abs(q.s-c.m.st)<0.04; }); }
   function trkOn(c){ var cal=c.s.cal; return !!(cal&&cal.trk&&trkAt(cal.trk,c.m.st)); }
   function obsIds(cal){ var o={}; (cal.kf||[]).forEach(function(k){ Object.keys(k.pts||{}).forEach(function(id){ o[id]=1; }); }); return o; }
   // yeni anahtar kare her zaman boş başlar: yalnızca kullanıcının o saniyede koyduğu noktalar gözlem olur.
@@ -9199,31 +9268,44 @@ If you want to offset all timestamps of a track such that the first one is zero,
     var hq=btn('va-help'+(V.calHelp?' on':''),'?',function(){ V.calHelp=!V.calHelp; markPanel(); }); hq.title='Nasıl yapılır?'; hq.setAttribute('aria-label','Nasıl yapılır'); B.querySelector('h4').appendChild(hq);
     if(V.calHelp) B.appendChild(el('p','va-sub','1) Küçük sahada bir noktaya bas. 2) Videoda aynı yere bas. İlk karede 4 nokta yeter; kamera başka bölgeye dönünce orada da 4 nokta işaretle.'));
     B.appendChild(miniPitch(c));
-    var er=calErr(c), st=el('div','va-calst'); st.innerHTML='<b>'+n+'/'+LM.length+'</b> nokta '+(n<4?'· en az 4 gerekli':n<12?'· 12–14 daha doğru':'· çok iyi')+(er!=null&&k&&Object.keys(k.pts).length>4?' · sapma '+er.toFixed(1)+' px':''); B.appendChild(st);
+    var er=calErr(c), st=el('div','va-calst'); var nAu=(cal.kf||[]).filter(function(q){ return q.auto; }).length; st.innerHTML='<b>'+n+'/'+LM.length+'</b> nokta '+(n<4?(nAu?'· otomatik referans kullanılıyor':'· en az 4 gerekli'):n<12?'· 12–14 daha doğru':'· çok iyi')+(er!=null&&k&&Object.keys(k.pts).length>4?' · sapma '+er.toFixed(1)+' px':''); B.appendChild(st);
     if(er!=null&&er>12&&k&&Object.keys(k.pts).length>4) B.appendChild(el('p','va-warn','Ortalama sapma yüksek: bir nokta yanlış yerde olabilir.'));
     if(k&&Object.keys(k.pts||{}).length>=4&&!kfH(c.s.cal,k)) B.appendChild(el('p','va-warn','Bu karedeki noktaların çoğu aynı çizgi üzerinde (ör. hepsi orta çizgide). Perspektif için başka bir çizgiden de nokta ekle: ceza sahası köşesi, kale alanı ya da yan çizgi.'));
     var offN=Object.keys(S.off).length; if(offN) B.appendChild(el('p','va-sub',offN+' nokta şu an kadraj dışında; kenardaki oklar yerini gösterir.'));
-    if(cur){ var cr=el('div','va-calcur'); cr.appendChild(el('span',null,'Sıradaki: '+lmIndex(cur[0])+'. '+cur[1]+(have[cur[0]]?' (işaretli – videoda sürükle)':''))); if(have[cur[0]]){ var rb=btn('va-sbtn r','Kaldır',function(){ change(function(){ cal.kf.forEach(function(q){ delete q.pts[cur[0]]; }); cal.kf=cal.kf.filter(function(q){ return Object.keys(q.pts).length; }); }); paintNow(); }); rb.title='Bu noktayı kaldır'; cr.appendChild(rb); } B.appendChild(cr); }
+    if(cur){ var cr=el('div','va-calcur'); cr.appendChild(el('span',null,'Sıradaki: '+lmIndex(cur[0])+'. '+cur[1]+(have[cur[0]]?' (işaretli – videoda sürükle)':''))); if(have[cur[0]]){ var rb=btn('va-sbtn r','Kaldır',function(){ change(function(){ cal.kf.forEach(function(q){ if(q.pts) delete q.pts[cur[0]]; }); cal.kf=cal.kf.filter(function(q){ return q.auto||Object.keys(q.pts||{}).length; }); }); paintNow(); }); rb.title='Bu noktayı kaldır'; cr.appendChild(rb); } B.appendChild(cr); }
     // kamera durumu: tek satır rozet + kısa düğme
     var TB=el('div','va-trkbox'), adv=[];
     if(!N()) TB.appendChild(el('p','va-sub','Otomatik kamera takibi yalnızca Windows uygulamasında çalışır. Burada kamera kayınca o ana gidip noktaları sürükleyerek düzelt.'));
-    else { var cam=CAMS[camKey(c.s)], RL=camRefList(cal,cam), nU=RL.filter(function(r){ return r.user; }).length, nA=RL.length-nU, job=V.camJob&&V.camJob.seg===c.s.id?V.camJob:null, here=!!camAt(c.s,c.m.st), legacy=!here&&cal.trk&&cal.trk.v===2&&trkAt(cal.trk,c.m.st);
+    else { var cam=CAMS[camKey(c.s)], RL=camRefList(cal,cam), nU=RL.filter(function(r){ return r.user===1; }).length, nM=RL.filter(function(r){ return r.user===2; }).length, nA=RL.length-nU-nM, nR=nU+nM, job=V.camJob&&V.camJob.seg===c.s.id?V.camJob:null, here=!!camAt(c.s,c.m.st), legacy=!here&&cal.trk&&cal.trk.v===2&&trkAt(cal.trk,c.m.st);
       var rw=el('div','va-camrow'); rw.appendChild(el('span','va-lb','Kamera'));
       var bd=function(cls,txt){ var x=el('span','va-cbadge '+cls,txt); rw.appendChild(x); return x; };
-      if(!nU) bd('no','4 nokta gerekli');
+      if(!nR) bd('no','4 nokta gerekli');
       else if(job) bd('wk','Hesaplanıyor %'+Math.round((job.pc||0)*100));
       else if(here) bd('ok','Hazır');
       else if(legacy) bd('wk','Eski takip');
       else bd('no','Takip yok');
       var sp2=el('span'); sp2.style.flex='1'; rw.appendChild(sp2);
       if(job) rw.appendChild(btn('va-sbtn r','Durdur',function(){ if(V.camJob) V.camJob.cancel=true; CAMQ=[]; markPanel(); }));
-      else if(nU&&!here) rw.appendChild(btn('va-sbtn y','Hesapla',function(){ camHere(); markPanel(); }));
+      else if(nR&&!here&&!V.autoJob) rw.appendChild(btn('va-sbtn y','Hesapla',function(){ camHere(); markPanel(); }));
       TB.appendChild(rw);
-      if(!nU) TB.appendChild(el('p','va-warn','Kamera takibi için önce bir karede en az 4 nokta işaretle. O kare referans olur; program kamerayı ona göre bulur.'));
-      else if(!here&&!job&&!legacy) TB.appendChild(el('p','va-warn','Kamera takibi yok: kamera kayınca saha kayar. Kamera bu bölgeyi ilk kez görüyorsa burada da 4 nokta işaretle.'));
+      // otomatik referans (saha tanıma modeli)
+      if(N().kpRun){ var nAll=(cal.kf||[]).filter(function(q){ return q.auto; }).length, aj=V.autoJob, ar=el('div','va-camrow'); ar.appendChild(el('span','va-lb','Otomatik'));
+        if(aj&&aj.seg===c.s.id) ar.appendChild(el('span','va-cbadge wk va-abadge','Bulunuyor %'+Math.round(aj.pc*100)+' · '+aj.found+' kare'));
+        else if(nAll) ar.appendChild(el('span','va-cbadge ok va-abadge',nAll+' kare'));
+        else ar.appendChild(el('span','va-cbadge no va-abadge','Yok'));
+        var sp3=el('span'); sp3.style.flex='1'; ar.appendChild(sp3);
+        if(aj&&aj.seg===c.s.id) ar.appendChild(btn('va-sbtn r','Durdur',function(){ if(V.autoJob) V.autoJob.cancel=true; }));
+        else if(!aj){ var fb=btn('va-sbtn y',nAll?'Yeniden bul':'Bul',function(){ autoFind(c.s); }); fb.id='va-auto-go'; fb.title='Saha tanıma modeli videonun her '+AUTO_STEP+' saniyesinde sahayı bulur; bulunan kareler kamera takibine referans olur'; ar.appendChild(fb); }
+        TB.appendChild(ar);
+        if(aj&&aj.seg===c.s.id) TB.appendChild(el('p','va-sub','Model videoda ilerliyor; kamera hesabı bitince başlar. İstersen çalışmaya devam edebilirsin.'));
+        else if(V.autoLast&&V.autoLast.seg===c.s.id&&V.autoLast.done) TB.appendChild(el('p','va-sub','Son tarama: '+V.autoLast.done+' karenin '+V.autoLast.found+'\'inde saha bulundu'+(V.autoLast.ms?' · kare başına '+(V.autoLast.ms/1000).toFixed(1)+' sn':'')+(V.autoLast.ep==='dml'?' (ekran kartı)':V.autoLast.ep==='cpu'?' (işlemci)':'')+'.'));
+        else if(!nR) TB.appendChild(el('p','va-sub','Bul: saha noktalarını model bulur, elle nokta koymana gerek kalmaz. Model ilk kullanımda bir kez indirilir.'));
+        if(nAll&&!aj) adv.push(btn('va-b2 r','Otomatik kareleri sil ('+nAll+')',function(){ change(function(){ cal.kf=cal.kf.filter(function(q){ return !q.auto; }); }); camInval(c.s,(c.s.a+c.s.b)/2,(c.s.b-c.s.a)/2+1); V.autoLast=null; markPanel(); paintNow(); })); }
+      if(!nR) TB.appendChild(el('p','va-warn','Kamera takibi için bir karede en az 4 nokta işaretle'+(N().kpRun?' ya da sahayı otomatik buldur':'')+'. O kare referans olur; program kamerayı ona göre bulur.'));
+      else if(!here&&!job&&!legacy&&!V.autoJob) TB.appendChild(el('p','va-warn','Kamera takibi yok: kamera kayınca saha kayar. Kamera bu bölgeyi ilk kez görüyorsa burada da 4 nokta işaretle.'));
       if(job) TB.appendChild(el('p','va-sub',fmtT(job.a-c.s.a)+'–'+fmtT(job.b-c.s.a)+(CAMQ.length?' · sırada '+CAMQ.length+' parça':'')));
-      if(nU){ var cov=0; (cam?cam.cov:[]).forEach(function(q){ cov+=Math.max(0,Math.min(q[1],c.s.b)-Math.max(q[0],c.s.a)); });
-        adv.push(el('p','va-sub','Referans kare: '+nU+' senin'+(nA?' + '+nA+' kendiliğinden':'')+' · bölümün %'+Math.round(100*cov/Math.max(1,c.s.b-c.s.a))+'’i hesaplandı.'));
+      if(nR){ var cov=0; (cam?cam.cov:[]).forEach(function(q){ cov+=Math.max(0,Math.min(q[1],c.s.b)-Math.max(q[0],c.s.a)); });
+        adv.push(el('p','va-sub','Referans kare: '+nU+' senin'+(nM?' + '+nM+' otomatik':'')+(nA?' + '+nA+' kendiliğinden':'')+' · bölümün %'+Math.round(100*cov/Math.max(1,c.s.b-c.s.a))+'’i hesaplandı.'));
         adv.push(btn('va-b2','Tüm bölümü hesapla',function(){ camWhole(c.s); markPanel(); toast('Bölüm arka planda parça parça hesaplanıyor; istediğin zaman durdurabilirsin'); })); } }
     B.appendChild(TB);
     // gelişmiş: nadiren gerekenler kapalı durur
@@ -9231,8 +9313,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
     adv.forEach(function(x){ D.appendChild(x); });
     var w=el('div','va-tgrid2'); var fi=function(lab,key){ var x=el('div'); x.appendChild(el('div','va-lb',lab)); var i=el('input','va-in'); i.type='number'; i.step='0.5'; i.min='20'; i.value=cal[key]; i.setAttribute('aria-label',lab); i.onchange=function(){ var v=+i.value; if(!(v>=20&&v<=140)) return; change(function(){ cal[key]=v; }); var st2=sets(), pd=Object.assign({},st2.pdim||{}); pd[A.teamId||'-']={l:cal.fl,w:cal.fwid}; setsPut({pdim:pd}); paintNow(); }; x.appendChild(i); return x; };
     D.appendChild(el('div','va-lb','Saha ölçüsü (takım için kaydedilir)')); w.appendChild(fi('Boy (m)','fl')); w.appendChild(fi('En (m)','fwid')); D.appendChild(w);
-    D.appendChild(el('div','va-lb','Anahtar kareler · '+cal.kf.length)); D.appendChild(el('p','va-sub','Kamera dönünce görüntünün değiştiği ana git ve noktaları sürükleyerek düzelt; o an yeni anahtar kare olur.'));
-    var r3=el('div','va-sp'); if(k) r3.appendChild(btn('va-b2 r','Bu anahtar kareyi sil',function(){ change(function(){ cal.kf=cal.kf.filter(function(q){ return q!==k; }); }); })); if(n) r3.appendChild(btn('va-b2 r','Tüm noktaları sil',function(){ change(function(){ cal.kf=[]; }); V.calLm='c1'; paintNow(); })); D.appendChild(r3);
+    var nUk=cal.kf.filter(function(q){ return !q.auto; }).length, nAk=cal.kf.length-nUk; D.appendChild(el('div','va-lb','Anahtar kareler · '+nUk+(nAk?' (+ '+nAk+' otomatik)':''))); D.appendChild(el('p','va-sub','Kamera dönünce görüntünün değiştiği ana git ve noktaları sürükleyerek düzelt; o an yeni anahtar kare olur.'));
+    var r3=el('div','va-sp'); if(k) r3.appendChild(btn('va-b2 r','Bu anahtar kareyi sil',function(){ change(function(){ cal.kf=cal.kf.filter(function(q){ return q!==k; }); }); })); if(n) r3.appendChild(btn('va-b2 r','Tüm noktaları sil',function(){ change(function(){ cal.kf=cal.kf.filter(function(q){ return q.auto; }); }); V.calLm='c1'; paintNow(); })); D.appendChild(r3);
     D.appendChild(btn('va-b2 r','Perspektifi kaldır',function(){ change(function(){ delete c.s.cal; }); V.calEdit=false; panelRender(); paintNow(); }));
     B.appendChild(D); R.appendChild(B);
     // Bitti hep görünür: panelin altına yapışık
@@ -9822,7 +9904,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   // menü kartı
   window.vaMenuCard=function(){ var c=document.querySelector('#screen-menu [data-soon="Video Analiz"]'); if(!c) return; c.classList.remove('mm-soon'); c.classList.add('mm-on'); c.setAttribute('data-go','video'); var tg=c.querySelector('.mm-tag'); if(tg) tg.style.display='none'; var ds=c.querySelector('.mm-ds'); if(ds) ds.textContent='Kesme, analiz videosu (MP4)'; };
   window.vaIsBusy=function(){ return !!V.active; };
-  window.__va={setsPut:setsPut,drvSend:drvSend,audAddFiles:audAddFiles,recToggle:recToggle,audSync:audSync,AEL:AEL,kfH:kfH,camSane:camSane,genPos:genPos,V:V,lay:lay,total:total,tagPos:tagPos,refresh:function(){ edRefresh(); },get A(){ return A; },seek:seek,split:split,cutAt:cutAt,runExport:runExport,edit:edit,P:P,calAt:calAt,toI:toI,AI:AI,aiLoad:aiLoad,aiOne:aiOne,trkAt:trkAt,CV:CV,cvLoad:cvLoad,calTrack:calTrack,camWindow:camWindow,camAt:camAt,CAMS:CAMS,camEnsure:camEnsure,camHere:camHere,camWhole:camWhole,camLoadAll:camLoadAll,camKey:camKey,srcToTl:srcToTl,get CAMQ(){ return CAMQ; },trackSeg:trackSeg,solveChain:solveChain,selfCalF:selfCalF,refitF:refitF,ptsCost:ptsCost,get SHAPES(){ return SHAPES; }};
+  window.__va={autoFind:autoFind,kpF:kpF,kpWorld:kpWorld,kfUse:kfUse,lineFit:lineFit,camRefList:camRefList,setsPut:setsPut,drvSend:drvSend,audAddFiles:audAddFiles,recToggle:recToggle,audSync:audSync,AEL:AEL,kfH:kfH,camSane:camSane,genPos:genPos,V:V,lay:lay,total:total,tagPos:tagPos,refresh:function(){ edRefresh(); },get A(){ return A; },seek:seek,split:split,cutAt:cutAt,runExport:runExport,edit:edit,P:P,calAt:calAt,toI:toI,AI:AI,aiLoad:aiLoad,aiOne:aiOne,trkAt:trkAt,CV:CV,cvLoad:cvLoad,calTrack:calTrack,camWindow:camWindow,camAt:camAt,CAMS:CAMS,camEnsure:camEnsure,camHere:camHere,camWhole:camWhole,camLoadAll:camLoadAll,camKey:camKey,srcToTl:srcToTl,get CAMQ(){ return CAMQ; },trackSeg:trackSeg,solveChain:solveChain,selfCalF:selfCalF,refitF:refitF,ptsCost:ptsCost,get SHAPES(){ return SHAPES; }};
 })();</script>
 <!-- OYUNCU PROFİLİ (her modülden açılan ortak ekran) -->
 <section id="screen-pf" aria-label="Oyuncu profili">

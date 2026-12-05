@@ -4,6 +4,7 @@ const path = require('path');
 const http = require('http');
 const crypto = require('crypto');
 const fs = require('fs');
+const os = require('os');
 
 
 // ---- Transfermarkt köprüsü ----
@@ -315,6 +316,77 @@ const vaDataName = (n) => (typeof n === 'string' && /^[\w.-]{1,120}$/.test(n)) ?
 ipcMain.handle('va-data-put', async (e, n, text) => { const f = vaDataName(n); if (!f || typeof text !== 'string' || text.length > 200e6) return false; try { await fs.promises.mkdir(vaDataDir(), { recursive: true }); const tmp = f + '.tmp'; await fs.promises.writeFile(tmp, text, 'utf8'); await fs.promises.rename(tmp, f); return true; } catch (err) { return false; } });
 ipcMain.handle('va-data-get', async (e, n) => { const f = vaDataName(n); if (!f) return null; try { return await fs.promises.readFile(f, 'utf8'); } catch (err) { return null; } });
 ipcMain.handle('va-data-del', async (e, n) => { const f = vaDataName(n); if (!f) return false; try { await fs.promises.unlink(f); return true; } catch (err) { return false; } });
+
+// ---- Saha tanıma modeli (Video Analiz · otomatik referans) ----
+// Ağırlıklar: PnLCalib anahtar nokta ağı (M. Gutiérrez-Pérez, A. Agudo), CC BY 4.0. Çıkarım ve son işlem kodu TacTech'e aittir.
+// Model uygulamayla gelmez; kullanıcı isteyince indirilir (ya da elle seçilir) ve özet (SHA-256) ile doğrulanır.
+const KP = { file: 'tt_saha_kp_v1.onnx', url: 'https://github.com/Schwols-mc/TacTech/releases/download/model-saha-v1/tt_saha_kp_v1.onnx', size: 132220290, sha256: '85322eb2a1f795d1aad54bba155e17698f645aed09a9f1556260b8ac52e32864' };
+const KP_TEST = (!app.isPackaged && /^http:\/\/127\.0\.0\.1:\d+\/\S+$/.test(process.env.TT_KP_TEST || '')) ? process.env.TT_KP_TEST : '';
+const kpDir = () => path.join(app.getPath('userData'), 'models');
+const kpFile = () => path.join(kpDir(), KP.file);
+let kpW = null, kpEP = '', kpCancel = false, kpBusy = false, kpSeq = 0, kpCpu = false;
+const kpWait = new Map();
+function kpHave() { try { return fs.statSync(kpFile()).size === KP.size; } catch (e) { return false; } }
+function kpShaFile(f) { return new Promise((res, rej) => { const h = crypto.createHash('sha256'); fs.createReadStream(f).on('data', d => h.update(d)).on('end', () => res(h.digest('hex'))).on('error', rej); }); }
+// Model ayrı süreçte çalışır (Electron ana sürecinde büyük model çalıştırmak süreci düşürüyor); süreç çökerse sonraki kare yeniden başlatır
+function kpWorker() {
+  if (kpW) return kpW;
+  const w = require('child_process').fork(path.join(__dirname, 'kpworker.js'), [], { execPath: process.execPath, env: Object.assign({}, process.env, { ELECTRON_RUN_AS_NODE: '1' }), serialization: 'advanced', stdio: ['ignore', 'ignore', 'ignore', 'ipc'] });
+  w.on('message', (m) => { const f = kpWait.get(m && m.id); if (!f) return; kpWait.delete(m.id); if (m.ep) kpEP = m.ep; f(m); });
+  w.on('exit', () => { if (kpW === w) kpW = null; if (kpEP === 'dml') kpCpu = true; for (const [id, f] of kpWait) f({ id, error: 'Model süreci kapandı' }); kpWait.clear(); });
+  kpW = w; return w;
+}
+app.on('before-quit', () => { if (kpW) { try { kpW.kill(); } catch (e) {} kpW = null; } });
+ipcMain.handle('va-kp-status', () => ({ have: kpHave(), size: KP.size, ep: kpEP }));
+// İndir: GitHub sürüm dosyası; yarım kalan .part silinir, özet tutmazsa dosya kullanılmaz
+ipcMain.handle('va-kp-get', async (e) => {
+  if (kpHave()) return { ok: true };
+  if (kpBusy) return { ok: false, error: 'İndirme zaten sürüyor' };
+  kpBusy = true; kpCancel = false;
+  const part = kpFile() + '.part';
+  try {
+    await fs.promises.mkdir(kpDir(), { recursive: true });
+    const res = await net.fetch(KP_TEST || KP.url);
+    if (!res.ok || !res.body) throw new Error('Sunucu yanıtı ' + res.status);
+    const h = crypto.createHash('sha256'), out = fs.createWriteStream(part);
+    let got = 0, lastPc = -1;
+    const rd = res.body.getReader();
+    for (;;) {
+      if (kpCancel) { try { await rd.cancel(); } catch (x) {} throw new Error('iptal'); }
+      const { done, value } = await rd.read(); if (done) break;
+      const b = Buffer.from(value); h.update(b); got += b.length;
+      if (!out.write(b)) await new Promise(r => out.once('drain', r));
+      const pc = Math.floor(got / KP.size * 100); if (pc !== lastPc) { lastPc = pc; try { e.sender.send('va-kp-prog', Math.min(100, pc)); } catch (x) {} }
+    }
+    await new Promise((r, j) => out.end(err => err ? j(err) : r()));
+    if (got !== KP.size || h.digest('hex') !== KP.sha256) throw new Error('İndirilen dosya bozuk (doğrulama tutmadı)');
+    await fs.promises.rename(part, kpFile());
+    return { ok: true };
+  } catch (err) {
+    try { await fs.promises.unlink(part); } catch (x) {}
+    return { ok: false, cancelled: err.message === 'iptal', error: err.message === 'iptal' ? 'İptal edildi' : (err.message || 'İndirilemedi') };
+  } finally { kpBusy = false; }
+});
+ipcMain.handle('va-kp-cancel', () => { kpCancel = true; return true; });
+// İnternet yoksa: modeli başka yerden getirip elle seç (aynı doğrulama)
+ipcMain.handle('va-kp-pick', async (e) => {
+  const w = BrowserWindow.fromWebContents(e.sender);
+  const r = await dialog.showOpenDialog(w, { title: 'Saha tanıma modelini seç', properties: ['openFile'], filters: [{ name: 'ONNX modeli', extensions: ['onnx'] }] });
+  if (r.canceled || !r.filePaths[0]) return { ok: false, cancelled: true };
+  const f = r.filePaths[0];
+  try {
+    if (fs.statSync(f).size !== KP.size || await kpShaFile(f) !== KP.sha256) return { ok: false, error: 'Bu dosya TacTech saha tanıma modeli değil' };
+    await fs.promises.mkdir(kpDir(), { recursive: true }); await fs.promises.copyFile(f, kpFile()); return { ok: true };
+  } catch (err) { return { ok: false, error: err.message }; }
+});
+// Bir kare (960x540 RGBA) → 57 saha noktası için ısı haritası tepeleri [x, y, güven] (ısı haritası ölçeği 480x270)
+ipcMain.handle('va-kp-run', async (e, data, w, h) => {
+  if (w !== 960 || h !== 540 || !data || data.length !== w * h * 4 || !kpHave()) return null;
+  const id = ++kpSeq, wk = kpWorker();
+  const r = await new Promise((res) => { kpWait.set(id, res); wk.send({ id, file: kpFile(), data: new Uint8Array(data.buffer ? data.buffer : data, data.byteOffset || 0, data.length), cpu: kpCpu }); });
+  if (r.error) throw new Error(r.error);
+  return { p: r.p, ms: r.ms, ep: r.ep };
+});
 
 function createWindow() {
   const win = new BrowserWindow({

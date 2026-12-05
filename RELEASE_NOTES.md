@@ -1,3 +1,15 @@
+## TacTech 0.7.7.0
+
+**Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz · Sahayı otomatik bul (yalnızca PC)
+- **Perspektif paneli › Otomatik › Bul:** Saha tanıma modeli videoyu 8 saniyede bir tarar, sahayı bulduğu kareleri kendiliğinden referans yapar. Kamera takibi bu karelerle çalışır; elle saha noktası koymak artık zorunlu değil.
+- Model ilk kullanımda bir kez indirilir (yaklaşık 132 MB, ilerleme çubuğuyla); sonra internetsiz çalışır. İnternet yoksa "Dosyadan seç" ile elle yüklenebilir. Dosya doğrulanır; bozuk ya da yanlış dosya kabul edilmez.
+- Tarama arka planda sürer, panelden durdurulabilir. Ekran kartı varsa kullanılır, yoksa işlemciyle çalışır.
+- Elle koyduğun referanslar her zaman önceliklidir. Bulunan kareler projeye yazılır, tablette de kullanılır. Gelişmiş › "Otomatik kareleri sil" ile kaldırılabilir.
+- Sınır: bütün stadyumu gösteren çok geniş çekimlerde saha bulunamayabilir; orada elle 4 nokta koymak gerekir.
+- Model: PnLCalib anahtar nokta ağı (M. Gutiérrez-Pérez, A. Agudo), CC BY 4.0.
+
 ## TacTech 0.7.6.9
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
