@@ -98,11 +98,12 @@ ipcMain.handle('tm-fetch', (e, url, binary, form) => {
 // Değerler depoda tutulmaz: GitHub Actions derlerken GOOGLE_DESKTOP_CLIENT_ID / _SECRET gizli değişkenlerinden yazar
 const G_CLIENT_ID = '__G_DESKTOP_CLIENT_ID__';
 const G_CLIENT_SECRET = '__G_DESKTOP_CLIENT_SECRET__';
-const G_SCOPES = 'openid email profile https://www.googleapis.com/auth/drive.appdata';
+// drive.file: yalnızca TacTech'in oluşturduğu dosyalar (analiz videoları); kullanıcının diğer Drive dosyalarına erişilmez
+const G_SCOPES = 'openid email profile https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/drive.file';
 const G_FILE = () => path.join(app.getPath('userData'), 'google-auth.bin');
 let gTok = null; // { access_token, expires_at, refresh_token, user }
-function gSave(){ try{ const raw=JSON.stringify({refresh_token:gTok.refresh_token,user:gTok.user}); const buf=safeStorage.isEncryptionAvailable()?safeStorage.encryptString(raw):Buffer.from(raw); fs.writeFileSync(G_FILE(),buf); }catch(e){} }
-function gLoad(){ if(gTok) return gTok; try{ const buf=fs.readFileSync(G_FILE()); const raw=safeStorage.isEncryptionAvailable()?safeStorage.decryptString(buf):buf.toString(); const o=JSON.parse(raw); if(o.refresh_token) gTok={refresh_token:o.refresh_token,user:o.user,access_token:null,expires_at:0}; }catch(e){} return gTok; }
+function gSave(){ try{ const raw=JSON.stringify({refresh_token:gTok.refresh_token,user:gTok.user,scope:gTok.scope||''}); const buf=safeStorage.isEncryptionAvailable()?safeStorage.encryptString(raw):Buffer.from(raw); fs.writeFileSync(G_FILE(),buf); }catch(e){} }
+function gLoad(){ if(gTok) return gTok; try{ const buf=fs.readFileSync(G_FILE()); const raw=safeStorage.isEncryptionAvailable()?safeStorage.decryptString(buf):buf.toString(); const o=JSON.parse(raw); if(o.refresh_token) gTok={refresh_token:o.refresh_token,user:o.user,scope:o.scope||'',access_token:null,expires_at:0}; }catch(e){} return gTok; }
 function b64url(b){ return b.toString('base64').replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
 function userFromIdToken(t){ try{ const p=JSON.parse(Buffer.from(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'),'base64').toString()); return {email:p.email||'',name:p.name||'',picture:p.picture||''}; }catch(e){ return {email:'',name:'',picture:''}; } }
 async function gTokenRequest(params){
@@ -121,7 +122,7 @@ function gSignIn(){
       if(err||!code||st!==state){ page('Giriş tamamlanamadı. Uygulamaya dönüp tekrar deneyebilirsin.'); finish({ok:false,error:err||'iptal'}); return; }
       try{
         const j=await gTokenRequest({code,client_id:G_CLIENT_ID,client_secret:G_CLIENT_SECRET,redirect_uri:'http://127.0.0.1:'+server.address().port,grant_type:'authorization_code',code_verifier:verifier});
-        gTok={access_token:j.access_token,expires_at:Date.now()+(j.expires_in-60)*1000,refresh_token:j.refresh_token||(gLoad()&&gLoad().refresh_token),user:userFromIdToken(j.id_token||'')};
+        gTok={access_token:j.access_token,expires_at:Date.now()+(j.expires_in-60)*1000,refresh_token:j.refresh_token||(gLoad()&&gLoad().refresh_token),user:userFromIdToken(j.id_token||''),scope:j.scope||''};
         gSave(); page('Giriş tamam. Bu sekmeyi kapatıp TacTech\'e dönebilirsin.');
         finish({ok:true,user:gTok.user});
         const w=mainWin; if(w&&!w.isDestroyed()){ if(w.isMinimized()) w.restore(); w.focus(); }
@@ -140,10 +141,68 @@ async function gAccessToken(){
   const t=gLoad(); if(!t||!t.refresh_token) return null;
   if(t.access_token && Date.now()<t.expires_at) return t.access_token;
   const j=await gTokenRequest({client_id:G_CLIENT_ID,client_secret:G_CLIENT_SECRET,refresh_token:t.refresh_token,grant_type:'refresh_token'});
-  t.access_token=j.access_token; t.expires_at=Date.now()+(j.expires_in-60)*1000; return t.access_token;
+  t.access_token=j.access_token; t.expires_at=Date.now()+(j.expires_in-60)*1000; if(j.scope&&j.scope!==t.scope){ t.scope=j.scope; gTok=t; gSave(); } return t.access_token;
 }
 ipcMain.handle('g-signin', ()=>gSignIn());
-ipcMain.handle('g-status', ()=>{ const t=gLoad(); return t&&t.refresh_token?{signedIn:true,user:t.user}:{signedIn:false}; });
+// ---- Drive'a analiz videosu gönderme (parça parça, kesilirse kaldığı yerden) ----
+// Test: paketlenmemiş uygulamada TT_DRIVE_TEST yerel sahte Drive sunucusunu gösterir (gerçek uygulamada etkisiz)
+const DRV_TEST = (!app.isPackaged && /^http:\/\/127\.0\.0\.1:\d+$/.test(process.env.TT_DRIVE_TEST || '')) ? process.env.TT_DRIVE_TEST : '';
+const DRV = DRV_TEST || 'https://www.googleapis.com';
+const dFolders = new Map(), dCancel = new Set();
+async function gHasDriveFile(){ if(DRV_TEST) return true; const t=gLoad(); if(!t||!t.refresh_token) return false; if(!t.scope){ try{ t.access_token=null; await gAccessToken(); }catch(e){} } return /drive\.file/.test(gLoad().scope||''); }
+async function dFetch(url, o){ o=o||{}; const tok=DRV_TEST?'test':await gAccessToken(); if(!tok){ const e=new Error('Google ile giriş yapılmamış'); e.auth=true; throw e; }
+  return net.fetch(url,{method:o.method||'GET',headers:Object.assign({},o.headers||{},{Authorization:'Bearer '+tok}),body:o.body}); }
+async function dJson(r){ let j={}; try{ j=await r.json(); }catch(e){} if(!r.ok){ const e=new Error((j.error&&j.error.message)||('Drive hatası ('+r.status+')')); e.status=r.status; if(r.status===401||r.status===403) e.auth=true; throw e; } return j; }
+function dq(s){ return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+async function dFolder(names){ let parent='root'; for(const nm0 of names){ const nm=vaSafeName(nm0,'Klasör'), key=parent+'/'+nm; if(dFolders.has(key)){ parent=dFolders.get(key); continue; }
+    const q="name='"+dq(nm)+"' and mimeType='application/vnd.google-apps.folder' and '"+parent+"' in parents and trashed=false";
+    let j=await dJson(await dFetch(DRV+'/drive/v3/files?fields=files(id)&q='+encodeURIComponent(q))); let id=j.files&&j.files[0]&&j.files[0].id;
+    if(!id){ j=await dJson(await dFetch(DRV+'/drive/v3/files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,mimeType:'application/vnd.google-apps.folder',parents:[parent]})})); id=j.id; }
+    dFolders.set(key,id); parent=id; } return parent; }
+const dMime = (p) => { const e=path.extname(p).toLowerCase(); return VA_ATYPE[e]||(e==='.json'?'application/json':e==='.webm'?'video/webm':e==='.mkv'?'video/x-matroska':e==='.avi'?'video/x-msvideo':e==='.mov'?'video/quicktime':'video/mp4'); };
+const sleep = (ms) => new Promise(r=>setTimeout(r,ms));
+// jobId: iptal ve ilerleme için; folders: ['TacTech','Video Analiz','Takım', …]
+ipcMain.handle('va-drive-upload', async (e, jobId, p, folders, name) => {
+  try{
+    if(!(await gHasDriveFile())) return {ok:false,needAuth:true};
+    if(!vaIsOk(p)) return {ok:false,error:'Dosyaya izin yok'};
+    const st=await fs.promises.stat(p), size=st.size, nm=vaSafeName(name||path.basename(p),'video'), parent=await dFolder((folders||[]).slice(0,6));
+    // aynı klasörde aynı ad ve boyutta dosya varsa yeniden gönderilmez
+    const ex=await dJson(await dFetch(DRV+'/drive/v3/files?fields=files(id,size,webViewLink)&q='+encodeURIComponent("name='"+dq(nm)+"' and '"+parent+"' in parents and trashed=false")));
+    const same=(ex.files||[]).find(f=>+f.size===size); if(same) return {ok:true,id:same.id,link:same.webViewLink||'',skipped:true};
+    const ir=await dFetch(DRV+'/upload/drive/v3/files?uploadType=resumable&fields=id,webViewLink',{method:'POST',headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':dMime(p),'X-Upload-Content-Length':String(size)},body:JSON.stringify({name:nm,parents:[parent]})});
+    if(!ir.ok) await dJson(ir); const loc=ir.headers.get('location'); if(!loc) throw new Error('Drive yükleme adresi alınamadı');
+    const fh=await fs.promises.open(p,'r'), CH=16*1024*1024; let off=0, fails=0, done=null;
+    try{
+      while(!done){
+        if(dCancel.has(jobId)){ dCancel.delete(jobId); try{ await net.fetch(loc,{method:'DELETE'}); }catch(x){} return {ok:false,cancelled:true}; }
+        const n=Math.min(CH,size-off), buf=Buffer.alloc(n); if(n) await fh.read(buf,0,n,off);
+        let r;
+        try{ r=await net.fetch(loc,{method:'PUT',headers:{'Content-Range':n?('bytes '+off+'-'+(off+n-1)+'/'+size):('bytes */'+size)},body:buf}); }
+        catch(x){ r=null; console.warn('drive parça hatası',String(x&&x.message||x)); }
+        if(r&&(r.status===200||r.status===201)){ done=await r.json(); break; }
+        if(r&&r.status===308){ const rg=r.headers.get('range'); off=rg?(+rg.split('-')[1]+1):0; fails=0; if(!e.sender.isDestroyed()) e.sender.send('va-drive-prog',jobId,off/size); continue; }
+        if(r&&r.status>=400&&r.status<500&&r.status!==408&&r.status!==429) await dJson(r);
+        // bağlantı koptu ya da sunucu hatası: bekle, kaldığı yeri sor, devam et
+        if(++fails>(DRV_TEST?3:8)) throw new Error('İnternet bağlantısı koptu; gönderim yarım kaldı');
+        await sleep(DRV_TEST?300:Math.min(30000,1000*Math.pow(2,fails)));
+        try{ const q=await net.fetch(loc,{method:'PUT',headers:{'Content-Range':'bytes */'+size}}); if(q.status===200||q.status===201){ done=await q.json(); break; } if(q.status===308){ const rg=q.headers.get('range'); off=rg?(+rg.split('-')[1]+1):0; } }catch(x){}
+      }
+    } finally { await fh.close(); }
+    if(!e.sender.isDestroyed()) e.sender.send('va-drive-prog',jobId,1);
+    return {ok:true,id:done.id,link:done.webViewLink||''};
+  }catch(x){ return {ok:false,error:String(x&&x.message||x),needAuth:!!x.auth}; }
+});
+ipcMain.handle('va-drive-text', async (e, folders, name, text) => {
+  try{ if(!(await gHasDriveFile())) return {ok:false,needAuth:true}; const parent=await dFolder((folders||[]).slice(0,6)), nm=vaSafeName(name,'proje.json');
+    const ex=await dJson(await dFetch(DRV+'/drive/v3/files?fields=files(id)&q='+encodeURIComponent("name='"+dq(nm)+"' and '"+parent+"' in parents and trashed=false"))); let id=ex.files&&ex.files[0]&&ex.files[0].id;
+    if(!id){ const j=await dJson(await dFetch(DRV+'/drive/v3/files?fields=id',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:nm,parents:[parent],mimeType:'application/json'})})); id=j.id; }
+    await dJson(await dFetch(DRV+'/upload/drive/v3/files/'+id+'?uploadType=media&fields=id',{method:'PATCH',headers:{'Content-Type':'application/json; charset=UTF-8'},body:String(text)})); return {ok:true,id};
+  }catch(x){ return {ok:false,error:String(x&&x.message||x),needAuth:!!x.auth}; } });
+ipcMain.handle('va-drive-cancel', (e, jobId) => { dCancel.add(jobId); return true; });
+// Sil: Drive'daki dosyalar çöp kutusuna taşınır (30 gün geri alınabilir)
+ipcMain.handle('va-drive-trash', async (e, ids) => { let n=0; for(const id of (ids||[]).slice(0,200)){ try{ const r=await dFetch(DRV+'/drive/v3/files/'+encodeURIComponent(id),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({trashed:true})}); if(r.ok||r.status===404) n++; }catch(x){} } return n; });
+ipcMain.handle('g-status', ()=>{ if(DRV_TEST) return {signedIn:true,user:{email:'test@tactech',name:'Test'}}; const t=gLoad(); return t&&t.refresh_token?{signedIn:true,user:t.user}:{signedIn:false}; });
 ipcMain.handle('g-token', async ()=>{ try{ return {ok:true,token:await gAccessToken()}; }catch(e){ return {ok:false,error:String(e.message||e)}; } });
 ipcMain.handle('g-signout', async ()=>{ const t=gLoad(); try{ if(t&&t.refresh_token) await net.fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(t.refresh_token),{method:'POST'}); }catch(e){} gTok=null; try{ fs.unlinkSync(G_FILE()); }catch(e){} return {ok:true}; });
 // Drive istekleri (sadece googleapis.com)
@@ -176,6 +235,9 @@ function vaLibDir() { return path.join(app.getPath('documents'), 'TacTech', 'Vid
 function vaInLib(p) { const r = path.resolve(String(p)).toLowerCase(), l = vaLibDir().toLowerCase() + path.sep; return r.startsWith(l); }
 function vaIsOk(p) { if (!p || typeof p !== 'string') return false; if (vaInLib(p)) return true; return vaLoadAllowed().has(vaKey(p)); }
 function vaVidExt(p) { return VA_EXT.indexOf(path.extname(String(p)).toLowerCase()) >= 0; }
+const VA_AEXT = ['.mp3', '.wav', '.m4a', '.aac', '.ogg', '.oga', '.opus', '.flac', '.weba'];
+function vaAudExt(p) { return VA_AEXT.indexOf(path.extname(String(p)).toLowerCase()) >= 0; }
+const VA_ATYPE = { '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.aac': 'audio/aac', '.ogg': 'audio/ogg', '.oga': 'audio/ogg', '.opus': 'audio/ogg', '.flac': 'audio/flac', '.weba': 'audio/webm' };
 function vaSafeName(s, def) { s = String(s || '').replace(/[\\/:*?"<>|\x00-\x1f]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^\.+/, '').slice(0, 80); return s || def; }
 async function vaInfo(p) { try { const st = await fs.promises.stat(p); if (!st.isFile()) return null; return { path: p, name: path.basename(p), dir: path.dirname(p), size: st.size, mtime: st.mtimeMs }; } catch (e) { return null; } }
 function vaRegisterProtocol() {
@@ -189,7 +251,7 @@ function vaRegisterProtocol() {
       const p = decodeURIComponent(u.pathname.replace(/^\//, ''));
       if (!vaIsOk(p)) return new Response('izin yok', { status: 403 });
       const st = await fs.promises.stat(p); const size = st.size;
-      const ext = path.extname(p).toLowerCase(), type = ext === '.webm' ? 'video/webm' : ext === '.mkv' ? 'video/x-matroska' : ext === '.avi' ? 'video/x-msvideo' : 'video/mp4';
+      const ext = path.extname(p).toLowerCase(), type = VA_ATYPE[ext] ? VA_ATYPE[ext] : ext === '.webm' ? 'video/webm' : ext === '.mkv' ? 'video/x-matroska' : ext === '.avi' ? 'video/x-msvideo' : 'video/mp4';
       const h = { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' };
       const m = /bytes=(\d*)-(\d*)/.exec(req.headers.get('range') || '');
       if (m) { let a = m[1] === '' ? Math.max(0, size - (+m[2] || 0)) : +m[1], b = (m[1] !== '' && m[2] !== '') ? +m[2] : size - 1; b = Math.min(b, size - 1); if (a > b || a >= size) return new Response(null, { status: 416, headers: Object.assign(h, { 'Content-Range': 'bytes */' + size }) });
@@ -205,7 +267,18 @@ ipcMain.handle('va-pick', async (e, multi) => {
   const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), { title: 'Maç videosu seç', properties: multi ? ['openFile', 'multiSelections'] : ['openFile'], filters: VA_FILTERS });
   if (r.canceled) return []; const out = []; for (const p of r.filePaths.slice(0, 20)) { if (!vaVidExt(p)) continue; vaAllow(p); const i = await vaInfo(p); if (i) out.push(i); } return out;
 });
-ipcMain.handle('va-allow', async (e, p) => { if (typeof p !== 'string' || !vaVidExt(p)) return null; const i = await vaInfo(p); if (!i) return null; vaAllow(p); return i; });
+ipcMain.handle('va-allow', async (e, p) => { if (typeof p !== 'string' || !(vaVidExt(p) || vaAudExt(p))) return null; const i = await vaInfo(p); if (!i) return null; vaAllow(p); return i; });
+// Ses dosyası seçimi (müzik, ses): yalnızca seçilen dosyalar okunabilir
+ipcMain.handle('va-apick', async (e) => {
+  const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(e.sender), { title: 'Ses dosyası seç', properties: ['openFile', 'multiSelections'], filters: [{ name: 'Ses', extensions: VA_AEXT.map(x => x.slice(1)) }] });
+  if (r.canceled) return []; const out = []; for (const p of r.filePaths.slice(0, 20)) { if (!vaAudExt(p)) continue; vaAllow(p); const i = await vaInfo(p); if (i) out.push(i); } return out;
+});
+// Ses kaydı (anlatım): Belgeler › TacTech › Video Analiz › Kayıtlar klasörüne yazılır
+ipcMain.handle('va-rec-save', async (e, name, data) => {
+  try { const b = Buffer.from(data.buffer ? new Uint8Array(data.buffer, data.byteOffset, data.byteLength) : data); if (!b.length || b.length > 500e6) return null;
+    const dir = path.join(vaLibDir(), 'Kayıtlar'); await fs.promises.mkdir(dir, { recursive: true });
+    let f = path.join(dir, vaSafeName(name, 'Anlatım') + '.wav'), i = 2; while (fs.existsSync(f)) f = path.join(dir, vaSafeName(name, 'Anlatım') + ' (' + (i++) + ').wav');
+    await fs.promises.writeFile(f, b); return await vaInfo(f); } catch (x) { return null; } });
 ipcMain.handle('va-stat', async (e, p) => (vaIsOk(p) ? await vaInfo(p) : null));
 // Kaynak video bulunamadı: kullanıcı yeni yerini gösterir; aynı klasörde diğer eksik dosyalar da aranır
 ipcMain.handle('va-relocate', async (e, want, others) => {

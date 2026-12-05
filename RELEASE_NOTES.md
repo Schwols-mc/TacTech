@@ -1,6 +1,26 @@
-## TacTech 0.7.6.6
+## TacTech 0.7.6.7
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz · Ses
+- **Ses ekleme (A2):** Kaynaklar › "+ Ses ekle" ile müzik ya da ses dosyası (MP3, WAV, M4A, OGG, FLAC) bulunduğun saniyeye eklenir. Sürükle: taşı · uçlar: kısalt · sağ tık: ses düzeyi, yumuşak açılış/kapanış, sil.
+- **Ses kaydı / anlatım (A3, yalnızca PC):** "● Kayıt"a bas; video bulunduğun saniyeden oynar, konuştuğun kaydedilir, durunca o saniyeye kendiliğinden yerleşir. Kayıtlar Belgeler › TacTech › Video Analiz › Kayıtlar klasöründe.
+- **Maç sesi:** A1'e sağ tık ile ses düzeyi. Anlatım sırasında maç sesi ve müzik kendiliğinden kısılır (kapatılabilir).
+- Dışa aktarılan MP4'te bütün sesler karıştırılır.
+
+### Video Analiz · Google Drive
+- Analiz videoları Drive › TacTech › Video Analiz › takım klasörüne gönderilir. Parça parça yüklenir; internet koparsa kaldığı yerden devam eder. Kartta "Drive'a gönderiliyor %…" / "Drive ✓".
+- **Ayarlar (ana menü › Hesap ve Ayarlar):** "Analiz videolarını Drive'a gönder" (otomatik) ve "Ham maç videolarını da gönder" (maç videoları, sesler, ses kayıtları ve proje dosyası). Otomatik kapalıysa kartta sağ tık › Drive'a gönder.
+- İlk gönderimde Google bir kez daha izin ister. TacTech yalnızca kendi oluşturduğu dosyaları görür.
+- Analiz silinince Drive'daki kopyaları Drive çöp kutusuna taşınır (30 gün geri alınabilir).
+
+### Video Analiz · Sağ panel
+- Çizim araçları tek sıkı ızgarada (grup renkleri), "Bu anda" çizim listesi kendi içinde kayar; panel uzamaz.
+- Perspektif paneli: kamera durumu tek satır, nadir ayarlar "Gelişmiş" altında, "Bitti" hep altta.
+- Düzeltmeler: kamera hesaplanırken küçük sahadaki tıklamanın kaybolması; seçilen nokta yerine yakındaki başka noktanın yakalanması; 4 nokta tamamlanınca çevrenin yeniden hesaplanması; açılır balon açıkken Esc'in editörden çıkarması.
+
+## TacTech 0.7.6.6
+
 
 ### Video Analiz · Perspektif (kamera dönünce kayma)
 - **Yeni kamera hesabı:** Program artık bütün videoyu baştan sona takip etmez. 4 nokta işaretlediğiniz kareyi referans alır, her anı bu referans karelerle karşılaştırarak kamerayı bulur, sonra saha çizgilerine göre ince ayar yapar. Kayma birikmez.
