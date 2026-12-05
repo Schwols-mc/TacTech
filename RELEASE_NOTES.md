@@ -1,6 +1,12 @@
-## TacTech 0.7.6.8
+## TacTech 0.7.6.9
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz · Oyuncu etiketi
+- **İçi dolu / yarı saydam dolguda delik ve lekeler düzeltildi:** Oyuncunun ayağındaki gölge artık dolguyu delmiyor; oyuncunun kenarları yumuşak geçiyor, etrafında koyu kutu oluşmuyor; hareket ederken arkada iz kalmıyor. Dolgusuz halka aynen çalışır.
+
+## TacTech 0.7.6.8
+
 
 ### Taktik tahtası ve drill ekranı
 - **Metin aracı (T):** Sahaya tıkla, yaz, Enter. Shift+Enter yeni satır. Seç aracıyla taşınır, çift tıkla düzenlenir; sağ tık: yazı boyu (küçük/orta/büyük), zemin, renk, düzenle, sil. Drill'lere ve drill kartı önizlemesine de girer.
