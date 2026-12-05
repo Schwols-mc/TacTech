@@ -1,6 +1,18 @@
-## TacTech 0.7.6.7
+## TacTech 0.7.6.8
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Taktik tahtası ve drill ekranı
+- **Metin aracı (T):** Sahaya tıkla, yaz, Enter. Shift+Enter yeni satır. Seç aracıyla taşınır, çift tıkla düzenlenir; sağ tık: yazı boyu (küçük/orta/büyük), zemin, renk, düzenle, sil. Drill'lere ve drill kartı önizlemesine de girer.
+- **Yeni araç simgeleri:** Kalem, ok, kesik ok, cetvel, çember, dikdörtgen, silgi, geri al ve çizimleri sil yenilendi. Arka plan şeffaf; seçili araç yeşil.
+- **Klavye kısayolları (PC):** S Seç · P Kalem · A Ok · Q Kesik ok · D Cetvel · O Çember · R Dikdörtgen · E Silgi · T Metin · M Malzemeler · C Renk · B Bağlantı · Ctrl+Z Geri al · Shift+Delete Çizimleri sil · Esc açık menüyü kapatır / Seç'e döner.
+- Düzeltme: çizim menüsü açıkken Esc'e basınca ana menüye dönülüyordu.
+
+### Video Analiz
+- **Dışa aktarmada aralık yazma:** "Aralık" seçilince başlangıç ve bitiş süresi yazılır (39:35 · 0:39:35 · 2375). Süre ve tahmini boyut anında görünür; hatalı girişte uyarı.
+
+## TacTech 0.7.6.7
+
 
 ### Video Analiz · Ses
 - **Ses ekleme (A2):** Kaynaklar › "+ Ses ekle" ile müzik ya da ses dosyası (MP3, WAV, M4A, OGG, FLAC) bulunduğun saniyeye eklenir. Sürükle: taşı · uçlar: kısalt · sağ tık: ses düzeyi, yumuşak açılış/kapanış, sil.

@@ -27,6 +27,11 @@ body{background:var(--ui-bg);font-family:'Times New Roman',serif;color:var(--tex
 .tp-btn{width:40px;height:36px;background:var(--ui-bg);border:1.5px solid var(--ui-border);border-radius:7px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.15s;flex-shrink:0;color:var(--text);padding:0;}
 .tp-btn:hover{border-color:var(--accent);background:rgba(127,255,90,0.08);}
 .tp-btn.active{background:var(--accent);border-color:var(--accent);color:#0e1f10;}
+.tt-textedit{position:absolute;z-index:40;min-width:60px;padding:6px;margin:0;border:1.5px dashed #7fff5a;border-radius:6px;background:rgba(10,20,12,.75);font-family:'DM Sans',Arial,sans-serif;font-weight:700;line-height:1.25;resize:none;outline:none;overflow:hidden;white-space:pre;box-sizing:border-box}
+#left-panel .tp-btn:not(.team-btn){background:transparent;border-color:transparent;}
+#left-panel .tp-btn:not(.team-btn):hover{background:rgba(127,255,90,0.12);border-color:transparent;}
+#left-panel .tp-btn:not(.team-btn).active{background:var(--accent);border-color:var(--accent);color:#0e1f10;}
+#left-panel .tp-btn svg{display:block}
 .tp-btn.play-btn{background:var(--accent2);border-color:var(--accent2);color:#1a1200;}
 .tp-btn.stop-btn{background:#e84040;border-color:#e84040;color:#fff;}
 .tp-btn.team-btn{font-size:0.75rem;height:40px;border-width:2px;}
@@ -531,23 +536,24 @@ function tactechToast(msg){
   <div class="tools-panel left" id="left-panel">
     <button class="tp-btn team-btn" id="btn-home-team" onclick="openModal('home')" title="Ev Sahibi Takım" style="border-color:#e84040;color:#e84040;">🏠</button>
     <div class="tp-sep"></div>
-    <button class="tp-btn active" id="btn-select" onclick="setTool('select')" title="Seç (S)">☝️</button>
-    <button class="tp-btn" id="btn-draw" onclick="setTool('draw')" title="Kalem">✏️</button>
-    <button class="tp-btn" id="btn-arrow" onclick="setTool('arrow')" title="Ok">➡️</button>
-    <button class="tp-btn" id="btn-dash" onclick="setTool('dash')" title="Kesik Ok">⤳</button>
-    <button class="tp-btn" id="btn-ruler" onclick="setTool('ruler')" title="Cetvel (mesafe ölç)">📏</button>
-    <button class="tp-btn" id="btn-circle" onclick="setTool('circle')" title="Çember">⭕</button>
-    <button class="tp-btn" id="btn-rect" onclick="setTool('rect')" title="Dikdörtgen">▭</button>
-    <button class="tp-btn" id="btn-erase" onclick="setTool('erase')" title="Silgi">🧹</button>
+    <button class="tp-btn active" id="btn-select" onclick="setTool('select')" title="Seç (S)" aria-label="Seç">☝️</button>
+    <button class="tp-btn" id="btn-draw" onclick="setTool('draw')" title="Kalem (P)" aria-label="Kalem"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L15.5 5a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/><path d="M13.5 7l3.5 3.5"/></svg></button>
+    <button class="tp-btn" id="btn-arrow" onclick="setTool('arrow')" title="Ok (A)" aria-label="Ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></button>
+    <button class="tp-btn" id="btn-dash" onclick="setTool('dash')" title="Kesik ok (Q)" aria-label="Kesik ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h12" stroke-dasharray="3.2 2.6"/><path d="M13 6l6 6-6 6"/></svg></button>
+    <button class="tp-btn" id="btn-ruler" onclick="setTool('ruler')" title="Cetvel: mesafe ölç (D)" aria-label="Cetvel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.6"/><path d="M6.5 8v3M10.5 8v4.5M14.5 8v3M18.5 8v4.5"/></svg></button>
+    <button class="tp-btn" id="btn-circle" onclick="setTool('circle')" title="Çember (O)" aria-label="Çember"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></button>
+    <button class="tp-btn" id="btn-rect" onclick="setTool('rect')" title="Dikdörtgen (R)" aria-label="Dikdörtgen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg></button>
+    <button class="tp-btn" id="btn-erase" onclick="setTool('erase')" title="Silgi (E)" aria-label="Silgi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 14.9l8.8-8.8a2 2 0 0 1 2.8 0l2.7 2.7a2 2 0 0 1 0 2.8L12.5 19H9.7l-4.1-4.1z"/><path d="M9.6 10.9l5.5 5.5"/><path d="M12.5 19H20"/></svg></button>
+    <button class="tp-btn" id="btn-text" onclick="setTool('text')" title="Metin (T)" aria-label="Metin"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6V4.5h14V6"/><path d="M12 4.5v15"/><path d="M9 19.5h6"/></svg></button>
     <div class="tp-sep"></div>
- <button class="tp-btn" id="btn-equip" onclick="toggleEqPal(event)" title="Malzemeler" aria-label="Malzemeler"><span id="eq-btn-ic"></span></button>
-    <button class="tp-btn" id="btn-color" onclick="colorPopToggle(event)" title="Renk" aria-label="Çizim rengi"><span class="cp-cur" id="cp-cur"></span></button>
+ <button class="tp-btn" id="btn-equip" onclick="toggleEqPal(event)" title="Malzemeler (M)" aria-label="Malzemeler"><span id="eq-btn-ic"></span></button>
+    <button class="tp-btn" id="btn-color" onclick="colorPopToggle(event)" title="Renk (C)" aria-label="Çizim rengi"><span class="cp-cur" id="cp-cur"></span></button>
     <div class="tp-sep"></div>
-    <button class="tp-btn" id="btn-links" onclick="linkPanelToggle()" title="Bağlantı"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="17" x2="18" y2="7"/><circle cx="5" cy="18" r="3" fill="currentColor"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button>
+    <button class="tp-btn" id="btn-links" onclick="linkPanelToggle()" title="Bağlantı (B)" aria-label="Bağlantı"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="17" x2="18" y2="7"/><circle cx="5" cy="18" r="3" fill="currentColor"/><circle cx="19" cy="6" r="3" fill="currentColor"/></svg></button>
     <div class="tp-sep"></div>
-    <button class="tp-btn" onclick="undoPath()" title="Geri Al">↩️</button>
-    <button class="tp-btn" onclick="clearDrawings()" title="Çizimleri Sil">🗑️</button>
-    <button class="tp-btn" onclick="clearAll()" title="Tümünü Sil" style="color:#c05050;">⚠️</button>
+    <button class="tp-btn" onclick="undoPath()" title="Geri al (Ctrl+Z)" aria-label="Geri al"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+    <button class="tp-btn" onclick="clearDrawings()" title="Çizimleri sil: oyuncular kalır (Shift+Delete)" aria-label="Çizimleri sil (oyuncular kalır)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 16c2-3.5 4-3.5 6 0s4 3.5 6 0"/><path d="M15.5 3.5l5 5M20.5 3.5l-5 5" stroke="#ff8a7a"/></svg></button>
+    <button class="tp-btn" onclick="clearAll()" title="Her şeyi sil (oyuncular ve çizimler)" aria-label="Her şeyi sil (oyuncular ve çizimler)" style="color:#c05050;">⚠️</button>
   </div>
 
   <div class="bench-panel home" id="bench-home">
@@ -3684,11 +3690,11 @@ function confirmQEdit(){
 // ============================================================
 function setTool(t) {
   tool=t;
-  ['select','draw','line','arrow','dash','ruler','circle','rect','erase'].forEach(x=>{
+  ['select','draw','line','arrow','dash','ruler','circle','rect','erase','text'].forEach(x=>{
     const b=document.getElementById('btn-'+x);
     if(b) b.classList.toggle('active',x===t);
   });
-  document.getElementById('st-tool').textContent={select:'Seç',draw:'Kalem',line:'Çizgi',arrow:'Ok',dash:'Kesik Ok',ruler:'Cetvel',circle:'Çember',rect:'Dikdörtgen',erase:'Silgi'}[t]||t;
+  document.getElementById('st-tool').textContent={select:'Seç',draw:'Kalem',line:'Çizgi',arrow:'Ok',dash:'Kesik Ok',ruler:'Cetvel',circle:'Çember',rect:'Dikdörtgen',erase:'Silgi',text:'Metin'}[t]||t; if(t!=='text'&&window.textEditClose) textEditClose(true);
   const c=document.getElementById('draw-canvas');
   c.style.pointerEvents=t!=='select'?'all':'none';
   document.body.classList.toggle('drawing-tool',t!=='select');
@@ -3706,7 +3712,7 @@ function setupDrawCanvas() {
 }
 function gcp(e){const c=document.getElementById('draw-canvas'),r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*(c.width/r.width),y:(e.clientY-r.top)*(c.height/r.height)};}
 let _eraseLast=null;
-function onDS(e){if(tool==='select')return;isDrawing=true;const p=gcp(e);drawPath=[p];if(tool==='erase'){_eraseLast=p;eraseAt(p);}}
+function onDS(e){if(tool==='select')return;if(tool==='text'){const p=gcp(e);const i=textAt(p);setTimeout(()=>textEditOpen(i>=0?allPaths[i].from:p,i),0);return;}isDrawing=true;const p=gcp(e);drawPath=[p];if(tool==='erase'){_eraseLast=p;eraseAt(p);}}
 function onDM(e){
   if(!isDrawing)return;const p=gcp(e);
   if(tool==='draw'){drawPath.push(p);redrawCanvas();drawCurPath();}
@@ -3751,6 +3757,7 @@ function pathHit(p,pos,M){ M=M||14;
   const seg=(a,b)=>{ const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy); if(len<1) return Math.hypot(pos.x-a.x,pos.y-a.y); const t=Math.max(0,Math.min(1,((pos.x-a.x)*dx+(pos.y-a.y)*dy)/(len*len))); return Math.hypot(pos.x-(a.x+t*dx),pos.y-(a.y+t*dy)); };
   if(p.type==='free'){ for(let i=1;i<p.points.length;i++) if(seg(p.points[i-1],p.points[i])<M) return true; return false; }
   if(p.type==='circle'||p.type==='rect') return _shapeHit(p,pos);
+  if(p.type==='text') return textHit(p,pos,4);
   return seg(p.from,p.to)<M;
 }
 function pathAt(pos){ for(let i=allPaths.length-1;i>=0;i--) if(pathHit(allPaths[i],pos)) return i; return -1; }
@@ -3761,8 +3768,8 @@ function pathMenuShow(cx,cy,idx){
   const shape=p.type==='circle'||p.type==='rect';
   document.getElementById('pm-shape').style.display=shape?'':'none';
   document.getElementById('pm-heads').style.display=(p.type==='line'||p.type==='dash'||p.type==='arrow')?'':'none';
-  document.getElementById('pm-ruler').style.display=p.type==='ruler'?'':'none';
-  document.getElementById('pm-title').textContent={free:'Kalem çizimi',line:'Çizgi',arrow:'Ok',dash:'Kesik çizgi',ruler:'Cetvel',circle:'Çember',rect:'Dikdörtgen'}[p.type]||'Çizim';
+  document.getElementById('pm-ruler').style.display=p.type==='ruler'?'':'none'; document.getElementById('pm-text').style.display=p.type==='text'?'':'none'; document.getElementById('pm-size-row').style.display=p.type==='text'?'none':'';
+  document.getElementById('pm-title').textContent={free:'Kalem çizimi',line:'Çizgi',arrow:'Ok',dash:'Kesik çizgi',ruler:'Cetvel',circle:'Çember',rect:'Dikdörtgen',text:'Metin'}[p.type]||'Çizim';
   pathMenuSync();
   const m=document.getElementById('path-menu'); m.style.left=cx+'px'; m.style.top=cy+'px'; m.classList.add('show');
   const r=m.getBoundingClientRect();
@@ -3776,6 +3783,7 @@ function pathMenuSync(){
   buildPalette(cw,p.color,c=>pathMenuSet('color',c));
   if(p.type==='line'||p.type==='dash'||p.type==='arrow'){ const h=lineHeads(p); document.getElementById('pm-hs').classList.toggle('on',h.start); document.getElementById('pm-he').classList.toggle('on',h.end); }
   document.getElementById('pm-size').value=p.size||3; document.getElementById('pm-size-v').textContent=(p.size||3)+' px';
+  if(p.type==='text'){ [1,2,3].forEach(n=>document.getElementById('pm-fs'+n).classList.toggle('on',(p.fs||2)===n)); document.getElementById('pm-bg1').classList.toggle('on',p.bg!==false); document.getElementById('pm-bg0').classList.toggle('on',p.bg===false); }
   if(p.type==='ruler'){ const rl=p.la==null?1:p.la; document.getElementById('pm-rla').value=Math.round(rl*100); document.getElementById('pm-rla-v').textContent='%'+Math.round(rl*100); }
   if(p.type==='circle'||p.type==='rect'){
     document.getElementById('pm-nofill').classList.toggle('on',!p.fill); document.getElementById('pm-fill').classList.toggle('on',!!p.fill);
@@ -3808,7 +3816,7 @@ function setupPathMenu(){
   document.addEventListener('click',e=>{ if(!e.target.closest('#path-menu')) pathMenuHide(); });
 }
 window.addEventListener('load',setupPathMenu);
-function eraseAt(pos){allPaths=allPaths.filter(p=>{if(p.type==='circle'||p.type==='rect')return !_shapeHit(p,pos);if(p.type==='line'||p.type==='dash'||p.type==='ruler'){const dx=p.to.x-p.from.x,dy=p.to.y-p.from.y,len=Math.hypot(dx,dy);if(len<1)return true;const t=Math.max(0,Math.min(1,((pos.x-p.from.x)*dx+(pos.y-p.from.y)*dy)/(len*len)));return Math.hypot(pos.x-(p.from.x+t*dx),pos.y-(p.from.y+t*dy))>20;}if(p.type==='free')return!p.points.some(pt=>Math.hypot(pt.x-pos.x,pt.y-pos.y)<20);if(p.type==='arrow'){const dx=p.to.x-p.from.x,dy=p.to.y-p.from.y,len=Math.hypot(dx,dy);if(len<1)return true;const t=Math.max(0,Math.min(1,((pos.x-p.from.x)*dx+(pos.y-p.from.y)*dy)/(len*len)));return Math.hypot(pos.x-(p.from.x+t*dx),pos.y-(p.from.y+t*dy))>20;}return true;});redrawCanvas();eraseObjectsAt(pos);}
+function eraseAt(pos){allPaths=allPaths.filter(p=>{if(p.type==='text')return !textHit(p,pos,6);if(p.type==='circle'||p.type==='rect')return !_shapeHit(p,pos);if(p.type==='line'||p.type==='dash'||p.type==='ruler'){const dx=p.to.x-p.from.x,dy=p.to.y-p.from.y,len=Math.hypot(dx,dy);if(len<1)return true;const t=Math.max(0,Math.min(1,((pos.x-p.from.x)*dx+(pos.y-p.from.y)*dy)/(len*len)));return Math.hypot(pos.x-(p.from.x+t*dx),pos.y-(p.from.y+t*dy))>20;}if(p.type==='free')return!p.points.some(pt=>Math.hypot(pt.x-pos.x,pt.y-pos.y)<20);if(p.type==='arrow'){const dx=p.to.x-p.from.x,dy=p.to.y-p.from.y,len=Math.hypot(dx,dy);if(len<1)return true;const t=Math.max(0,Math.min(1,((pos.x-p.from.x)*dx+(pos.y-p.from.y)*dy)/(len*len)));return Math.hypot(pos.x-(p.from.x+t*dx),pos.y-(p.from.y+t*dy))>20;}return true;});redrawCanvas();eraseObjectsAt(pos);}
 // Obje silgisi: dokunulan malzeme ve top da silinir (oyuncular silinmez)
 function _eqHitAt(it,pos,M){ const [w,h]=eqPx(it), cx=it.x/100*pitchW, cy=it.y/100*pitchH, a=-(it.rot||0)*Math.PI/180;
   const dx=pos.x-cx, dy=pos.y-cy, lx=dx*Math.cos(a)-dy*Math.sin(a), ly=dx*Math.sin(a)+dy*Math.cos(a); return Math.abs(lx)<=w/2+M && Math.abs(ly)<=h/2+M; }
@@ -3821,7 +3829,7 @@ function eraseObjectsAt(pos){
   if(ball && Math.hypot(pos.x-ball.x/100*pitchW,pos.y-ball.y/100*pitchH)<16){ ball=null; changed=true; if(typeof animUpdateUI==='function') animUpdateUI(); }
   if(changed) renderPlayers();
 }
-function redrawCanvas(){const c=document.getElementById('draw-canvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.setLineDash([]);allPaths.forEach(p=>{ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash([]);if(p.type==='free'){if(p.points.length<2)return;ctx.beginPath();ctx.moveTo(p.points[0].x,p.points[0].y);p.points.forEach(pt=>ctx.lineTo(pt.x,pt.y));ctx.stroke();}else if(p.type==='arrow'||p.type==='line'||p.type==='dash'){drawLinePath(ctx,p);}else if(p.type==='ruler'){drawRulerPath(ctx,p);}else if(p.type==='circle'||p.type==='rect'){drawShape(ctx,p.type,p.from,p.to,p.color,p.size,p);}});}
+function redrawCanvas(){const c=document.getElementById('draw-canvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.setLineDash([]);allPaths.forEach(p=>{ctx.strokeStyle=p.color;ctx.lineWidth=p.size;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash([]);if(p.type==='free'){if(p.points.length<2)return;ctx.beginPath();ctx.moveTo(p.points[0].x,p.points[0].y);p.points.forEach(pt=>ctx.lineTo(pt.x,pt.y));ctx.stroke();}else if(p.type==='arrow'||p.type==='line'||p.type==='dash'){drawLinePath(ctx,p);}else if(p.type==='ruler'){drawRulerPath(ctx,p);}else if(p.type==='circle'||p.type==='rect'){drawShape(ctx,p.type,p.from,p.to,p.color,p.size,p);}else if(p.type==='text'&&!p._edit){drawTextPath(ctx,p,1);}});}
 function drawCurPath(){const c=document.getElementById('draw-canvas'),ctx=c.getContext('2d');if(drawPath.length<2)return;ctx.strokeStyle=drawColor;ctx.lineWidth=strokeSize;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(drawPath[0].x,drawPath[0].y);drawPath.forEach(pt=>ctx.lineTo(pt.x,pt.y));ctx.stroke();}
 // ---- Cetvel: iki nokta arası mesafe (metre), sahanın gerçek ölçüsüne göre ----
 // mode: full / empty → 105 × 68 m; half → 68 m genişlik, 55 m yükseklik (çizim ölçeği)
@@ -3882,6 +3890,74 @@ function drawLinePath(ctx,p){
 }
 function drawArrow(ctx,from,to,color,size){const dx=to.x-from.x,dy=to.y-from.y,len=Math.hypot(dx,dy);if(len<4)return;const angle=Math.atan2(dy,dx),hw=Math.min(16+size*2,len*0.5),hh=hw*0.55,base={x:to.x-hw*Math.cos(angle),y:to.y-hw*Math.sin(angle)};ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=size;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(base.x,base.y);ctx.stroke();ctx.beginPath();ctx.moveTo(to.x,to.y);ctx.lineTo(base.x-hh*Math.sin(angle),base.y+hh*Math.cos(angle));ctx.lineTo(base.x+hh*Math.sin(angle),base.y-hh*Math.cos(angle));ctx.closePath();ctx.fill();}
 function clearDrawings(){allPaths=[];redrawCanvas();}
+// ============================================================
+// METİN — sahaya yazı: {type:'text', from:{x,y}, text, color, fs:1|2|3, bg:true/false}
+// ============================================================
+const TEXT_FS=[15,21,28];
+let _tmCtx=null;
+function textMetrics(p,k){ k=k||1; const fs=TEXT_FS[(p.fs||2)-1]*k, lh=Math.round(fs*1.25), lines=String(p.text||'').split('\n'); if(!_tmCtx) _tmCtx=document.createElement('canvas').getContext('2d');
+  _tmCtx.font='700 '+fs+'px "DM Sans",Arial,sans-serif'; let w=0; lines.forEach(l=>{ w=Math.max(w,_tmCtx.measureText(l).width); }); return {fs,lh,lines,w,h:lh*lines.length,pad:Math.round(6*k)}; }
+function textHit(p,pos,M){ const m=textMetrics(p); M=M||0; return pos.x>=p.from.x-m.pad-M&&pos.x<=p.from.x+m.w+m.pad+M&&pos.y>=p.from.y-m.pad-M&&pos.y<=p.from.y+m.h+m.pad+M; }
+function textAt(pos){ for(let i=allPaths.length-1;i>=0;i--) if(allPaths[i].type==='text'&&textHit(allPaths[i],pos,4)) return i; return -1; }
+function drawTextPath(ctx,p,k){ if(!p.text) return; const m=textMetrics(p,k), x=p.from.x, y=p.from.y;
+  ctx.save(); ctx.setLineDash([]);
+  if(p.bg!==false){ ctx.fillStyle='rgba(10,20,12,.66)'; ctx.beginPath(); const bx=x-m.pad, by=y-m.pad, bw=m.w+2*m.pad, bh=m.h+2*m.pad, r=Math.round(6*(k||1)); if(ctx.roundRect) ctx.roundRect(bx,by,bw,bh,r); else ctx.rect(bx,by,bw,bh); ctx.fill(); }
+  ctx.font='700 '+m.fs+'px "DM Sans",Arial,sans-serif'; ctx.textBaseline='top'; ctx.textAlign='left'; ctx.fillStyle=p.color||'#fff';
+  if(p.bg===false){ ctx.shadowColor='rgba(0,0,0,.75)'; ctx.shadowBlur=3*(k||1); }
+  m.lines.forEach((l,i)=>ctx.fillText(l,x,y+i*m.lh+Math.round(m.fs*0.1))); ctx.restore(); }
+// yazı kutusu: Enter yerleştirir, Shift+Enter yeni satır, Esc vazgeçer
+let _te=null;
+function textEditOpen(pos,idx){ textEditClose(true); const c=document.getElementById('draw-canvas'), pc=document.getElementById('pitch-container'); if(!c||!pc) return;
+  const r=c.getBoundingClientRect(), pr=pc.getBoundingClientRect(), sc=r.width/Math.max(1,c.width), p=idx>=0?allPaths[idx]:null, fs=TEXT_FS[((p&&p.fs)||2)-1]*sc;
+  const ta=document.createElement('textarea'); ta.className='tt-textedit'; ta.rows=1; ta.value=p?p.text:''; ta.setAttribute('aria-label','Metin');
+  ta.style.cssText='left:'+(r.left-pr.left+pos.x*sc-6*sc)+'px;top:'+(r.top-pr.top+pos.y*sc-6*sc)+'px;font-size:'+fs+'px;color:'+((p&&p.color)||drawColor);
+  pc.appendChild(ta); if(p){ p._edit=true; redrawCanvas(); }
+  const fit=()=>{ ta.style.height='auto'; ta.style.height=ta.scrollHeight+'px'; ta.style.width='0px'; ta.style.width=Math.max(80*sc,Math.min(pr.width-20,ta.scrollWidth+16))+'px'; };
+  ta.addEventListener('input',fit); fit();
+  ta.addEventListener('keydown',e=>{ e.stopPropagation(); if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); textEditClose(true); } else if(e.key==='Escape'){ e.preventDefault(); textEditClose(false); } });
+  ta.addEventListener('blur',()=>setTimeout(()=>{ if(_te&&_te.ta===ta) textEditClose(true); },0));
+  ta.addEventListener('pointerdown',e=>e.stopPropagation());
+  _te={ta,idx,pos:{x:pos.x,y:pos.y}}; setTimeout(()=>{ try{ ta.focus(); }catch(e){} },0); }
+function textEditClose(save){ if(!_te) return; const t=_te; _te=null; const v=t.ta.value.replace(/\s+$/,''); t.ta.remove();
+  if(t.idx>=0){ const p=allPaths[t.idx]; if(p){ delete p._edit; if(save){ if(v) p.text=v; else allPaths.splice(t.idx,1); } } }
+  else if(save&&v) allPaths.push({type:'text',from:t.pos,text:v,color:drawColor,fs:2,bg:true});
+  redrawCanvas(); }
+window.textEditClose=textEditClose;
+function pathMenuEditText(){ const i=pmIdx, p=allPaths[i]; pathMenuHide(); if(p&&p.type==='text') textEditOpen(p.from,i); }
+// Seç aracında yazı sürüklenir; çift tıkla düzenlenir
+function setupTextDrag(){ const pc=document.getElementById('pitch-container'); if(!pc) return;
+  pc.addEventListener('pointerdown',e=>{ if(tool!=='select'||e.button>0||(typeof animPlaying!=='undefined'&&animPlaying)) return; if(e.target.closest('.player-token,.equip-token,.ball-token,.tt-textedit')) return; if(window.drcAssigning&&drcAssigning()) return;
+    const pos=gcp(e), i=textAt(pos); if(i<0) return; e.preventDefault(); e.stopPropagation(); const pid=e.pointerId; try{ pc.setPointerCapture(pid); }catch(_){}
+    const p=allPaths[i], o={x:p.from.x,y:p.from.y}; let moved=false;
+    const mv=ev=>{ if(ev.pointerId!==pid) return; ev.preventDefault(); const q=gcp(ev), c=document.getElementById('draw-canvas'); if(!moved&&Math.hypot(q.x-pos.x,q.y-pos.y)<3) return; moved=true; p.from={x:Math.max(0,Math.min(c.width-10,o.x+q.x-pos.x)),y:Math.max(0,Math.min(c.height-10,o.y+q.y-pos.y))}; redrawCanvas(); };
+    const up=ev=>{ if(ev.pointerId!==pid) return; pc.removeEventListener('pointermove',mv); pc.removeEventListener('pointerup',up); pc.removeEventListener('pointercancel',up); try{ pc.releasePointerCapture(pid); }catch(_){} if(moved) _swallowClickUntil=Date.now()+300; };
+    pc.addEventListener('pointermove',mv); pc.addEventListener('pointerup',up); pc.addEventListener('pointercancel',up); },true);
+  pc.addEventListener('dblclick',e=>{ if(tool!=='select'&&tool!=='text') return; const i=textAt(gcp(e)); if(i<0) return; e.preventDefault(); e.stopPropagation(); textEditOpen(allPaths[i].from,i); });
+}
+window.addEventListener('load',setupTextDrag);
+// ---- Klavye kısayolları (taktik tahtası ve drill ekranı, yalnızca PC) ----
+(function(){
+  const KEYS={s:'select',p:'draw',a:'arrow',q:'dash',d:'ruler',o:'circle',r:'rect',e:'erase',t:'text'};
+  document.addEventListener('keydown',e=>{
+    if(window.currentScreen!=='tahta'||e.defaultPrevented) return;
+    const tg=e.target, tn=tg&&tg.tagName; if(tn==='INPUT'||tn==='TEXTAREA'||tn==='SELECT'||(tg&&tg.isContentEditable)) return;
+    if(document.querySelector('.qedit-overlay.show,.modal-overlay.show,#drc-dlg.show,.kd-ov.show')) return;
+    if(typeof animPlaying!=='undefined'&&animPlaying) return;
+    const k=(e.key||'').toLocaleLowerCase('tr'), ctrl=e.ctrlKey||e.metaKey;
+    if(ctrl&&!e.shiftKey&&!e.altKey&&(k==='z')){ e.preventDefault(); undoPath(); return; }
+    if(ctrl||e.altKey) return;
+    if(e.key==='Delete'&&e.shiftKey){ e.preventDefault(); clearDrawings(); if(window.mmToast) mmToast('Çizimler silindi'); return; }
+    if(e.key==='Escape'){ const open=['path-menu','ctx-menu','color-pop','eq-pal','link-panel'].map(id=>document.getElementById(id)).filter(m=>m&&m.classList.contains('show'));
+      if(open.length){ e.preventDefault(); if(typeof pathMenuHide==='function') pathMenuHide(); open.forEach(m=>{ if(m.id==='link-panel') linkPanelClose(); else if(m.id==='color-pop') colorPopClose(); else m.classList.remove('show'); }); return; }
+      if(tool!=='select'){ e.preventDefault(); setTool('select'); return; } }
+    if(e.shiftKey) return;
+    const k2=k==='ı'?'i':k;
+    if(KEYS[k2]){ e.preventDefault(); setTool(KEYS[k2]); return; }
+    if(k2==='m'){ e.preventDefault(); toggleEqPal(); return; }
+    if(k2==='c'||k2==='ç'){ e.preventDefault(); colorPopToggle(); return; }
+    if(k2==='b'){ e.preventDefault(); linkPanelToggle(); return; }
+  },true);
+})();
 // ============================================================
 // BAĞLANTI — aynı hattaki oyuncuları birbirine bağlar
 // ============================================================
@@ -7860,6 +7936,7 @@ select.va-in{padding-right:8px}
 .va-recb{color:#ff8a7a!important}.va-recb.on{background:#5a1f18!important;border-color:#ff5a46!important;color:#fff!important;animation:va-recp 1.2s infinite}
 @keyframes va-recp{50%{box-shadow:0 0 0 3px rgba(255,90,70,.35)}}
 .va-asrc i{width:18px!important;height:18px!important;background:none!important;font-style:normal;text-align:center;font-size:13px;line-height:18px}
+.va-rgin{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin:8px 0 0;padding:10px;border-radius:9px;background:#141e15;border:1px solid #2a3d2b}.va-rgin label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#8fb592}.va-rgin .va-in{width:120px;height:36px;font-size:14px}.va-rgin span{padding-bottom:9px;color:#8fb592}.va-rgin small{width:100%;font-size:11.5px;color:#8fb592}.va-rgin small.bad{color:#ffb4a8}.va-rgin .va-in.bad{border-color:#ff8a7a}
 .va-apop{width:260px;font-family:'DM Sans',system-ui,sans-serif;padding:10px!important;display:flex;flex-direction:column;gap:8px}
 .va-apop h4{margin:0;font-size:12.5px;color:#e8f5e9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .va-arow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;font-size:11.5px;color:#c8e6c9}.va-arow b{color:#7fff5a;font-size:11.5px}.va-arow input{grid-column:1/-1;width:100%}
@@ -7924,6 +8001,8 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function nid(p){ return (p||'v')+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
   function toast(m){ if(window.mmToast) mmToast(m); }
   function pad(n){ return String(n).padStart(2,'0'); }
+  function tParse(v){ v=String(v||'').trim().replace(',','.'); if(!v) return null; var p=v.split(':'); if(p.length>3||p.some(function(x){ return x===''||isNaN(+x); })) return null; var t=0; p.forEach(function(x){ t=t*60+(+x); }); return t>=0?t:null; }
+  function tIn(t){ t=Math.max(0,t||0); var h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60, ss=(s<10?'0':'')+(Math.round(s*10)/10).toString(); return (h?h+':'+pad(m):String(m))+':'+ss; }
   function fmtT(t){ t=Math.max(0,t||0); var m=Math.floor(t/60), s=t-m*60; return pad(m)+':'+pad(Math.floor(s))+'.'+Math.floor((s%1)*10); }
   function fmtD(t){ t=Math.round(Math.max(0,t||0)); var h=Math.floor(t/3600), m=Math.floor(t%3600/60), s=t%60; return h?h+':'+pad(m)+':'+pad(s):pad(m)+':'+pad(s); }
   function fmtS(t){ return (Math.round(t*10)/10).toLocaleString('tr-TR')+' sn'; }
@@ -9398,12 +9477,14 @@ If you want to offset all timestamps of a track such that the first one is zero,
 
   // =================== DIŞA AKTARMA (MP4: H.264 + AAC) ===================
   function maxH(a){ return Math.max.apply(null,(a.sources||[]).map(function(s){ return s.h||0; }).concat([0])); }
-  function expDlg(rangeOnly){ if(!A) return; stopPlay(); var st0=sets(), lgT=teamsAll().find(function(t){ return t.id===A.teamId; }), lgOk=!!(lgT&&lgT.logo), LG={on:st0.lgOn!==false,pos:st0.lgPos||'tr',size:st0.lgSize||2,op:st0.lgOp!=null?st0.lgOp:0.85}; var st=st0, mh=maxH(A), q=(st.q===1080&&mh>=1080)?1080:720, scope=(rangeOnly&&V.rng)?'rng':'all', dl=!!st.dl;
+  function expDlg(rangeOnly){ if(!A) return; stopPlay(); var st0=sets(), lgT=teamsAll().find(function(t){ return t.id===A.teamId; }), lgOk=!!(lgT&&lgT.logo), LG={on:st0.lgOn!==false,pos:st0.lgPos||'tr',size:st0.lgSize||2,op:st0.lgOp!=null?st0.lgOp:0.85}; var st=st0, mh=maxH(A), q=(st.q===1080&&mh>=1080)?1080:720, scope=(rangeOnly&&V.rng)?'rng':'all', dl=!!st.dl, RG=V.rng?V.rng.slice():null, TOT=total(A);
     var mixed=A.sources.some(function(s){ return (s.h||0)<1000; })&&mh>=1080;
-    var draw=function(){ var dur=scope==='rng'&&V.rng?V.rng[1]-V.rng[0]:total(A), mb=Math.round(dur*((q===1080?8:5)+0.13)/8);
+    var mbOf=function(d){ return Math.round(d*((q===1080?8:5)+0.13)/8); };
+    var draw=function(){ var dur=scope==='rng'?(RG?RG[1]-RG[0]:0):TOT, mb=mbOf(dur);
       var h='<h3>Kaydet / dışa aktar</h3><div class="va-lb" style="margin:6px 0">Ne kaydedilsin</div><div class="va-opt">'+
         '<button type="button" class="va-optb'+(scope==='all'?' on':'')+'" data-sc="all">Düzenlenmiş videonun tamamı<small>'+fmtD(total(A))+'</small></button>'+
-        '<button type="button" class="va-optb'+(scope==='rng'?' on':'')+'" data-sc="rng"'+(V.rng?'':' disabled')+'>Yalnızca seçili aralık<small>'+(V.rng?fmtT(V.rng[0])+' – '+fmtT(V.rng[1]):'aralık seçilmedi (I – O)')+'</small></button></div>'+
+        '<button type="button" class="va-optb'+(scope==='rng'?' on':'')+'" data-sc="rng">Aralık<small>'+(RG?fmtT(RG[0])+' – '+fmtT(RG[1]):'başlangıç ve bitiş yaz')+'</small></button></div>'+
+        (scope==='rng'?'<div class="va-rgin"><label>Başlangıç<input class="va-in" id="va-r0" inputmode="decimal" placeholder="ör. 39:35" value="'+(RG?tIn(RG[0]):'')+'"></label><span>–</span><label>Bitiş<input class="va-in" id="va-r1" inputmode="decimal" placeholder="ör. 41:00" value="'+(RG?tIn(RG[1]):'')+'"></label><small id="va-rinfo"></small></div>':'')+
         '<div class="va-lb" style="margin:12px 0 6px">Kalite</div><div class="va-opt">'+
         '<button type="button" class="va-optb'+(q===720?' on':'')+'" data-q="720">720p<small>'+(q===720?'≈ '+mb+' MB':'')+'</small></button>'+
         '<button type="button" class="va-optb'+(q===1080?' on':'')+'" data-q="1080"'+(mh>=1080?'':' disabled')+'>1080p<small>'+(mh>=1080?(q===1080?'≈ '+mb+' MB':''):'kaynak videolar 720p')+'</small></button></div>'+
@@ -9418,9 +9499,18 @@ If you want to offset all timestamps of a track such that the first one is zero,
       box.querySelectorAll('[data-sc]').forEach(function(b){ b.onclick=function(){ keepLg(); scope=b.dataset.sc; dl=$('va-dl').checked; draw(); }; });
       box.querySelectorAll('[data-q]').forEach(function(b){ b.onclick=function(){ keepLg(); q=+b.dataset.q; dl=$('va-dl').checked; draw(); }; });
       $('va-x-c').onclick=kdDlgClose;
+      // aralık: iki süre yazılır (39:35 · 0:39:35 · 2375); geçerliyse zaman çizelgesinde de işaretlenir
+      var rchk=function(){ if(scope!=='rng'){ $('va-x-go').disabled=false; return; } var i0=$('va-r0'), i1=$('va-r1'), a=tParse(i0.value), b=tParse(i1.value), inf=$('va-rinfo'), ok0=a!=null&&a<TOT, ok1=b!=null&&b<=TOT+0.05, ok=ok0&&ok1&&b-a>=0.2;
+        i0.classList.toggle('bad',!!i0.value&&!ok0); i1.classList.toggle('bad',!!i1.value&&(!ok1||(ok0&&b-a<0.2)));
+        if(ok){ RG=[a,Math.min(b,TOT)]; V.rng=RG.slice(); inf.textContent='Süre '+fmtS(RG[1]-RG[0])+' · ≈ '+mbOf(RG[1]-RG[0])+' MB'; inf.className=''; }
+        else { inf.textContent=!i0.value||!i1.value?'Video uzunluğu '+fmtT(TOT):a!=null&&a>=TOT||b!=null&&b>TOT+0.05?'Video '+fmtT(TOT)+' uzunluğunda':'Bitiş, başlangıçtan sonra olmalı'; inf.className=(!i0.value||!i1.value)?'':'bad'; }
+        $('va-x-go').disabled=!ok; var sm=box.querySelector('[data-sc="rng"] small'); if(sm) sm.textContent=ok?fmtT(RG[0])+' – '+fmtT(RG[1]):'başlangıç ve bitiş yaz'; var qs=box.querySelector('[data-q="'+q+'"] small'); if(qs) qs.textContent=ok?'≈ '+mbOf(RG[1]-RG[0])+' MB':''; };
+      if(scope==='rng'){ ['va-r0','va-r1'].forEach(function(id){ var i=$(id); i.oninput=rchk; i.onkeydown=function(e){ e.stopPropagation(); if(e.key==='Enter'&&!$('va-x-go').disabled) $('va-x-go').click(); }; }); if(!RG) setTimeout(function(){ $('va-r0').focus(); },30); }
+      rchk();
       $('va-x-p').onclick=function(){ clearTimeout(saveT); recPut(VA_KEY,A,'va'); kdDlgClose(); toast('Proje kaydedildi'); };
       $('va-x-go').onclick=function(){ dl=$('va-dl').checked; keepLg(); setsPut({q:q,dl:dl,lgOn:LG.on,lgPos:LG.pos,lgSize:LG.size,lgOp:LG.op}); kdDlgClose(); clearTimeout(saveT); recPut(VA_KEY,A,'va');
-        var job={id:A.id,q:q,range:scope==='rng'&&V.rng?V.rng.slice():null,dl:dl,pc:0,name:A.name,logo:lgOk?{on:LG.on,pos:LG.pos,size:LG.size,op:LG.op}:null}; queue(job); leaveEdit(); }; };
+        if(scope==='rng'&&!RG) return; tlRender();
+        var job={id:A.id,q:q,range:scope==='rng'&&RG?RG.slice():null,dl:dl,pc:0,name:A.name,logo:lgOk?{on:LG.on,pos:LG.pos,size:LG.size,op:LG.op}:null}; queue(job); leaveEdit(); }; };
     draw(); }
   function queue(job){ V.jobs.push(job); var a=recGet(VA_KEY,job.id); if(a){ a.pending={at:Date.now(),q:job.q}; recPut(VA_KEY,a,'va'); } jobsRender(); pump(); }
   async function pump(){ if(V.active||!V.jobs.length) return; var job=V.jobs[0]; V.active=job; try{ N().busy(true); }catch(e){}
@@ -11365,7 +11455,7 @@ function tmLoadIntoModal(id,kind){
     if(fm==='full'){ ctx.strokeRect(1,1,w-2,h-2); ctx.beginPath(); ctx.moveTo(w/2,0); ctx.lineTo(w/2,h); ctx.stroke(); ctx.beginPath(); ctx.arc(w/2,h/2,w*9.15/105,0,7); ctx.stroke();
       ctx.strokeRect(1,h*13.84/68,w*16.5/105,h*40.32/68); ctx.strokeRect(w-1-w*16.5/105,h*13.84/68,w*16.5/105,h*40.32/68); }
     else if(fm==='half'){ var k=h/55, ox=(w-68*k)/2, oy=2.5*k; ctx.strokeRect(ox,oy,68*k,52.5*k); ctx.strokeRect(ox+13.84*k,oy,40.32*k,16.5*k); ctx.strokeRect(ox+24.84*k,oy,18.32*k,5.5*k); ctx.beginPath(); ctx.arc(ox+34*k,oy+52.5*k,9.15*k,Math.PI,0); ctx.stroke(); }
-    (f0.paths||[]).forEach(function(p){ ctx.save(); ctx.strokeStyle=p.color||'#fff'; ctx.lineWidth=2; ctx.setLineDash(p.type==='dash'?[6,4]:[]); ctx.beginPath();
+    (f0.paths||[]).forEach(function(p){ if(p.type==='text'&&p.from){ try{ drawTextPath(ctx,Object.assign({},p,{from:{x:p.from.x*w,y:p.from.y*h}}),Math.max(0.4,w/980)); }catch(e){} return; } ctx.save(); ctx.strokeStyle=p.color||'#fff'; ctx.lineWidth=2; ctx.setLineDash(p.type==='dash'?[6,4]:[]); ctx.beginPath();
       if(Array.isArray(p.points)&&p.points.length){ p.points.forEach(function(q,j){ j?ctx.lineTo(q.x*w,q.y*h):ctx.moveTo(q.x*w,q.y*h); }); ctx.stroke(); }
       else if(p.from&&p.to){ var a=p.from,b=p.to; if(p.type==='circle'){ ctx.beginPath(); ctx.ellipse((a.x+b.x)/2*w,(a.y+b.y)/2*h,Math.abs(b.x-a.x)/2*w,Math.abs(b.y-a.y)/2*h,0,0,7); ctx.stroke(); } else if(p.type==='rect'){ ctx.strokeRect(Math.min(a.x,b.x)*w,Math.min(a.y,b.y)*h,Math.abs(b.x-a.x)*w,Math.abs(b.y-a.y)*h); } else { ctx.moveTo(a.x*w,a.y*h); ctx.lineTo(b.x*w,b.y*h); ctx.stroke(); } }
       ctx.restore(); });
@@ -11651,7 +11741,7 @@ function tmLoadIntoModal(id,kind){
     (f0.paths||[]).forEach(function(p0){ var q=JSON.parse(JSON.stringify(p0)); var m=function(o){ if(o&&typeof o.x==='number'){ o.x*=w; o.y*=h; } }; m(q.from); m(q.to); if(Array.isArray(q.points)) q.points.forEach(m); q.size=(q.size||3)*K;
       ctx.save(); ctx.strokeStyle=q.color; ctx.lineWidth=q.size; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.setLineDash([]);
       try{ if(q.type==='free'&&q.points&&q.points.length>1){ ctx.beginPath(); ctx.moveTo(q.points[0].x,q.points[0].y); q.points.forEach(function(t){ ctx.lineTo(t.x,t.y); }); ctx.stroke(); }
-        else if(q.type==='arrow'||q.type==='line'||q.type==='dash') drawLinePath(ctx,q); else if(q.type==='ruler') drawRulerPath(ctx,q,fm,w,h,K*1.4); else if(q.type==='circle'||q.type==='rect') drawShape(ctx,q.type,q.from,q.to,q.color,q.size,q); }catch(e){}
+        else if(q.type==='arrow'||q.type==='line'||q.type==='dash') drawLinePath(ctx,q); else if(q.type==='ruler') drawRulerPath(ctx,q,fm,w,h,K*1.4); else if(q.type==='circle'||q.type==='rect') drawShape(ctx,q.type,q.from,q.to,q.color,q.size,q); else if(q.type==='text') drawTextPath(ctx,q,K); }catch(e){}
       ctx.restore(); });
     // malzemeler
     for(var j=0;j<(f0.equip||[]).length;j++){ var it=f0.equip[j], T=EQ_TYPES[it.type]; if(!T) continue; var kk=(w/1000)*(it.sc||1), ew=T.w*kk, eh=T.h*kk; var im=await img(T.svg(it.color||T.color,ew,eh,it));
@@ -11932,7 +12022,8 @@ function tmLoadIntoModal(id,kind){
 <div class="context-menu" id="path-menu" onclick="event.stopPropagation()">
   <div class="pm-sec"><b id="pm-title" style="color:var(--accent)">Çizim</b></div>
   <div class="pm-sec"><span class="pm-l">Renk</span><div class="eq-colors" id="pm-colors" style="padding:0"></div></div>
-  <div class="pm-sec"><span class="pm-l">Kalınlık <b id="pm-size-v"></b></span><input type="range" id="pm-size" min="1" max="12" step="1" oninput="pathMenuSet('size',+this.value)"></div>
+  <div class="pm-sec" id="pm-text"><span class="pm-l">Yazı boyu</span><div class="pm-row"><button type="button" id="pm-fs1" onclick="pathMenuSet('fs',1)">Küçük</button><button type="button" id="pm-fs2" onclick="pathMenuSet('fs',2)">Orta</button><button type="button" id="pm-fs3" onclick="pathMenuSet('fs',3)">Büyük</button></div><span class="pm-l" style="margin-top:6px">Zemin</span><div class="pm-row"><button type="button" id="pm-bg1" onclick="pathMenuSet('bg',true)">Koyu zemin</button><button type="button" id="pm-bg0" onclick="pathMenuSet('bg',false)">Zeminsiz</button></div><div class="pm-row" style="margin-top:6px"><button type="button" onclick="pathMenuEditText()">✎ Yazıyı düzenle</button></div></div>
+  <div class="pm-sec" id="pm-size-row"><span class="pm-l">Kalınlık <b id="pm-size-v"></b></span><input type="range" id="pm-size" min="1" max="12" step="1" oninput="pathMenuSet('size',+this.value)"></div>
   <div class="pm-sec" id="pm-heads"><span class="pm-l">Ok ucu</span><div class="pm-row"><button type="button" id="pm-hs" onclick="pathMenuHead('headStart')">◀ Başta</button><button type="button" id="pm-he" onclick="pathMenuHead('headEnd')">Sonda ▶</button></div></div>
   <div id="pm-shape">
     <div class="pm-sec"><span class="pm-l">İç kısım</span><div class="pm-row"><button type="button" id="pm-nofill" onclick="pathMenuSet('fill',false)">Boş</button><button type="button" id="pm-fill" onclick="pathMenuSet('fill',true)">Dolu</button></div></div>
