@@ -1,3 +1,11 @@
+## TacTech 0.7.7.2
+
+**Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz · Sahayı otomatik bul (PC)
+- **Düzeltme:** Windows 11'de tarama "Model süreci kapandı … Current ORT Version is: 1.17.1" hatasıyla duruyordu. Windows kendi klasöründeki eski model motorunu yüklüyordu; TacTech artık kendi motorunu kullanıyor.
+- Model yeniden indirilmez.
+
 ## TacTech 0.7.7.1
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
