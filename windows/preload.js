@@ -19,7 +19,10 @@ contextBridge.exposeInMainWorld('tactechNative', {
     show: (p) => ipcRenderer.invoke('va-show', p),
     download: (p) => ipcRenderer.invoke('va-download', p),
     remove: (p) => ipcRenderer.invoke('va-delete', p),
-    busy: (b) => ipcRenderer.invoke('va-busy', !!b)
+    busy: (b) => ipcRenderer.invoke('va-busy', !!b),
+    dataPut: (n, t) => ipcRenderer.invoke('va-data-put', n, t),
+    dataGet: (n) => ipcRenderer.invoke('va-data-get', n),
+    dataDel: (n) => ipcRenderer.invoke('va-data-del', n)
   },
   google: {
     platform: 'windows',

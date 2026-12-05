@@ -1,14 +1,21 @@
-## TacTech 0.7.6.4
+## TacTech 0.7.6.6
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
 
-### Perspektif – kamera dönünce bozulma büyük ölçüde giderildi
-- **Yayın kamerası modeli:** Takip artık kameranın yerinde durup yalnızca döndüğünü ve yakınlaştığını bilerek çalışır. Böylece hata birikmez ve uzak bölgelerde saha "sıkışmaz".
-- **Odak uzaklığı otomatik:** Program kameranın açısını videodan kendisi bulur; farklı anlarda işaretlenen noktalarla da ince ayar yapar.
-- **Saha görünmeme hatası:** Bazı kamera açılarında mavi saha çizgileri hiç çizilmiyordu; düzeltildi.
-- **Yeni noktalar:** Orta yuvarlağın orta çizgiyle kesiştiği iki nokta eklendi (orta sahada işaretlemek kolaylaştı).
-- **İpucu:** Kamera başka bölgeye dönünce oradaki 2–3 noktayı da işaretleyin; panel bunu hatırlatır.
+### Video Analiz · Perspektif (kamera dönünce kayma)
+- **Yeni kamera hesabı:** Program artık bütün videoyu baştan sona takip etmez. 4 nokta işaretlediğiniz kareyi referans alır, her anı bu referans karelerle karşılaştırarak kamerayı bulur, sonra saha çizgilerine göre ince ayar yapar. Kayma birikmez.
+- **Kendiliğinden çoğalan referanslar:** Saha çizgileriyle doğrulanan yeni bakış açıları otomatik referans olur. Kamera daha önce görmediği bir bölgeye dönerse (ör. öbür ceza sahası) orada 4 nokta işaretlemeniz yeterli.
+- **Beklemek yok:** Hesap bulunduğunuz anın çevresinde (10 sn geri, 40 sn ileri) ve çizim eklediğiniz yerlerde arka planda yapılır. Dışa aktarmadan önce çizimlerin olduğu yerler tamamlanır.
+- **Panel:** "Bu an hazır" / "Kamera takibi yok" uyarısı, ilerleme, Durdur, "Bu çevreyi hesapla", "Tüm bölümü hesapla".
+- **Aynı çizgideki noktalar:** Noktaların çoğu aynı çizgideyse (ör. hepsi orta çizgide) perspektif bozuk çıkıyordu. Artık panel uyarır ve başka bir çizgiden nokta ister.
+- **Kaynak önizlemesi hatası düzeltildi:** Kaynaklar sekmesinde videoyu ilerletip işaretlenen noktalar hep aynı anahtar kareye yazılıyordu ("Anahtar kareler · 1"). Artık zaman çizelgesindeki aynı ana geçilir; o an zaman çizelgesinde yoksa uyarı verilir.
+- Kamera verisi ayrı dosyada tutulur (uzun maçlarda kayıt alanı dolmaz). Eski projeler açılır; eski takip verisi olduğu gibi çalışır.
 
-Gerçek maç kesitinde (Fenerbahçe – Athletic, 22 sn'lik kamera dönüşü) işaretli noktalarda ortalama sapma 15 pikselden 5 piksele indi.
+## TacTech 0.7.6.5 (yüklenmedi, bu sürüme dahil)
 
-**Bilinen sınır:** Hiç nokta işaretlenmemiş, çok uzak bölgelerde (ör. sahanın öbür ucu) sapma hâlâ olabilir; oraya kamera dönünce bir iki nokta eklemek yeterli. Sahne değişiminden (tekrar, yakın çekim) sonra o sahne için yeniden nokta gerekir.
+
+### Video Analiz
+- **Proje listesinde sağ tık:** Aç, Bilgileri düzenle (ad, takımlar, skor, tarih, not, klasör), Klasöre taşı, Çoğalt, Sil. Silmek için artık dışa aktarma ekranına girmek gerekmez. Tablette karta uzun basın ya da köşedeki ⋯ düğmesine dokunun.
+- **Kesme/Çizim düğmeleri kaldırıldı:** Tek düzenleme ekranı; kesme araçları solda, çizim araçları sağda, ikisi aynı anda kullanılır.
+- **Kısayol:** A = Pas oku, Shift+A = İleriyi seç.
+- **Çizim ayarları sağ tıkla:** Çizim eklenince ya da seçilince ayarlar sağ panelde açılmaz. Videoda çizime, zaman çizelgesinde çizim çubuğuna ya da dondurma bloğuna sağ tıklayın. Sağ panelde seçili çizimin adı ve "Ayarlar" düğmesi görünür.

@@ -236,6 +236,12 @@ ipcMain.handle('va-download', async (e, p) => {
 // Sil: yalnızca TacTech'in dışa aktardığı dosyalar (asıl maç videosu asla silinmez)
 ipcMain.handle('va-delete', async (e, p) => { if (!vaInLib(p) || path.extname(p).toLowerCase() !== '.mp4') return false; try { await fs.promises.unlink(p); return true; } catch (x) { return false; } });
 ipcMain.handle('va-busy', (e, b) => { vaBusy = !!b; return true; });
+// Video Analiz büyük veri (kamera bilgisi): projenin içine değil, uygulama klasöründe ayrı dosyaya
+const vaDataDir = () => path.join(app.getPath('userData'), 'va-data');
+const vaDataName = (n) => (typeof n === 'string' && /^[\w.-]{1,120}$/.test(n)) ? path.join(vaDataDir(), n + '.json') : null;
+ipcMain.handle('va-data-put', async (e, n, text) => { const f = vaDataName(n); if (!f || typeof text !== 'string' || text.length > 200e6) return false; try { await fs.promises.mkdir(vaDataDir(), { recursive: true }); const tmp = f + '.tmp'; await fs.promises.writeFile(tmp, text, 'utf8'); await fs.promises.rename(tmp, f); return true; } catch (err) { return false; } });
+ipcMain.handle('va-data-get', async (e, n) => { const f = vaDataName(n); if (!f) return null; try { return await fs.promises.readFile(f, 'utf8'); } catch (err) { return null; } });
+ipcMain.handle('va-data-del', async (e, n) => { const f = vaDataName(n); if (!f) return false; try { await fs.promises.unlink(f); return true; } catch (err) { return false; } });
 
 function createWindow() {
   const win = new BrowserWindow({
