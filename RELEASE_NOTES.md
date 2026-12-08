@@ -1,3 +1,11 @@
+## TacTech 0.7.7.3
+
+**Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz · Sahayı otomatik bul (PC)
+- **Düzeltme:** Windows 11'de tarama "Current ORT Version is: 1.17.1" hatasıyla durmaya devam ediyordu. Windows, `onnxruntime.dll` adını gördüğünde kendi klasöründeki eski kopyayı veriyordu. TacTech'in model motoru artık kendine özgü bir adla (`ttonnxrt131.dll`) yükleniyor; sistemdeki dosyayla karışmıyor.
+- Model yeniden indirilmez.
+
 ## TacTech 0.7.7.2
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.

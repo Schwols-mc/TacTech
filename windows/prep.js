@@ -1,6 +1,7 @@
 // Uygulama dosyalarını app/ klasörüne kopyalar (Windows ve Linux'ta aynı çalışır)
 const fs = require('fs'), path = require('path');
 const app = path.join(__dirname, 'app'), root = path.join(__dirname, '..');
+require('./ortfix')();   // Windows 11: sistemdeki eski onnxruntime.dll ile karışmasın
 fs.rmSync(app, { recursive: true, force: true }); fs.mkdirSync(path.join(app, 'mp'), { recursive: true });
 ['index.html', 'sw.js', 'manifest.json'].forEach(f => fs.copyFileSync(path.join(root, f), path.join(app, f)));
 fs.cpSync(path.join(root, 'icons'), path.join(app, 'icons'), { recursive: true });
