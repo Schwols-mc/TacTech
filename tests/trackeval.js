@@ -1,0 +1,33 @@
+// Kamera takibi ölçümü: bir video kesitinde "Sahayı otomatik bul" + bütün bölümün kamera hesabı, sonra verilen anlarda kamera (saha→görüntü)
+// Kullanım: node trackeval.js <video> <çıktı.json> [anlar.json]   (ortam: EL=electron yolu, KP_MODEL=model dosyası)
+const {_electron}=require('playwright'); const fs=require('fs'), cp=require('child_process'), path=require('path');
+const VID=process.argv[2], OUT=process.argv[3], TIMES=process.argv[4]?JSON.parse(fs.readFileSync(process.argv[4],'utf8')):null;
+const ROOT=path.join(__dirname,'..'), APP='/tmp/tt_app_eval', HOME='/tmp/tt_app_eval_h', EL=process.env.EL||'/tmp/el/node_modules/electron/dist/electron', MODEL=process.env.KP_MODEL||'/home/claude/models/tt_saha_kp_v1.onnx';
+(async()=>{
+  cp.execSync(`rm -rf ${APP} ${HOME} && mkdir -p ${APP} "${HOME}/.config/TacTech/models" && cd ${ROOT}/windows && cp main.js kpworker.js preload.js package.json ${APP}/ && ln -s ${ROOT}/windows/node_modules ${APP}/node_modules && ln -s ${MODEL} "${HOME}/.config/TacTech/models/tt_saha_kp_v1.onnx" && node prep.js >/dev/null && mv app ${APP}/app`);
+  if(process.env.TT_HTML) fs.copyFileSync(process.env.TT_HTML, APP+'/app/index.html');
+  const app=await _electron.launch({executablePath:EL,args:['--no-sandbox','--disable-gpu','--autoplay-policy=no-user-gesture-required',APP],env:Object.assign({},process.env,{HOME})});
+  const errs=[]; const p=await app.firstWindow(); p.on('pageerror',e=>{ errs.push(e.message); }); await p.waitForTimeout(3000);
+  const DUR=+cp.execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${VID}"`).toString();
+  await p.evaluate(async(a)=>{ document.querySelectorAll('#splash,.splash,#tt-login').forEach(e=>e.remove());
+    teamsSave([{id:'t1',name:'Test',players:[],updatedAt:1}],'own'); teamSetActive('t1'); const i=await window.tactechNative.va.allow(a.VID);
+    const r=recPut('tactech_video_analyses_v1',{teamId:'t1',folderId:'',name:'Takip ölçümü',match:{},sources:[{id:'s1',path:a.VID,name:'k.mp4',dur:i.dur,w:i.w,h:i.h,size:i.size,color:0}],segs:[{id:'g1',k:'v',src:'s1',a:0,b:a.DUR,sp:1,tr:{t:'cut',d:.5},cal:{v:2,fl:105,fwid:68,kf:[]}}],exports:[]},'va');
+    openScreen('video'); await __va.edit(r.id); __va.V.calEdit=true; __va.refresh(); },{VID,DUR});
+  await p.waitForTimeout(800);
+  if(process.env.TT_TRK) await p.evaluate((c)=>{ if(__va.TRK) Object.assign(__va.TRK,c); },JSON.parse(process.env.TT_TRK));
+  const t0=Date.now(); await p.evaluate(()=>{ __va.autoFind(__va.A.segs[0]); });
+  await p.waitForTimeout(500); for(let i=0;i<3600;i++){ await p.waitForTimeout(1000); if(await p.evaluate(()=>!__va.V.autoJob)) break; }
+  const tAuto=(Date.now()-t0)/1000;
+  // otomatik bulmanın tetiklediği hesap bitsin, sonra bütün bölüm
+  for(let i=0;i<3600;i++){ await p.waitForTimeout(1000); if(await p.evaluate(()=>!__va.V.camJob&&!__va.CAMQ.length)) break; }
+  if(process.env.TT_FULLCAM) await p.evaluate(()=>{ const s=__va.A.segs[0]; __va.camInval?__va.camInval(s,(s.a+s.b)/2,(s.b-s.a)/2+1):null; });
+  const t1=Date.now(); await p.evaluate(()=>__va.camWhole(__va.A.segs[0]));
+  for(let i=0;i<3600;i++){ await p.waitForTimeout(1000); if(await p.evaluate(()=>!__va.V.camJob&&!__va.CAMQ.length)) break; }
+  const tCam=(Date.now()-t1)/1000;
+  const res=await p.evaluate((T)=>{ const s=__va.A.segs[0], cal=s.cal, out={}; const ts=T||(()=>{ const a=[]; for(let t=0.25;t<s.b;t+=0.5) a.push(+t.toFixed(3)); return a; })();
+    ts.forEach(t=>{ const F=__va.camAt(s,+t); out[(+t).toFixed(3)]=F?Array.from(F):null; });
+    return {F:out, last:__va.V.autoLast, kf:cal.kf.filter(k=>k.auto).map(k=>k.s), stats:__va.TRKS?Object.assign({},__va.TRKS):null}; },TIMES);
+  res.tAuto=tAuto; res.tCam=tCam; res.errors=errs;
+  fs.writeFileSync(OUT,JSON.stringify(res)); console.log('bitti', path.basename(VID), 'otomatik', tAuto.toFixed(0)+'sn', 'kamera', tCam.toFixed(0)+'sn', 'model kareleri', res.kf.length, 'hatalar', errs.length);
+  await app.close();
+})().catch(e=>{ console.log('TEST HATASI',e); process.exit(1); });

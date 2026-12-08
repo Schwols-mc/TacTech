@@ -1,3 +1,14 @@
+## TacTech 0.7.7.4
+
+**Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz · Kamera takibi (PC)
+- **Kayma düzeltmesi:** Kamera dönerken ya da yakınlaşıp uzaklaşırken saha çizimleri artık kaymıyor. Takip her karede saha çizgilerine yeniden oturtuluyor. Çizgiler iyi oturmadığında ya da görüntü kesildiğinde saha tanıma modeli kendiliğinden yeniden çağrılıyor. Hiçbir ayar gerekmiyor.
+- Kamerası sürekli hareket eden 7 dakikalık yayın ve taktik kamera görüntüsünde ölçülen hata yarıya indi (ortanca 0,38 m → 0,19 m). 1 metreden fazla sapan kare oranı %10'dan %1'e düştü. Takip edilen süre %93'ten %97'ye çıktı.
+- **Daha az işlemci:** "Bul" artık 24 saniyede bir kareye bakıyor (önceden 8 saniyede bir); aradaki kareleri takip dolduruyor. Aynı videonun hesabı önceki sürüme göre yaklaşık %18 daha kısa sürüyor.
+- Saha tanıma modeli işlemci çekirdeklerinin yarısını kullanıyor; hesap sürerken bilgisayar rahat kullanılabiliyor.
+- Model yeniden indirilmez.
+
 ## TacTech 0.7.7.3
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.

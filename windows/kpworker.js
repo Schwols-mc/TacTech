@@ -10,7 +10,8 @@ async function session(file, cpuOnly) {
   if (!ort) ort = require('onnxruntime-node');
   // dosya yolu yerine bayt olarak verilir: Windows'ta Türkçe karakterli kullanıcı klasörü yolları (ç, ş, ğ…) model açılışını bozabiliyor
   if (!modelBuf || sessFile !== file) { const b = fs.readFileSync(file); modelBuf = new Uint8Array(b.buffer, b.byteOffset, b.length); }
-  const th = Math.max(1, Math.min(8, os.cpus().length - 1));
+  // bilgisayarı yormamak için çekirdeklerin yarısı (tarama arka planda sürerken uygulama ve diğer programlar akıcı kalsın)
+  const th = Math.max(1, Math.min(8, Math.floor(os.cpus().length / 2)));
   const gpuOk = (process.platform === 'win32' || FAKE) && !cpuOnly;
   const tries = gpuOk ? ['dml', 'cpu'] : ['cpu'];
   let last = null;
