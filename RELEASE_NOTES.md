@@ -1,3 +1,22 @@
+## TacTech 0.7.7.5
+
+**Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz · Kamera takibi (PC)
+- **Amatör maç çekimleri:** Alçak tek kameralı, sık yakınlaşan çekimlerde (suni çim, tel çit, yazı bindirmesi) takip artık çalışıyor. Bir PGL maçının 6 dakikasında takip edilen süre %0'dan %30'a çıktı; "Bul"un sahayı tanıdığı kare 2'den 13'e çıktı.
+- **Düzeltme:** Alçak kamerada kamera hesabı hata verip yarıda kalıyordu; video "Takip yok"a düşüp yeniden hesaplanıyordu.
+- **"Bul" yeniden 8 saniyede bir:** 0.7.7.4'teki 24 saniye, takibin henüz hesaplanmadığı anlarda perspektifi bozuyordu. Bu yüzden hesap 0.7.7.4'e göre biraz daha uzun sürer.
+- **Oynatırken önden hesaplama:** Video izlenirken kamera, oynatma noktasının önünden hesaplanıyor; izlerken "Takip yok"a düşmüyor.
+- Kamera yakınlaşıp uzaklaştığında takip kopmadan devam ediyor.
+- Yayın görüntüsünde ekranda 1 metreden fazla sapan kare oranı %2'den %0'a indi.
+- Model yeniden indirilmez.
+
+### Video Analiz · Çizim araçları
+- **Ofsayt hattı** aracı kaldırıldı. Eski analizlerdeki ofsayt hatları görünmeye devam eder ve silinebilir.
+
+### Taktik tahtası
+- **Düzeltme:** "Kale değiştir"den sonra takım yeniden sahaya yerleştirilince sağ ve sol kanat ters düşüyordu. Örneğin misafir takımın sağ beki altta olması gerekirken üstte kalıyordu; ev sahibinde de tersi oluyordu. Takımlar artık hücum ettikleri kaleye göre yerleşiyor. Aynı mevkideki solak ve sağ ayaklı oyuncuların sırası da buna uyuyor.
+
 ## TacTech 0.7.7.4
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.

@@ -6,6 +6,8 @@ const ROOT=path.join(__dirname,'..'), APP='/tmp/tt_app_eval', HOME='/tmp/tt_app_
 (async()=>{
   cp.execSync(`rm -rf ${APP} ${HOME} && mkdir -p ${APP} "${HOME}/.config/TacTech/models" && cd ${ROOT}/windows && cp main.js kpworker.js preload.js package.json ${APP}/ && ln -s ${ROOT}/windows/node_modules ${APP}/node_modules && ln -s ${MODEL} "${HOME}/.config/TacTech/models/tt_saha_kp_v1.onnx" && node prep.js >/dev/null && mv app ${APP}/app`);
   if(process.env.TT_HTML) fs.copyFileSync(process.env.TT_HTML, APP+'/app/index.html');
+  // eğitilmiş (boyutu farklı) model denemesi: kopyadaki boyut denetimini o dosyaya uydur
+  { const sz=fs.statSync(MODEL).size, mj=APP+'/main.js', t=fs.readFileSync(mj,'utf8'); if(!/size: \d+/.test(t)) throw new Error('main.js model boyutu bulunamadı'); fs.writeFileSync(mj,t.replace(/(const KP = \{[^}]*size: )\d+/,'$1'+sz)); }
   const app=await _electron.launch({executablePath:EL,args:['--no-sandbox','--disable-gpu','--autoplay-policy=no-user-gesture-required',APP],env:Object.assign({},process.env,{HOME})});
   const errs=[]; const p=await app.firstWindow(); p.on('pageerror',e=>{ errs.push(e.message); }); await p.waitForTimeout(3000);
   const DUR=+cp.execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${VID}"`).toString();
@@ -26,7 +28,12 @@ const ROOT=path.join(__dirname,'..'), APP='/tmp/tt_app_eval', HOME='/tmp/tt_app_
   const tCam=(Date.now()-t1)/1000;
   const res=await p.evaluate((T)=>{ const s=__va.A.segs[0], cal=s.cal, out={}; const ts=T||(()=>{ const a=[]; for(let t=0.25;t<s.b;t+=0.5) a.push(+t.toFixed(3)); return a; })();
     ts.forEach(t=>{ const F=__va.camAt(s,+t); out[(+t).toFixed(3)]=F?Array.from(F):null; });
-    return {F:out, last:__va.V.autoLast, kf:cal.kf.filter(k=>k.auto).map(k=>k.s), stats:__va.TRKS?Object.assign({},__va.TRKS):null}; },TIMES);
+    // ekranda görünen perspektif (takip yoksa anahtar kareler arası tahmin dahil) ve yalnız anahtar karelerle (takip hiç hesaplanmamışken) görünen
+    const scr={}, kfo={}, cam=__va.CAMS[__va.camKey(s)]; ts.forEach(t=>{ const c=__va.calAt(s,+t); scr[(+t).toFixed(3)]=c?Array.from(c.F2I):null; });
+    if(cam){ const keep={t:cam.t,r:cam.r,h:cam.h}; cam.t=[]; cam.r=[]; cam.h=[]; try{ ts.forEach(t=>{ const c=__va.calAt(s,+t); kfo[(+t).toFixed(3)]=c?Array.from(c.F2I):null; }); } finally{ Object.assign(cam,keep); } }
+    // örnekler arası daha uzun boşlukta ara değer (karşılaştırma için)
+    const F15={}, C15={}, g0=__va.TRK.gap; __va.TRK.gap=1.5; try{ ts.forEach(t=>{ const F=__va.camAt(s,+t), c=__va.calAt(s,+t); F15[(+t).toFixed(3)]=F?Array.from(F):null; C15[(+t).toFixed(3)]=c?Array.from(c.F2I):null; }); } finally{ __va.TRK.gap=g0; }
+    return {F:out, C:scr, K:kfo, F15:F15, C15:C15, last:__va.V.autoLast, kf:cal.kf.filter(k=>k.auto).map(k=>k.s), stats:__va.TRKS?Object.assign({},__va.TRKS):null}; },TIMES);
   res.tAuto=tAuto; res.tCam=tCam; res.errors=errs;
   fs.writeFileSync(OUT,JSON.stringify(res)); console.log('bitti', path.basename(VID), 'otomatik', tAuto.toFixed(0)+'sn', 'kamera', tCam.toFixed(0)+'sn', 'model kareleri', res.kf.length, 'hatalar', errs.length);
   await app.close();
