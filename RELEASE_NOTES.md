@@ -1,3 +1,12 @@
+## TacTech 0.7.7.7
+
+**Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Telefon
+- **Düzeltme:** Taktik tahtasında takım kurulum penceresi telefonda aşağı kaydırılamıyordu; alttaki oyuncu listesine ulaşılamıyordu. Artık tablette olduğu gibi kayıyor.
+- Kayıtlı kadro ve animasyon yükleme listesi de telefonda kaydırılabiliyor.
+- Tablet ve bilgisayar görünümü değişmedi.
+
 ## TacTech 0.7.7.6
 
 **Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.

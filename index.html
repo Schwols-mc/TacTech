@@ -12551,8 +12551,10 @@ html.tt-phone #as-panel:not(.ph-closed){position:absolute;right:0;top:0;bottom:0
 html.tt-phone #as-panel>.ph-tg{margin:6px 6px 0;width:auto}
 /* Açılır pencereler: tabletteki %30 büyütme telefonda yok, ekrana sığar */
 html.tt-phone .team-modal,html.tt-phone .pick-panel,html.tt-phone .load-panel,html.tt-phone .qedit-box{zoom:1}
-html.tt-phone .team-modal{max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
-html.tt-phone .pick-panel,html.tt-phone .load-panel{max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
+html.tt-phone .team-modal{max-width:calc(100vw - 16px)} /* yükseklik sınırı yok: tablette olduğu gibi arka katman kayar */
+html.tt-phone .pick-panel{max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
+html.tt-phone .load-panel{max-width:calc(100vw - 16px)}
+html.tt-phone .load-panel-body{max-height:calc(100vh - 150px)}
 html.tt-phone .qedit-box{max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow-y:auto}
 html.tt-phone .eq-pal{width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 16px);overflow-y:auto}
 html.tt-phone .context-menu{max-height:calc(100vh - 16px);overflow-y:auto}
