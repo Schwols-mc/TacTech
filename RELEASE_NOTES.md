@@ -1,3 +1,15 @@
+## TacTech 0.7.7.6
+
+**Kurulum:** Tablette ve telefonda `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Telefon desteği (Android)
+- Aynı uygulama artık telefona da uyuyor. Telefon yatay tutulur; tablettekiyle aynı işlevler, küçük ekrana göre düzenlenmiş olarak gelir.
+- **Ana menü:** Telefonda büyük düğmeler. Takım modunda üstte tek satırda sıradaki maç ve bu haftanın antrenman sayısı.
+- **Yan paneller açılır-kapanır:** Taktik tahtasında araçlar ve yedekler; Antrenman'da antrenman listesi ve drill ekleme; Driller'de klasörler; Maç Günü'nde yedekler, kadro dışı ve fikstür; Fiziksel Testler'de test listesi ve tuş takımı; Video Analiz'de klasörler. Kapalı panel kenarda ince bir şerit olarak durur, dokununca açılır. Hangi panelin açık olduğu telefonda hatırlanır.
+- Taktik tahtasındaki araçlar telefonda kaydırmadan sığar. Drill oluştururken bilgi paneli sahanın üstünde açılır.
+- Takım kurulumu, Kayıtlı Takımlar, ayarlar ve diğer pencereler telefon ekranına sığar. Kadro tablosu yana kaydırılır.
+- Tablet ve bilgisayar görünümü değişmedi.
+
 ## TacTech 0.7.7.5
 
 **Kurulum:** Tablette `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.

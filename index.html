@@ -492,6 +492,17 @@ function tactechToast(msg){
 </script>
 </head>
 <body>
+<script>
+/* TELEFON DÜZENİ: dokunmatik ve ekranın kısa kenarı 500 px'ten küçükse <html class="tt-phone">. Tablet ve PC'de hiçbir şey değişmez.
+   Pencere değil ekran ölçüsüne bakılır: tablette klavye açılıp görünür alan küçülse de tablet düzeni kalır. */
+(function(){
+  var R=document.documentElement;
+  function phone(){ try{ var s=Math.min(screen.width||0,screen.height||0)||Math.min(innerWidth,innerHeight); return !!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)&&s>0&&s<=500; }catch(e){ return false; } }
+  function chk(){ var on=phone(); if(R.classList.contains('tt-phone')===on) return; R.classList.toggle('tt-phone',on); try{ document.dispatchEvent(new Event('ttlayout')); }catch(e){} }
+  window.ttIsPhone=function(){ return R.classList.contains('tt-phone'); };
+  chk(); window.addEventListener('resize',chk); window.addEventListener('orientationchange',function(){ setTimeout(chk,200); });
+})();
+</script>
 <!-- ACILIS ANIMASYONU -->
 <style>
 #tt-splash{position:fixed;inset:0;z-index:100000;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:opacity .35s ease}
@@ -6460,7 +6471,7 @@ textarea.ft-in{padding:10px 12px;min-height:80px;resize:vertical}
       E.appendChild(btn('kd-btn kd-pri','+ İlk testini oluştur',function(){ ftGo({v:'test'}); }));
       var st=el('div','ft-steps'); st.innerHTML='<div><b>1</b>Testi oluştur</div><div><b>2</b>Test oturumu aç, oyuncuları seç</div><div><b>3</b>Sonuçları gir, gelişimi izle</div>'; E.appendChild(st);
       B.appendChild(E); return; }
-    var L=el('div','ft-pn'); L.style.width='360px'; L.style.flex='none';
+    var L=el('div','ft-pn'); L.style.width='360px'; L.style.flex='none'; L.setAttribute('data-ph','ftt');
     var h=el('div','ft-ph'); h.innerHTML='<div><h2>Testlerim</h2><small>'+T.length+' test</small></div><div style="flex:1"></div>'; h.appendChild(btn('kd-btn kd-pri','+ Test oluştur',function(){ ftGo({v:'test'}); })); L.appendChild(h);
     var sc=el('div','ft-scroll'), last=null;
     T.forEach(function(x){ var c=(x.cat||'Diğer').toLocaleUpperCase('tr'); if(c!==last){ sc.appendChild(el('div','ft-cat',c)); last=c; }
@@ -6605,7 +6616,7 @@ textarea.ft-in{padding:10px 12px;min-height:80px;resize:vertical}
       sc.appendChild(rr); });
     tb.appendChild(sc); row.appendChild(tb);
     // tuş takımı
-    var kp=el('div'); kp.style.cssText='width:300px;flex:none;display:flex;flex-direction:column;gap:10px';
+    var kp=el('div'); kp.style.cssText='width:300px;flex:none;display:flex;flex-direction:column;gap:10px'; kp.setAttribute('data-ph','ftk');
     var bx=el('div','ft-pn'); var pl=PP[view.sel.p]||{}; var cur=cellVal(S,T,pl.pid,view.sel.s,view.sel.a);
     var lb=el('div'); lb.innerHTML='<div class="ft-hint">Seçili hücre</div>'; var lbb=el('b',null,(pl.num?pl.num+' · ':'')+(pl.name||'')+' — '+(T.side==='lr'?(view.sel.s==='R'?'Sağ, ':'Sol, '):'')+(view.sel.a+1)+'. deneme'); lbb.id='ft-k-label'; lb.appendChild(lbb); bx.appendChild(lb);
     var dv=el('div','ft-kdisp'); dv.innerHTML='<b id="ft-k-val"></b><span></span>'; dv.querySelector('b').textContent=cur==='x'?'Yapamadı':(cur==null||cur===''?'—':cur); dv.querySelector('span').textContent=cur==='x'?'':T.unit; bx.appendChild(dv);
@@ -6737,7 +6748,7 @@ textarea.ft-in{padding:10px 12px;min-height:80px;resize:vertical}
     P.appendChild(sm); B.appendChild(P);
     if(!noData){ var cw=Math.max(300,ch.clientWidth-16), chh=Math.max(160,ch.clientHeight-16); ch.innerHTML=chartSvg(T,X,lines,cw,chh,false); }
     // oyuncu listesi
-    var R=el('div','ft-pn'); R.style.width='300px'; R.style.flex='none'; R.innerHTML='<div class="ft-ph"><div><h2>Oyuncular</h2><small>Dokun → grafiğe ekle (en fazla 3)</small></div></div>';
+    var R=el('div','ft-pn'); R.style.width='300px'; R.style.flex='none'; R.setAttribute('data-ph','ftp'); R.innerHTML='<div class="ft-ph"><div><h2>Oyuncular</h2><small>Dokun → grafiğe ekle (en fazla 3)</small></div></div>';
     var sc=el('div','ft-scroll'); info.forEach(function(x){ var on=view.pids.indexOf(x.p.pid); var b=btn('ft-pk'+(on>=0?' on':''),null,function(){ if(on>=0) view.pids.splice(on,1); else { if(view.pids.length>=3){ toast('En fazla 3 oyuncu'); return; } view.pids.push(x.p.pid); } render(); }); b.dataset.pid=x.p.pid;
       if(on>=0) b.style.borderColor=LINE_C[on]; b.appendChild(el('span','ft-no',String(x.p.num||''))); var nm=el('span',null,x.p.name); nm.style.cssText='flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'; b.appendChild(nm);
       var rv=el('span'); rv.style.cssText='text-align:right;font-size:12px'; rv.appendChild(el('b',null,x.l==null?'–':fmt(T,x.l))); if(x.n>=2){ var cc=chgEl(T,x.l,x.f); if(cc){ rv.appendChild(el('br')); rv.appendChild(cc); } } b.appendChild(rv); sc.appendChild(b); });
@@ -12378,10 +12389,42 @@ function tmLoadIntoModal(id,kind){
     P.appendChild(L); return P;
   }
 
+  // ---- Telefon: büyük paneller yerine tek satır bilgi şeridi + düğme ızgarası ----
+  function phoneCards(on){
+    var strip=document.querySelector('#screen-menu .mm-strip'); if(!strip) return;
+    var tr=strip.querySelector('[data-soon="Antrenman Planlayıcı"] .mm-tt'), personal=!((typeof teamActive==='function'&&teamActive()));
+    if(tr){ if(!tr.dataset.orig) tr.dataset.orig=tr.textContent; tr.textContent=(on&&personal)?'Drillerim':tr.dataset.orig; }
+    if(!on){ strip.style.removeProperty('--mm-cols'); return; }
+    var n=0; Array.prototype.forEach.call(strip.children,function(c){ if(getComputedStyle(c).display!=='none') n++; });
+    strip.style.setProperty('--mm-cols',n<=3?Math.max(1,n):n===4?2:3);
+  }
+  function phoneStrip(t,box){
+    box.style.display=t?'':'none'; if(!t) return;
+    var S=el('div','mm-phs');
+    if(!hidden('Maç Günü')){
+      var m=nextMatch(t), a=el('button','mm-phs-m'); a.type='button';
+      a.appendChild(el('span','mm-phs-k','SIRADAKİ MAÇ'));
+      if(m){ var q=m.date.split('-'), d=new Date(+q[0],+q[1]-1,+q[2]);
+        a.appendChild(el('b',null,(m.opp||'Rakip')));
+        a.appendChild(el('span',null,['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][d.getDay()]+' '+d.getDate()+' '+AY[d.getMonth()]+(m.time?' · '+m.time:'')+' · '+(m.home===false?'Deplasman':'İç saha')));
+        a.onclick=function(){ openScreen('mac'); if(window.mgSelect) mgSelect(m.id); }; }
+      else { a.appendChild(el('span',null,'Yaklaşan maç yok')); a.setAttribute('data-go','mac'); }
+      S.appendChild(a); }
+    if(!hidden('Antrenman Planlayıcı')){
+      var t0=new Date(), mon=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-((t0.getDay()+6)%7)), n=0;
+      for(var i=0;i<7;i++){ var k=ymd(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i)); n+=(window.sesOnDay?sesOnDay(k):[]).length; }
+      var w=el('button','mm-phs-w'); w.type='button'; w.setAttribute('data-go','antrenman');
+      w.appendChild(el('span','mm-phs-k','BU HAFTA')); w.appendChild(el('b',null,n?n+' antrenman':'Antrenman yok')); S.appendChild(w); }
+    if(!S.children.length){ box.style.display='none'; return; }
+    box.appendChild(S);
+  }
+
   function render(){
     var box=$('mm-panels'); if(!box) return; box.innerHTML='';
     var t=(typeof teamActive==='function'&&teamActive())||null;
     if((t&&t.id)!==lastTeam){ wkOff=0; lastTeam=t&&t.id; }
+    if(window.ttIsPhone&&ttIsPhone()){ phoneStrip(t,box); phoneCards(true); return; }
+    phoneCards(false);
     if(t){ var a=!hidden('Maç Günü'), b=!hidden('Antrenman Planlayıcı');
       if(a) box.appendChild(matchPanel(t)); if(b) box.appendChild(weekPanel());
       box.style.display=(a||b)?'':'none'; }
@@ -12442,6 +12485,204 @@ function tmLoadIntoModal(id,kind){
   window.addEventListener('pagehide',function(){ if(window.currentScreen==='tahta') boardSaveLast(); });
   window.addEventListener('beforeunload',function(){ if(window.currentScreen==='tahta') boardSaveLast(); });
   if(document.readyState==='complete') setTimeout(restore,0); else window.addEventListener('load',function(){ setTimeout(restore,0); });
+})();
+</script>
+<!-- TELEFON DÜZENİ (html.tt-phone): yalnız telefonda devreye girer; tablet ve PC kuralları değişmez -->
+<style id="tt-phone-css">
+/* Ana menü: küçük üst şerit, tek satır bilgi şeridi, büyük düğme ızgarası */
+html.tt-phone .mm-head{min-height:0;padding:6px 14px;gap:10px;flex-wrap:nowrap}
+html.tt-phone .mm-brand{min-width:0;gap:8px}
+html.tt-phone .mm-brand svg{width:46px}
+html.tt-phone .mm-brand b{font-size:21px}
+html.tt-phone .mm-team{height:44px;border-radius:12px}
+html.tt-phone .mm-tname{font-size:15px;padding:0 10px 0 6px;gap:8px}
+html.tt-phone .mm-tname img,html.tt-phone .mm-picon{width:30px;height:30px;font-size:16px}
+html.tt-phone .mm-tname small{font-size:11px}
+html.tt-phone .mm-arrow{width:40px}
+html.tt-phone .mm-add{height:44px;font-size:15px;padding:0 14px 0 8px;border-radius:12px}
+html.tt-phone .mm-add span{width:28px;height:28px;font-size:20px}
+html.tt-phone .mm-right{min-width:0;flex:none;gap:8px}
+html.tt-phone .mm-ib{height:44px;min-width:44px;padding:0 10px;border-radius:12px;font-size:0;gap:0}
+html.tt-phone .mm-body{padding:10px 14px 12px;gap:10px}
+html.tt-phone .mm-panels{flex:none;display:block}
+html.tt-phone .mm-phs{display:flex;gap:10px}
+html.tt-phone .mm-phs>button{flex:1;min-width:0;min-height:44px;display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:12px;border:1.5px solid #2a3d2b;background:#182019;color:#c8e6c9;font:14px 'DM Sans',sans-serif;text-align:left;cursor:pointer}
+html.tt-phone .mm-phs>button.mm-phs-w{flex:0 0 auto}
+html.tt-phone .mm-phs b{color:#fff;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+html.tt-phone .mm-phs span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.tt-phone .mm-phs .mm-phs-k{font-size:11px;font-weight:600;letter-spacing:1.2px;color:#7fff5a;flex:none}
+html.tt-phone .mm-strip{flex:1;min-height:0;height:auto;display:grid;grid-template-columns:repeat(var(--mm-cols,3),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px}
+html.tt-phone .mm-strip .mm-card{padding:8px 14px;gap:12px;border-radius:14px;min-height:0}
+html.tt-phone .mm-strip .mm-ic{width:50px;height:50px;border-radius:14px}
+html.tt-phone .mm-strip .mm-ic svg{width:30px;height:30px}
+html.tt-phone .mm-strip .mm-tt{font-size:16px;line-height:1.2}
+html.tt-phone .mm-strip .mm-ds{display:none}
+html.tt-phone .mm-strip .mm-tag{top:6px;right:8px;font-size:10px;padding:2px 7px}
+html.tt-phone #screen-menu .mm-card.mm-inpanel:not(.mm-hidden),
+html.tt-phone #screen-menu.mm-personal .mm-teamstrip:not(.mm-hidden){display:flex!important}
+html.tt-phone #mm-teammenu{max-height:calc(100vh - 70px)}
+html.tt-phone #mm-teammenu .mm-ti{min-height:44px}
+
+/* Taktik tahtası: yan paneller açılır-kapanır; açıkken iki sütunlu, kaydırmadan sığar */
+.ph-tg{display:none}
+html.tt-phone .main{position:relative}
+html.tt-phone .tools-panel{display:grid;grid-template-columns:repeat(var(--ph-cols,2),40px);grid-auto-rows:auto;gap:4px;width:auto;padding:4px;align-content:start;justify-content:center;overflow-y:auto;overflow-x:hidden}
+html.tt-phone .tools-panel .tp-btn,html.tt-phone .tools-panel .tp-btn.small,html.tt-phone .tools-panel .tp-btn.team-btn{width:40px;height:40px;min-height:40px;font-size:1.05rem;margin:0}
+html.tt-phone .tools-panel .tp-sep{display:none}
+html.tt-phone .tools-panel .tp-row,html.tt-phone body.drill-mode .tools-panel #drc-people{display:contents}
+html.tt-phone .tools-panel .anim-tools.show{display:contents}
+html.tt-phone .tools-panel .anim-count,html.tt-phone .tools-panel .tp-label{grid-column:1/-1}
+html.tt-phone .tools-panel .tp-slider{grid-column:1/-1;writing-mode:horizontal-tb;direction:ltr;width:84px;height:28px;justify-self:center}
+html.tt-phone .bench-panel{width:84px}
+html.tt-phone .ph-tg{display:flex;align-items:center;justify-content:center;gap:4px;grid-column:1/-1;flex:none;width:100%;min-height:32px;padding:0 4px;box-sizing:border-box;border:1.5px solid #2a3d2b;border-radius:8px;background:#0f1a10;color:#8fb592;font:600 11px 'DM Sans',sans-serif;letter-spacing:.5px;cursor:pointer}
+html.tt-phone .ph-tg b{font-size:16px;line-height:1;color:#7fff5a}
+html.tt-phone .ph-tg .ph-lb{writing-mode:horizontal-tb}
+html.tt-phone .bench-panel .ph-tg{margin:4px 4px 0;width:auto}
+html.tt-phone .ph-closed{width:32px!important;min-width:32px;padding:4px 3px!important;display:flex!important;flex-direction:column;overflow:hidden}
+html.tt-phone .ph-closed>:not(.ph-tg){display:none!important}
+html.tt-phone .ph-closed>.ph-tg{flex:1;flex-direction:column;justify-content:flex-start;padding:10px 0;gap:8px;margin:0;width:100%}
+html.tt-phone .ph-closed>.ph-tg .ph-lb{writing-mode:vertical-rl;transform:rotate(180deg)}
+/* Drill bilgi ve oyuncu atama panelleri: açıkken sahanın üstünde açılır, saha küçülmez */
+html.tt-phone #drc-panel{width:44px}
+html.tt-phone #drc-panel:not(.folded){position:absolute;right:0;top:0;bottom:0;width:min(300px,46vw);z-index:40;box-shadow:-8px 0 24px rgba(0,0,0,.5)}
+html.tt-phone #drc-panel .drc-fold{width:36px;height:36px}
+html.tt-phone #drc-panel.folded .drc-top{padding:4px;justify-content:center}
+html.tt-phone #as-panel:not(.ph-closed){position:absolute;right:0;top:0;bottom:0;width:min(300px,46vw);z-index:40;box-shadow:-8px 0 24px rgba(0,0,0,.5)}
+html.tt-phone #as-panel>.ph-tg{margin:6px 6px 0;width:auto}
+/* Açılır pencereler: tabletteki %30 büyütme telefonda yok, ekrana sığar */
+html.tt-phone .team-modal,html.tt-phone .pick-panel,html.tt-phone .load-panel,html.tt-phone .qedit-box{zoom:1}
+html.tt-phone .team-modal{max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
+html.tt-phone .pick-panel,html.tt-phone .load-panel{max-width:calc(100vw - 16px);max-height:calc(100vh - 16px)}
+html.tt-phone .qedit-box{max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow-y:auto}
+html.tt-phone .eq-pal{width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 16px);overflow-y:auto}
+html.tt-phone .context-menu{max-height:calc(100vh - 16px);overflow-y:auto}
+/* Modül ekranları: yan paneller açılır-kapanır (kapalıyken ince şerit), üst şeritler sıkı */
+html.tt-phone .ph-closed{flex:none!important}
+html.tt-phone .kd-head{height:52px;padding:0 10px;gap:6px}
+html.tt-phone .kd-btn{padding:0 9px}
+html.tt-phone .ap-head,html.tt-phone .dp-head,html.tt-phone .dr-head{padding:6px 10px}
+html.tt-phone .dp-main{grid-template-columns:auto minmax(0,1fr) auto}
+html.tt-phone .dp-sessions:not(.ph-closed){width:200px;box-sizing:border-box}
+html.tt-phone .dp-pick:not(.ph-closed){width:240px;box-sizing:border-box}
+html.tt-phone .dp-col{padding:8px}
+html.tt-phone .dr-tree:not(.ph-closed){width:180px}
+html.tt-phone .dr-list{padding:10px}
+html.tt-phone .mg-body,html.tt-phone .mgd-body,html.tt-phone .mgs-body,html.tt-phone .ft-body,html.tt-phone .kd-body{padding:8px 10px}
+html.tt-phone .mg-col:not(.ph-closed){width:128px}
+html.tt-phone .mg-fx:not(.ph-closed){flex:0 1 300px;padding:10px}
+html.tt-phone .mg-fx.ph-closed{background:none;border:none;padding:4px 3px}
+html.tt-phone .mgd-c1,html.tt-phone .mgd-c2{width:auto;flex:1 1 0;min-width:0}
+html.tt-phone .mgd-tn{width:200px}
+html.tt-phone .mgd-score{padding:6px 10px}
+html.tt-phone .mgd-sc{width:48px;height:48px;font-size:28px}
+html.tt-phone .mgs-tiles{gap:8px}
+html.tt-phone .mgs-tile{padding:8px 12px}
+html.tt-phone .mgs-tile b{font-size:22px}
+html.tt-phone .mgs-side:not(.ph-closed){width:290px}
+html.tt-phone .kd-table{overflow-x:auto;overflow-y:hidden}
+html.tt-phone .kd-hrow,html.tt-phone .kd-rows{min-width:880px}
+html.tt-phone .pf-left:not(.ph-closed){width:280px}
+html.tt-phone .inj-ana:not(.ph-closed){width:360px}
+html.tt-phone .ft-prev:not(.ph-closed){width:260px}
+html.tt-phone [data-ph="ftt"]:not(.ph-closed){width:300px!important}
+html.tt-phone [data-ph="ftk"]:not(.ph-closed){width:260px!important}
+html.tt-phone [data-ph="ftp"]:not(.ph-closed){width:260px!important}
+html.tt-phone .va-pn.ph-closed{padding:4px 3px}
+html.tt-phone .va-body{padding:8px 10px;gap:10px}
+html.tt-phone .ph-closed>.ph-tg{min-height:0}
+html.tt-phone .mg-pcol{min-width:290px;align-items:center}
+html.tt-phone .mg-tools{align-self:stretch;gap:6px}
+html.tt-phone .mg-tools .kd-btn{padding:0 8px}
+html.tt-phone [data-ph="ftk"]{overflow-y:auto;min-height:0;align-self:stretch}
+html.tt-phone [data-ph="ftk"]>*{flex:none}
+</style>
+<script>
+/* Telefon: tahtanın yan panelleri (araçlar, yedekler, oyuncu atama) açılır-kapanır. Durum cihazda hatırlanır. */
+(function(){
+  var KEY='tactech_phone_panels_v1';
+  var P=[ {id:'left-panel',k:'l',lb:'Araçlar',open:true,side:'l'}, {id:'bench-home',k:'bh',lb:'Yedekler',ic:'🏠',open:false,side:'l'},
+          {id:'bench-away',k:'ba',lb:'Yedekler',ic:'✈️',open:false,side:'r'}, {id:'right-panel',k:'r',lb:'Araçlar',open:true,side:'r'},
+          {id:'as-panel',k:'as',lb:'Atama',open:true,side:'r'} ];
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
+  function save(st){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+  function fitCols(){
+    ['left-panel','right-panel'].forEach(function(id){ var el=document.getElementById(id); if(!el) return;
+      if(!(window.ttIsPhone&&ttIsPhone())||el.classList.contains('ph-closed')){ el.style.removeProperty('--ph-cols'); return; }
+      for(var c=2;c<=4;c++){ el.style.setProperty('--ph-cols',c); if(el.scrollHeight<=el.clientHeight+1) break; } });
+  }
+  var rlT=0;
+  function relayout(){ cancelAnimationFrame(rlT); rlT=requestAnimationFrame(function(){ fitCols(); if(typeof resizePitch==='function'&&window.currentScreen!=='menu') try{ resizePitch(); }catch(e){} }); }
+  window.ttPhoneRelayout=relayout;
+  function paint(d,el,open){
+    var b=el.querySelector(':scope>.ph-tg'); if(!b) return;
+    var ch=(d.side==='l')===open?'‹':'›';
+    b.innerHTML=''; if(d.ic){ var i=document.createElement('span'); i.textContent=d.ic; b.appendChild(i); }
+    var l=document.createElement('span'); l.className='ph-lb'; l.textContent=d.lb; b.appendChild(l);
+    var c=document.createElement('b'); c.textContent=ch; b.appendChild(c);
+    b.setAttribute('aria-expanded',open?'true':'false'); b.setAttribute('aria-label',d.lb+(open?' panelini kapat':' panelini aç'));
+  }
+  function apply(){
+    var on=window.ttIsPhone&&ttIsPhone(), st=load();
+    P.forEach(function(d){ var el=document.getElementById(d.id); if(!el) return;
+      var b=el.querySelector(':scope>.ph-tg');
+      if(!b){ b=document.createElement('button'); b.type='button'; b.className='ph-tg'; el.insertBefore(b,el.firstChild);
+        b.addEventListener('click',function(e){ e.stopPropagation(); var s=load(), cur=!el.classList.contains('ph-closed'); s[d.k]=!cur; save(s); el.classList.toggle('ph-closed',cur); paint(d,el,!cur); relayout(); }); }
+      var open=on?(st[d.k]!=null?!!st[d.k]:d.open):true;
+      el.classList.toggle('ph-closed',!open); paint(d,el,open); });
+    relayout();
+  }
+  // Drill kipine girince telefonda drill bilgi paneli daraltılmış başlar (saha büyük kalsın)
+  var wasDrill=false;
+  new MutationObserver(function(){ var d=document.body.classList.contains('drill-mode');
+    if(d&&!wasDrill&&window.ttIsPhone&&ttIsPhone()){ var p=document.getElementById('drc-panel'); if(p&&!p.classList.contains('folded')){ var f=document.getElementById('drc-fold'); if(f) f.click(); else p.classList.add('folded'); } relayout(); }
+    if(d!==wasDrill&&window.ttIsPhone&&ttIsPhone()) relayout();
+    wasDrill=d; }).observe(document.body,{attributes:true,attributeFilter:['class']});
+  var mo=new MutationObserver(function(){ if(window.ttIsPhone&&ttIsPhone()) relayout(); });
+  ['anim-tools','right-panel','left-panel'].forEach(function(id){ var el=document.getElementById(id); if(el) mo.observe(el,{attributes:true,attributeFilter:['class']}); });
+  window.addEventListener('resize',function(){ if(window.ttIsPhone&&ttIsPhone()) relayout(); });
+  document.addEventListener('ttlayout',function(){ apply(); try{ if(window.currentScreen==='menu'&&window.mmRenderPanels) mmRenderPanels(); }catch(e){} });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',apply); else apply();
+})();
+</script>
+<script>
+/* Telefon: modül ekranlarındaki yan paneller (Antrenman, Driller, Maç Günü, Sezon özeti, Fiziksel Testler, Video Analiz, oyuncu profili, sakatlık).
+   Ekranlar yeniden çizildikçe düğme yeniden eklenir; açık/kapalı durumu cihazda hatırlanır. */
+(function(){
+  var KEY='tactech_phone_panels_v1';
+  var G=[ {sel:'#dp .dp-sessions',k:'dps',lb:'Antrenmanlar',side:'l',open:true}, {sel:'#dp-pick',k:'dpp',lb:'Drill ekle',side:'r',open:false},
+          {sel:'#dr-tree',k:'drt',lb:'Klasörler',side:'l',open:false},
+          {sel:'#mg-bench-col',k:'mgb',lb:'Yedekler',side:'l',open:true}, {sel:'#screen-mg .mg-body>.mg-col:not(#mg-bench-col)',k:'mgo',lb:'Kadro dışı',side:'r',open:false},
+          {sel:'#screen-mg .mg-fx',k:'mgf',lb:'Fikstür',side:'r',open:true}, {sel:'#mgs .mgs-side',k:'mgss',lb:'Goller',side:'r',open:false},
+          {sel:'[data-ph="ftt"]',k:'ftt',lb:'Testlerim',side:'l',open:true}, {sel:'[data-ph="ftk"]',k:'ftk',lb:'Tuş takımı',side:'r',open:true},
+          {sel:'[data-ph="ftp"]',k:'ftp',lb:'Oyuncular',side:'r',open:true}, {sel:'#screen-ft .ft-prev',k:'ftv',lb:'Önizleme',side:'r',open:false},
+          {sel:'#va-body>.va-pn:first-child',k:'vaf',lb:'Klasörler',side:'l',open:false},
+          {sel:'#screen-pf .pf-left',k:'pfl',lb:'Oyuncu',side:'l',open:true}, {sel:'#inj-scr .inj-ana',k:'inj',lb:'Vücut',side:'l',open:true} ];
+  var ROOTS=['screen-ap','screen-mg','mgd','mgs','screen-ft','screen-va','screen-kd','screen-pf','inj-scr'];
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ return {}; } }
+  function save(st){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+  function paint(d,el,open){ var b=el.querySelector(':scope>.ph-tg'); if(!b||b.dataset.st===(open?'1':'0')) return; b.dataset.st=open?'1':'0'; b.innerHTML='';
+    var l=document.createElement('span'); l.className='ph-lb'; l.textContent=d.lb; b.appendChild(l);
+    var c=document.createElement('b'); c.textContent=(d.side==='l')===open?'‹':'›'; b.appendChild(c);
+    b.setAttribute('aria-expanded',open?'true':'false'); b.setAttribute('aria-label',d.lb+(open?' panelini kapat':' panelini aç')); }
+  var busy=false;
+  function ensure(){
+    if(busy) return; busy=true;
+    try{ var on=window.ttIsPhone&&ttIsPhone(), st=load();
+      G.forEach(function(d){ document.querySelectorAll(d.sel).forEach(function(el){
+        var b=el.querySelector(':scope>.ph-tg');
+        if(!on){ if(b) b.remove(); el.classList.remove('ph-closed'); return; }
+        if(!b){ b=document.createElement('button'); b.type='button'; b.className='ph-tg'; el.insertBefore(b,el.firstChild);
+          b.addEventListener('click',function(e){ e.stopPropagation(); var s=load(), cur=!el.classList.contains('ph-closed'); s[d.k]=!cur; save(s); el.classList.toggle('ph-closed',cur); paint(d,el,!cur); }); }
+        var open=st[d.k]!=null?!!st[d.k]:d.open; el.classList.toggle('ph-closed',!open); paint(d,el,open); }); });
+    }finally{ busy=false; }
+  }
+  var raf=0; function soon(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(ensure); }
+  var mo=new MutationObserver(function(){ if(!busy&&window.ttIsPhone&&ttIsPhone()) soon(); });
+  function watch(){ ROOTS.forEach(function(id){ var r=document.getElementById(id); if(r&&!r.__phw){ r.__phw=1; mo.observe(r,{childList:true,subtree:true}); } }); }
+  document.addEventListener('ttlayout',function(){ watch(); ensure(); });
+  function init(){ watch(); ensure(); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  window.addEventListener('load',function(){ watch(); });
 })();
 </script>
 </body>
