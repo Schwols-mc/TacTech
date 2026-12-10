@@ -57,7 +57,7 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk ../TacTech_AndTab.apk
+          cp app/build/outputs/apk/release/app-release.apk ../TacTech.apk
 
       - name: Sürüm olarak yayınla
         uses: softprops/action-gh-release@v2
@@ -65,7 +65,7 @@ jobs:
           tag_name: v${{ env.APP_VERSION }}
           name: TacTech ${{ env.APP_VERSION }}
           body_path: NOTES_CURRENT.md
-          files: TacTech_AndTab.apk
+          files: TacTech.apk
           make_latest: true
 
   # Windows kurulum dosyası: APK ile aynı sürüme eklenir.
@@ -127,4 +127,4 @@ jobs:
         with:
           tag_name: v${{ env.APP_VERSION }}
           body_path: NOTES_CURRENT.md
-          files: windows/dist/TacTech_win.exe
+          files: windows/dist/TacTech.exe

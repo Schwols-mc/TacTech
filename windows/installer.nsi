@@ -4,7 +4,7 @@
 Unicode true
 !include "MUI2.nsh"
 Name "TacTech"
-OutFile "dist\TacTech_win.exe"
+OutFile "dist\TacTech.exe"
 InstallDir "$LOCALAPPDATA\Programs\TacTech"
 InstallDirRegKey HKCU "Software\TacTech" "InstallDir"
 RequestExecutionLevel user

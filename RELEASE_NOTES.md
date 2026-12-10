@@ -1,6 +1,6 @@
 ## TacTech 0.7.7.6
 
-**Kurulum:** Tablette ve telefonda `TacTech_AndTab.apk`, Windows'ta `TacTech_win.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+**Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
 
 ### Telefon desteği (Android)
 - Aynı uygulama artık telefona da uyuyor. Telefon yatay tutulur; tablettekiyle aynı işlevler, küçük ekrana göre düzenlenmiş olarak gelir.
