@@ -1,3 +1,13 @@
+## TacTech 0.7.7.8
+
+**Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz
+- **Düzeltme:** Oyuncu etiketinin zemin halkası, oyuncunun ayakları halkanın ön yarısına taştığında oyuncunun üstünde kalıyordu. Artık halka zemine konmuş gibi oyuncunun arkasından geçiyor; ayağın önündeki kısım görünür kalıyor.
+- Halkanın parıltısı ve içi dolu / yarı saydam dolgu da oyuncunun üstüne binmiyor.
+- Oyuncunun gölgesi halkayı silmiyor.
+- "Kapalı" ve "Oyuncu kutusu" ayarları eskisi gibi çalışır.
+
 ## TacTech 0.7.7.7
 
 **Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
