@@ -14,6 +14,7 @@ TT_VID_SCO=/yol/kesit.mp4 xvfb-run -a node tests/va_ahead.js  # oynatırken önd
 node tests/trackeval.js kesit.mp4 cikti.json [anlar.json]      # takip ölçümü (doğruluk referansıyla karşılaştırma için)
 xvfb-run -a node tests/board_swap.js       # taktik tahtası: kale değiştir sonrası kanat yerleşimi (video gerekmez)
 TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_tools.js   # çizim araçları: ofsayt hattı kaldırıldı, eski kayıt bozulmuyor
+xvfb-run -a node tests/va_ring.js         # oyuncu etiketi: zemin halkası oyuncunun arkasından geçer (video gerekmez)
 ```
 
 `trackeval.js` ortam değişkenleri: `TT_HTML` (başka bir index.html ile dene), `TT_TRK` (takip ayarları, JSON; ör. `{"step":8}`),
