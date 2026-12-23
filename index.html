@@ -9128,8 +9128,13 @@ If you want to offset all timestamps of a track such that the first one is zero,
         S.initialize().then(function(){ AI.seg=S; AI.st=2; res(true); try{ panelRender(); paintNow(); }catch(x){} },fail); }catch(e){ fail(e); } }; document.head.appendChild(sc); });
     return AI.p; }
   function aiOne(img){ return new Promise(function(res){ var to=setTimeout(function(){ AI.cb=null; res(null); },8000); AI.cb=function(r){ clearTimeout(to); try{ var m=r.segmentationMask, t=document.createElement('canvas'); t.width=256; t.height=256; var x=t.getContext('2d'); x.drawImage(m,0,0,256,256); var I=x.getImageData(0,0,256,256), d=I.data;
-        // MediaPipe maskesi kırmızı kanalda; yumuşak kenar → belirgin maske
-        for(var i=0;i<d.length;i+=4){ var p=Math.max(d[i],d[i+3]<255?d[i+3]:0)/255; var a=Math.max(0,Math.min(1,(p-0.3)/0.35)); d[i]=d[i+1]=d[i+2]=0; d[i+3]=a*255; } x.putImageData(I,0,0); res(t); }catch(e){ res(null); } };
+        /* MediaPipe maskesinde güven Windows'ta hem kırmızı kanalda hem saydamlıkta gelir. Saydamlık oyuncuyu sıkı ayırır; kırmızı kanal
+           ayak altındaki zemini de kapsayan geniş bir hale içerir (halka toptan siliniyordu). Saydamlık değişiyorsa ondan, yoksa kırmızıdan
+           okunur. Neredeyse bütün kare "oyuncu" çıkarsa maske güvenilmez sayılır (null) ve çim rengine düşülür. */
+        var useA=false; for(var i0=3;i0<d.length;i0+=4){ if(d[i0]<250){ useA=true; break; } }
+        var on=0; for(var i=0;i<d.length;i+=4){ var p=(useA?d[i+3]:d[i])/255; var a=Math.max(0,Math.min(1,(p-0.3)/0.35)); if(a>0.5) on++; d[i]=d[i+1]=d[i+2]=0; d[i+3]=a*255; }
+        if(on>d.length/4*0.85){ res(null); return; }
+        x.putImageData(I,0,0); res(t); }catch(e){ res(null); } };
       AI.seg.send({image:img}).catch(function(){ clearTimeout(to); AI.cb=null; res(null); }); }); }
   function aiPump(live){ if(AI.busy||AI.st!==2||!AI.q.length) return Promise.resolve(); AI.busy=true;
     var go=function(){ var j=AI.q.shift(); if(!j){ AI.busy=false; if(live) try{ paintNow(); }catch(x){} return Promise.resolve(); } if(AI.cache.has(j.key)) return go();
@@ -9141,6 +9146,7 @@ If you want to offset all timestamps of a track such that the first one is zero,
   function aiMask(frame,x0,y0,w,h,k,live){ if(AI.st===0) aiLoad(); if(AI.st!==2) return null; var tiles=aiTiles(frame,x0,y0,w,h,k), ready=true, ms=[];
     tiles.forEach(function(t){ var key=AIK+'|'+t.join(','); if(AI.cache.has(key)){ ms.push([t,AI.cache.get(key)]); return; } ready=false; if(!AI.q.some(function(q){ return q.key===key; })){ var c=document.createElement('canvas'); c.width=256; c.height=256; var x=c.getContext('2d'); x.fillStyle='#000'; x.fillRect(0,0,256,256); x.drawImage(frame,t[0],t[1],t[2],t[2],0,0,256,256); AI.q.push({key:key,img:c,live:live}); } });
     if(live&&AI.q.length>48) AI.q=AI.q.slice(-48); if(!ready){ if(live) aiPump(true); return null; }
+    if(ms.some(function(q){ return !q[1]; })) return null; /* bir parçanın maskesi yok ya da güvenilmez: çim rengi kullanılır */
     var o=document.createElement('canvas'); o.width=w; o.height=h; var ox=o.getContext('2d'); ms.forEach(function(q){ if(q[1]) ox.drawImage(q[1],q[0][0]-x0,q[0][1]-y0,q[0][2],q[0][2]); }); return o; }
   // ---- arkadan geçme maskesi v2: yalnızca oyuncu boyunda (dik, büyük) lekeler siler; kareler arası yumuşatma; yumuşak kenar ----
   var OCC={}, OCCD=null, CURT=0;
@@ -12120,7 +12126,7 @@ function tmLoadIntoModal(id,kind){
 (function(){
   const G=()=>window.tactechNative&&window.tactechNative.google;
   const FILE='tactech-data.json', API='https://www.googleapis.com';
-  const META='tactech_sync_meta', TOMB='tactech_sync_tomb', TTOMB='tactech_sync_teamtomb', LAST='tactech_sync_last';
+  const META='tactech_sync_meta', TOMB='tactech_sync_tomb', TTOMB='tactech_sync_teamtomb', LAST='tactech_sync_last', LASTERR='tactech_sync_lasterr';
   const TEAMKEYS=listKeys();
   // Eşitlenmeyen, cihaza özel kayıtlar
   const syncable=k=>!!k && (k.indexOf('tactech_')===0||k.indexOf('taktik_squad_')===0) && k.indexOf('tactech_sync_')!==0 && k.indexOf('tactech_g_')!==0 && k.indexOf('tactech_mig_')!==0 && k!=='tactech_splash_off' && k!=='tactech_board_last_v1' && k!==ACTIVE_TEAM_KEY;
@@ -12160,7 +12166,9 @@ function tmLoadIntoModal(id,kind){
     Object.keys(M.tomb).forEach(k=>{ if(stGet(k)!=null) rawDel(k); });
     rawSet(META,JSON.stringify(M.meta)); rawSet(TOMB,JSON.stringify(M.tomb)); rawSet(TTOMB,JSON.stringify(M.teamTomb));
   }
-  async function api(url,opts){ const r=await G().fetch(url,opts); if(!r.ok){ const e=new Error(r.status===0?'İnternet bağlantısı yok'+(r.error?' ('+r.error+')':''):(r.status===401||r.status===403?'Google izni yenilenmeli':'Drive hatası ('+r.status+')')); e.status=r.status; throw e; } return r.text; }
+  /* Google'ın asıl yanıtı (ör. "invalid_grant: Token has been expired or revoked.") kullanıcıya ve kayda geçer; teşhis için */
+  function apiDetail(r){ let d=String(r.error||'').replace(/^reauth:\s*/,''); if(!d&&r.text){ try{ const j=JSON.parse(r.text); d=(j.error&&(j.error.message||j.error))||''; }catch(e){} } return String(d).slice(0,200); }
+  async function api(url,opts){ const r=await G().fetch(url,opts); if(!r.ok){ const auth=r.status===401||r.status===403, det=apiDetail(r); const e=new Error(r.status===0?'İnternet bağlantısı yok'+(r.error?' ('+r.error+')':''):(auth?'Google izni yenilenmeli':'Drive hatası ('+r.status+')')); e.status=r.status; e.detail=det; throw e; } return r.text; }
   async function findFile(){ const q=encodeURIComponent("name='"+FILE+"'"); const t=await api(API+'/drive/v3/files?spaces=appDataFolder&fields=files(id,modifiedTime)&q='+q); const f=(JSON.parse(t).files||[])[0]; return f?f.id:null; }
   async function syncNow(){
     if(!G()||!state.signedIn) return;
@@ -12175,17 +12183,17 @@ function tmLoadIntoModal(id,kind){
       await api(API+'/upload/drive/v3/files/'+id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'application/json'},body});
       rawSet(LAST,String(Date.now())); setStatus('ok');
       if(window.mmRefresh) mmRefresh();
-    }catch(e){ console.error('Eşitleme:',e); const re=/reauth|izni yenilenmeli/.test(String(e.message||e)); setStatus((e.status===0||(re&&navigator.onLine===false))?'offline':'error',re?'reauth':String(e.message||e)); }
+    }catch(e){ console.error('Eşitleme:',e,e&&e.detail||''); const re=/reauth|izni yenilenmeli/.test(String(e.message||e)); try{ rawSet(LASTERR,JSON.stringify({t:Date.now(),msg:String(e.message||e),detail:e&&e.detail||''})); }catch(x){} setStatus((e.status===0||(re&&navigator.onLine===false))?'offline':'error',re?'reauth':String(e.message||e),e&&e.detail||''); }
     finally{ running=false; if(again){ again=false; syncSoon(); } }
   }
   function syncSoon(){ if(!state.signedIn) return; clearTimeout(timer); timer=setTimeout(syncNow,5000); }
-  function setStatus(st,msg){ state.status=st; state.msg=msg||''; renderAccount(); }
+  function setStatus(st,msg,detail){ state.status=st; state.msg=msg||''; state.detail=st==='error'||st==='offline'?(detail||''):''; renderAccount(); }
   // ---- Arayüz ----
   const initials=u=>{ const n=(u&&(u.name||u.email)||'?').trim(); const p=n.split(/[\s@.]+/).filter(Boolean); return ((p[0]||'?')[0]+((p[1]||'')[0]||'')).toUpperCase(); };
   function renderAccount(){
     const btn=document.getElementById('mm-google'); if(btn){
       if(state.signedIn){ const ic={syncing:'↻',ok:'✓',offline:'⚠',error:'!'}[state.status]||'✓';
-        btn.className='mm-ib mm-acc'; btn.title=(state.user&&state.user.email||'')+' · '+({syncing:'Eşitleniyor',ok:'Drive ile eşitlendi',offline:'Çevrimdışı, internet gelince eşitlenecek',error:'Eşitleme hatası: '+state.msg}[state.status]||'');
+        btn.className='mm-ib mm-acc'; btn.title=(state.user&&state.user.email||'')+' · '+({syncing:'Eşitleniyor',ok:'Drive ile eşitlendi',offline:'Çevrimdışı, internet gelince eşitlenecek',error:(state.msg==='reauth'?'Oturum yenilenemedi, Hesap ve Ayarlar\'dan yeniden giriş yap':'Eşitleme hatası: '+state.msg)}[state.status]||'');
         btn.innerHTML='<span class="mm-av">'+initials(state.user)+'</span><span class="mm-badge mm-b-'+state.status+'">'+ic+'</span>'; }
       else { btn.className='mm-ib mm-acc'; btn.title='Hesap ve Ayarlar'; btn.setAttribute('aria-label','Hesap ve Ayarlar'); btn.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>'; }
     }
@@ -12198,6 +12206,7 @@ function tmLoadIntoModal(id,kind){
     box.querySelector('b').textContent=(state.user&&state.user.name)||'';
     box.querySelector('div span').textContent=(state.user&&state.user.email)||'';
     box.children[1].textContent=st+' · Son eşitleme: '+lt;
+    if(state.detail){ const dd=document.createElement('span'); dd.style.cssText='font-size:11px;color:#9aa89b;flex-basis:100%'; dd.textContent='Google\'ın yanıtı: '+state.detail; box.insertBefore(dd,box.children[2]); }
   }
   window.ttSyncNow=function(){ clearTimeout(timer); syncNow(); };
   window.ttGoogleSignIn=async function(fromLogin){

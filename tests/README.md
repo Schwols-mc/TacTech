@@ -12,6 +12,7 @@ xvfb-run -a node tests/va_kpcrash.js        # model süreci çökme senaryoları
 TT_VID_SCO=/yol/kesit.mp4 xvfb-run -a node tests/va_auto.js   # Bul + takip uçtan uca
 TT_VID_SCO=/yol/kesit.mp4 xvfb-run -a node tests/va_ahead.js  # oynatırken önden hesaplama (izlerken "Takip yok"a düşmemeli)
 node tests/trackeval.js kesit.mp4 cikti.json [anlar.json]      # takip ölçümü (doğruluk referansıyla karşılaştırma için)
+node tests/fix_0779.js                     # yapay zekâ maskesi kanalı + Google hata yanıtı (Electron gerekmez)
 xvfb-run -a node tests/board_swap.js       # taktik tahtası: kale değiştir sonrası kanat yerleşimi (video gerekmez)
 TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_tools.js   # çizim araçları: ofsayt hattı kaldırıldı, eski kayıt bozulmuyor
 xvfb-run -a node tests/va_ring.js         # oyuncu etiketi: zemin halkası oyuncunun arkasından geçer (video gerekmez)

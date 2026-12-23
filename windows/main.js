@@ -109,7 +109,7 @@ function b64url(b){ return b.toString('base64').replace(/\+/g,'-').replace(/\//g
 function userFromIdToken(t){ try{ const p=JSON.parse(Buffer.from(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'),'base64').toString()); return {email:p.email||'',name:p.name||'',picture:p.picture||''}; }catch(e){ return {email:'',name:'',picture:''}; } }
 async function gTokenRequest(params){
   const res=await net.fetch('https://oauth2.googleapis.com/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(params).toString()});
-  const j=await res.json(); if(!res.ok) throw new Error(j.error_description||j.error||('HTTP '+res.status)); return j;
+  let j={}; try{ j=await res.json(); }catch(e){} if(!res.ok) throw new Error([j.error,j.error_description].filter(Boolean).join(': ')||('HTTP '+res.status)); return j; /* ör. "invalid_grant: Token has been expired or revoked." — kod ve açıklama birlikte, teşhis için */
 }
 function gSignIn(){
   if(G_CLIENT_ID.indexOf('__')===0) return Promise.resolve({ok:false,error:'Bu sürümde Google giriş bilgileri yok'});

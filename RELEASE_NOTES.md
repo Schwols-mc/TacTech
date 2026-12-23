@@ -1,3 +1,14 @@
+## TacTech 0.7.7.9
+
+**Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz (PC)
+- **Düzeltme:** Oyuncu etiketinde yapay zekâ modu seçiliyken zemin halkası, oyuncu varken tamamen kaybolabiliyordu. Artık yalnız oyuncunun önüne geldiği yerde gizleniyor.
+
+### Hesap ve eşitleme
+- Google oturumu yenilenemediğinde Google'ın verdiği asıl yanıt **Hesap ve Ayarlar**'da görünüyor. Böylece eşitlemenin neden durduğu anlaşılabiliyor.
+- Oturum yenilenemediğinde ana menüdeki hesap düğmesinin ipucu artık yeniden giriş yapmanızı söylüyor.
+
 ## TacTech 0.7.7.8
 
 **Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
