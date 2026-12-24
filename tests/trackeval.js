@@ -2,12 +2,15 @@
 // Kullanım: node trackeval.js <video> <çıktı.json> [anlar.json]   (ortam: EL=electron yolu, KP_MODEL=model dosyası)
 const {_electron}=require('playwright'); const fs=require('fs'), cp=require('child_process'), path=require('path');
 const VID=process.argv[2], OUT=process.argv[3], TIMES=process.argv[4]?JSON.parse(fs.readFileSync(process.argv[4],'utf8')):null;
-const ROOT=path.join(__dirname,'..'), APP='/tmp/tt_app_eval', HOME='/tmp/tt_app_eval_h', EL=process.env.EL||'/tmp/el/node_modules/electron/dist/electron', MODEL=process.env.KP_MODEL||'/home/claude/models/tt_saha_kp_v1.onnx';
+const ROOT=path.join(__dirname,'..'), APP='/tmp/tt_app_eval', HOME='/tmp/tt_app_eval_h', EL=process.env.EL||'/tmp/el/node_modules/electron/dist/electron', MODEL=process.env.KP_MODEL||'/home/claude/models/tt_saha_kp_v3.onnx';
 (async()=>{
-  cp.execSync(`rm -rf ${APP} ${HOME} && mkdir -p ${APP} "${HOME}/.config/TacTech/models" && cd ${ROOT}/windows && cp main.js kpworker.js preload.js package.json ${APP}/ && ln -s ${ROOT}/windows/node_modules ${APP}/node_modules && ln -s ${MODEL} "${HOME}/.config/TacTech/models/tt_saha_kp_v1.onnx" && node prep.js >/dev/null && mv app ${APP}/app`);
+  cp.execSync(`rm -rf ${APP} ${HOME} && mkdir -p ${APP} "${HOME}/.config/TacTech/models" && cd ${ROOT}/windows && cp main.js kpworker.js preload.js package.json ${APP}/ && ln -s ${ROOT}/windows/node_modules ${APP}/node_modules && ln -s ${MODEL} "${HOME}/.config/TacTech/models/tt_saha_kp_v3.onnx" && node prep.js >/dev/null && mv app ${APP}/app`);
   if(process.env.TT_HTML) fs.copyFileSync(process.env.TT_HTML, APP+'/app/index.html');
   // eğitilmiş (boyutu farklı) model denemesi: kopyadaki boyut denetimini o dosyaya uydur
   { const sz=fs.statSync(MODEL).size, mj=APP+'/main.js', t=fs.readFileSync(mj,'utf8'); if(!/size: \d+/.test(t)) throw new Error('main.js model boyutu bulunamadı'); fs.writeFileSync(mj,t.replace(/(const KP = \{[^}]*size: )\d+/,'$1'+sz)); }
+  // KP_CACHE=klasör: model sonuçları karenin içeriğine göre saklanır (aynı kesit yeniden ölçülürken model beklenmez)
+  if(process.env.KP_CACHE){ fs.mkdirSync(process.env.KP_CACHE,{recursive:true}); const wj=APP+'/kpworker.js', t=fs.readFileSync(wj,'utf8'), k="    const x = new Float32Array(3 * n);"; if(!t.includes(k)) throw new Error('kpworker.js değişmiş: önbellek yaması uymuyor');
+    fs.writeFileSync(wj,t.replace(k,"    const cfn = "+JSON.stringify(process.env.KP_CACHE)+" + '/' + require('crypto').createHash('md5').update(d).digest('hex') + '.json';\n    if (fs.existsSync(cfn)) { say({ id: m.id, p: JSON.parse(fs.readFileSync(cfn)), ms: 300, ep: 'cpu' }); return; }\n"+k).replace("say({ id: m.id, p: peaks(r.t.data, Math.min(57, dm[1] - 1), dm[2], dm[3]), ms: r.ms, ep });","const pk = peaks(r.t.data, Math.min(57, dm[1] - 1), dm[2], dm[3]); fs.writeFileSync(cfn, JSON.stringify(pk)); say({ id: m.id, p: pk, ms: r.ms, ep });")); }
   const app=await _electron.launch({executablePath:EL,args:['--no-sandbox','--disable-gpu','--autoplay-policy=no-user-gesture-required',APP],env:Object.assign({},process.env,{HOME})});
   const errs=[]; const p=await app.firstWindow(); p.on('pageerror',e=>{ errs.push(e.message); }); await p.waitForTimeout(3000);
   const DUR=+cp.execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${VID}"`).toString();
@@ -33,7 +36,7 @@ const ROOT=path.join(__dirname,'..'), APP='/tmp/tt_app_eval', HOME='/tmp/tt_app_
     if(cam){ const keep={t:cam.t,r:cam.r,h:cam.h}; cam.t=[]; cam.r=[]; cam.h=[]; try{ ts.forEach(t=>{ const c=__va.calAt(s,+t); kfo[(+t).toFixed(3)]=c?Array.from(c.F2I):null; }); } finally{ Object.assign(cam,keep); } }
     // örnekler arası daha uzun boşlukta ara değer (karşılaştırma için)
     const F15={}, C15={}, g0=__va.TRK.gap; __va.TRK.gap=1.5; try{ ts.forEach(t=>{ const F=__va.camAt(s,+t), c=__va.calAt(s,+t); F15[(+t).toFixed(3)]=F?Array.from(F):null; C15[(+t).toFixed(3)]=c?Array.from(c.F2I):null; }); } finally{ __va.TRK.gap=g0; }
-    return {F:out, C:scr, K:kfo, F15:F15, C15:C15, last:__va.V.autoLast, kf:cal.kf.filter(k=>k.auto).map(k=>k.s), stats:__va.TRKS?Object.assign({},__va.TRKS):null}; },TIMES);
+    return {F:out, C:scr, K:kfo, F15:F15, C15:C15, last:__va.V.autoLast, kf:cal.kf.filter(k=>k.auto).map(k=>k.s), S:((c)=>c?c.t.map((t,i)=>[t,c.r[i]]):[])(cam), log:__va.TRK.log||undefined, dim:[cal.fl,cal.fwid], fc:(__va.A.sources[0]||{}).fc||null, est:(__va.A.sources[0]||{}).fcEst||null, stats:__va.TRKS?Object.assign({},__va.TRKS):null}; },TIMES);
   res.tAuto=tAuto; res.tCam=tCam; res.errors=errs;
   fs.writeFileSync(OUT,JSON.stringify(res)); console.log('bitti', path.basename(VID), 'otomatik', tAuto.toFixed(0)+'sn', 'kamera', tCam.toFixed(0)+'sn', 'model kareleri', res.kf.length, 'hatalar', errs.length);
   await app.close();

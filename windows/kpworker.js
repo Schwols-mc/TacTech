@@ -7,6 +7,7 @@ let ort = null, sess = null, sessFile = '', ep = '', modelBuf = null;
 function say(m) { try { process.send(m); } catch (e) {} }
 async function session(file, cpuOnly) {
   if (sess && sessFile === file && !(cpuOnly && ep !== 'cpu')) return sess;
+  if (sess && sessFile !== file) { try { await sess.release(); } catch (e) {} sess = null; }   // model yenilendi: eskisinin belleği bırakılır
   if (!ort) ort = require('onnxruntime-node');
   // dosya yolu yerine bayt olarak verilir: Windows'ta Türkçe karakterli kullanıcı klasörü yolları (ç, ş, ğ…) model açılışını bozabiliyor
   if (!modelBuf || sessFile !== file) { const b = fs.readFileSync(file); modelBuf = new Uint8Array(b.buffer, b.byteOffset, b.length); }
@@ -41,7 +42,9 @@ function peaks(d, C, H, W) {
   return out;
 }
 process.on('uncaughtException', (err) => { try { process.stderr.write('yakalanmamış hata: ' + (err && err.stack || err) + '\n'); } catch (e) {} process.exit(7); });
-process.on('message', async (m) => {
+let sira = Promise.resolve();   // istekler sırayla: model yenilenirken süren hesap bozulmasın
+process.on('message', (m) => { sira = sira.then(() => kare(m)); });
+async function kare(m) {
   if (!m || m.id == null) return;
   try {
     const w = 960, h = 540, n = w * h, d = m.data;
@@ -55,5 +58,5 @@ process.on('message', async (m) => {
     const dm = r.t.dims;
     say({ id: m.id, p: peaks(r.t.data, Math.min(57, dm[1] - 1), dm[2], dm[3]), ms: r.ms, ep });
   } catch (err) { say({ id: m.id, error: String(err && err.message || err) }); }
-});
+}
 say({ ready: 1 });

@@ -3,12 +3,13 @@
 Video Analiz'in Windows'a özgü kısımları (saha tanıma modeli, kamera takibi) Linux'ta Electron ile denenir.
 
 Gerekenler: `npm i electron@33.2.1 playwright@1.49.1` (ör. /tmp/el içinde), `windows/` klasöründe `npm ci`,
-ffmpeg/ffprobe, saha modeli (`model-saha-v1` sürümündeki `tt_saha_kp_v1.onnx`), test videoları.
+ffmpeg/ffprobe, saha modeli (`model-saha-v3` sürümündeki `tt_saha_kp_v3.onnx`), test videoları.
 
 ```
-export NODE_PATH=/tmp/el/node_modules EL=/tmp/el/node_modules/electron/dist/electron KP_MODEL=/yol/tt_saha_kp_v1.onnx
+export NODE_PATH=/tmp/el/node_modules EL=/tmp/el/node_modules/electron/dist/electron KP_MODEL=/yol/tt_saha_kp_v3.onnx
 xvfb-run -a node tests/refinepl.js          # çizgi oturtma (tarayıcı, video gerekmez)
 xvfb-run -a node tests/va_kpcrash.js        # model süreci çökme senaryoları
+KP_OLD=/yol/tt_saha_kp_v1.onnx xvfb-run -a node tests/va_kpupdate.js   # eski modelden yenisine geçiş: erteleme, iptal, bozuk indirme, indirme, eskinin silinmesi
 TT_VID_SCO=/yol/kesit.mp4 xvfb-run -a node tests/va_auto.js   # Bul + takip uçtan uca
 TT_VID_SCO=/yol/kesit.mp4 xvfb-run -a node tests/va_ahead.js  # oynatırken önden hesaplama (izlerken "Takip yok"a düşmemeli)
 node tests/trackeval.js kesit.mp4 cikti.json [anlar.json]      # takip ölçümü (doğruluk referansıyla karşılaştırma için)
@@ -16,10 +17,16 @@ node tests/fix_0779.js                     # yapay zekâ maskesi kanalı + Googl
 xvfb-run -a node tests/board_swap.js       # taktik tahtası: kale değiştir sonrası kanat yerleşimi (video gerekmez)
 TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_tools.js   # çizim araçları: ofsayt hattı kaldırıldı, eski kayıt bozulmuyor
 xvfb-run -a node tests/va_ring.js         # oyuncu etiketi: zemin halkası oyuncunun arkasından geçer (video gerekmez)
+node tests/fixedcam.js                    # sabit kamera hesabı: kamera yeri, saha ölçüsü, 2–3 noktayla perspektif, arka plandan yön (yapay veri; Electron gerekmez)
+TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_scan.js      # tek düğmeyle tarama: izlerken, geri alırken, bölerken, çıkıp dönerken, durdurup sürdürürken; yeniden açılış (2-4 dk kesit)
+xvfb-run -a node tests/va_splitcam.js      # bölüm kesilince saha bilgisi iki parçada da kalır; eksik eski kayıt atılır
+xvfb-run -a node tests/va_bgstore.js       # arka plan sözlüğünün saklanması (video gerekmez)
+TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_fixedcam.js  # sabit kamera kullanıcı akışı: ölçüyü görüntüden bulma, elle ölçü uyarısı, öneriyi uygulama, kapatıp açma (ana kamerası sabit kesit)
 ```
 
 `trackeval.js` ortam değişkenleri: `TT_HTML` (başka bir index.html ile dene), `TT_TRK` (takip ayarları, JSON; ör. `{"step":8}`),
-`TT_FULLCAM=1` (Bul'dan sonra bütün bölümün kamerasını baştan hesapla; süre ölçümü için). Çıktıda `F` takibin (camAt),
+`TT_FULLCAM=1` (Bul'dan sonra bütün bölümün kamerasını baştan hesapla; süre ölçümü için),
+`KP_CACHE=klasör` (model sonuçlarını saklar; aynı kesiti yeniden ölçerken model beklenmez). Çıktıda `F` takibin (camAt),
 `C` ekranda görünen perspektifin (calAt: takip yoksa anahtar kareler arası tahmin), `K` yalnız anahtar karelerle görünenin
 saha→görüntü dönüşümüdür. Çıktıdaki `stats`:
 model çağrısı (`calls`), işlenen kare (`grabs`), oynatmanın yavaşladığı an (`slow`), referans eşleştirme (`orb`) ve

@@ -1,3 +1,19 @@
+## TacTech 0.7.8.0
+
+**Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz (PC): sahayı tek düğmeyle tanıma
+- **Yapay zekâ ile sahayı tanı:** Tek düğmeyle videonun tamamı arka planda bir kez taranır ve sonuç saklanır. Tarama sürerken izleyebilir ve çizebilirsiniz; bulunduğunuz yer önce hesaplanır.
+- Tarama durdurulup kaldığı yerden sürdürülebilir. Programı kapatırsanız analiz yeniden açılınca kendiliğinden sürer.
+- Zaman çizelgesindeki ince şerit sahanın hazır olduğu yerleri yeşil, bulunamadığı yerleri turuncu gösterir.
+- Elle nokta işaretleme **Elle düzelt** altında duruyor.
+- **Tek kamerayla çekilen maçlarda çok daha tutarlı:** Program ana kameranın yerini ve sahanın gerçek ölçüsünü görüntüden hesaplar. Çizgilerin az göründüğü anlarda çevredeki bina, ağaç ve panolardan yararlanır.
+- **Yeni saha tanıma modeli:** Amatör sahalarda ve kısa kliplerde sahayı daha iyi bulur. Taramayı ilk başlattığınızda bir kez indirilir (yaklaşık 132 MB); isterseniz şimdilik eskisiyle devam edebilirsiniz.
+- Daha önce hesaplanan videolarda yeni modelden yararlanmak için **Gelişmiş → Baştan tara** deyin.
+- **Düzeltme:** Bir bölüm "Böl" ile kesildiğinde kesilen parçada saha bilgisi kaybolabiliyordu. Artık iki parçada da kalıyor.
+
+Model: PnLCalib anahtar nokta ağı (M. Gutiérrez-Pérez, A. Agudo), CC BY 4.0; TacTech tarafından yeniden eğitildi.
+
 ## TacTech 0.7.7.9
 
 **Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.

@@ -318,16 +318,22 @@ ipcMain.handle('va-data-get', async (e, n) => { const f = vaDataName(n); if (!f)
 ipcMain.handle('va-data-del', async (e, n) => { const f = vaDataName(n); if (!f) return false; try { await fs.promises.unlink(f); return true; } catch (err) { return false; } });
 
 // ---- Saha tanıma modeli (Video Analiz · otomatik referans) ----
-// Ağırlıklar: PnLCalib anahtar nokta ağı (M. Gutiérrez-Pérez, A. Agudo), CC BY 4.0. Çıkarım ve son işlem kodu TacTech'e aittir.
+// Ağırlıklar: PnLCalib anahtar nokta ağı (M. Gutiérrez-Pérez, A. Agudo), CC BY 4.0; TacTech tarafından amatör saha görüntüleriyle yeniden eğitildi. Çıkarım ve son işlem kodu TacTech'e aittir.
 // Model uygulamayla gelmez; kullanıcı isteyince indirilir (ya da elle seçilir) ve özet (SHA-256) ile doğrulanır.
-const KP = { file: 'tt_saha_kp_v1.onnx', url: 'https://github.com/Schwols-mc/TacTech/releases/download/model-saha-v1/tt_saha_kp_v1.onnx', size: 132220290, sha256: '85322eb2a1f795d1aad54bba155e17698f645aed09a9f1556260b8ac52e32864' };
+const KP = { file: 'tt_saha_kp_v3.onnx', url: 'https://github.com/Schwols-mc/TacTech/releases/download/model-saha-v3/tt_saha_kp_v3.onnx', size: 132290686, sha256: '1cccc5f20e89a3caa436d2c4538a5c4c0a7991cc1556977738cfdd228dc2941c' };
+// önceki sürümlerin modeli: yenisi indirilene kadar kullanılmaya devam eder, yenisi doğrulanınca silinir
+const KP_OLD = [{ file: 'tt_saha_kp_v1.onnx', size: 132220290 }];
 const KP_TEST = (!app.isPackaged && /^http:\/\/127\.0\.0\.1:\d+\/\S+$/.test(process.env.TT_KP_TEST || '')) ? process.env.TT_KP_TEST : '';
 const kpDir = () => path.join(app.getPath('userData'), 'models');
 const kpFile = () => path.join(kpDir(), KP.file);
+const kpIs = (m) => { try { return fs.statSync(path.join(kpDir(), m.file)).size === m.size; } catch (e) { return false; } };
+// kullanılacak model: yenisi, yoksa eskisi; hiçbiri yoksa null
+const kpUse = () => { const m = [KP].concat(KP_OLD).find(kpIs); return m ? path.join(kpDir(), m.file) : null; };
+async function kpDropOld() { for (const m of KP_OLD) { try { await fs.promises.unlink(path.join(kpDir(), m.file)); } catch (e) {} } }
 let kpW = null, kpEP = '', kpCancel = false, kpBusy = false, kpSeq = 0, kpCpu = false, kpOkOnce = false;
 const kpWait = new Map();
 const KP_FAKE = (!app.isPackaged && /^(dml-crash|all-crash)$/.test(process.env.TT_KP_FAKE || '')) ? process.env.TT_KP_FAKE : '';
-function kpHave() { try { return fs.statSync(kpFile()).size === KP.size; } catch (e) { return false; } }
+const kpHave = () => kpIs(KP);
 function kpShaFile(f) { return new Promise((res, rej) => { const h = crypto.createHash('sha256'); fs.createReadStream(f).on('data', d => h.update(d)).on('end', () => res(h.digest('hex'))).on('error', rej); }); }
 // sorun olursa tanı için: userData/models/kp-log.txt (son 200 KB)
 function kpLog(line) { try { const f = path.join(kpDir(), 'kp-log.txt'); fs.mkdirSync(kpDir(), { recursive: true }); let old = ''; try { old = fs.readFileSync(f, 'utf8'); } catch (e) {} if (old.length > 200000) old = old.slice(-150000); fs.writeFileSync(f, old + new Date().toISOString() + ' ' + line + '\n'); } catch (e) {} }
@@ -359,10 +365,10 @@ function kpWorker() {
 }
 function kpAsk(data, cpu) {
   const id = ++kpSeq, wk = kpWorker();
-  return new Promise((res) => { kpWait.set(id, res); try { wk.send({ id, file: kpFile(), data, cpu }); } catch (err) { kpWait.delete(id); res({ id, error: 'Model sürecine ulaşılamadı', crash: true, det: String(err && err.message || err) }); } });
+  return new Promise((res) => { kpWait.set(id, res); try { wk.send({ id, file: kpUse(), data, cpu }); } catch (err) { kpWait.delete(id); res({ id, error: 'Model sürecine ulaşılamadı', crash: true, det: String(err && err.message || err) }); } });
 }
 app.on('before-quit', () => { if (kpW) { try { kpW.kill(); } catch (e) {} kpW = null; } });
-ipcMain.handle('va-kp-status', () => ({ have: kpHave(), size: KP.size, ep: kpEP }));
+ipcMain.handle('va-kp-status', () => ({ have: !!kpUse(), old: !kpHave() && !!kpUse(), size: KP.size, ep: kpEP }));
 // İndir: GitHub sürüm dosyası; yarım kalan .part silinir, özet tutmazsa dosya kullanılmaz
 ipcMain.handle('va-kp-get', async (e) => {
   if (kpHave()) return { ok: true };
@@ -385,7 +391,7 @@ ipcMain.handle('va-kp-get', async (e) => {
     }
     await new Promise((r, j) => out.end(err => err ? j(err) : r()));
     if (got !== KP.size || h.digest('hex') !== KP.sha256) throw new Error('İndirilen dosya bozuk (doğrulama tutmadı)');
-    await fs.promises.rename(part, kpFile());
+    await fs.promises.rename(part, kpFile()); await kpDropOld();
     return { ok: true };
   } catch (err) {
     try { await fs.promises.unlink(part); } catch (x) {}
@@ -401,12 +407,13 @@ ipcMain.handle('va-kp-pick', async (e) => {
   const f = r.filePaths[0];
   try {
     if (fs.statSync(f).size !== KP.size || await kpShaFile(f) !== KP.sha256) return { ok: false, error: 'Bu dosya TacTech saha tanıma modeli değil' };
-    await fs.promises.mkdir(kpDir(), { recursive: true }); await fs.promises.copyFile(f, kpFile()); return { ok: true };
+    await fs.promises.mkdir(kpDir(), { recursive: true }); const tmp = kpFile() + '.part';
+    if (path.resolve(f) !== path.resolve(kpFile())) { await fs.promises.copyFile(f, tmp); await fs.promises.rename(tmp, kpFile()); } await kpDropOld(); return { ok: true };
   } catch (err) { return { ok: false, error: err.message }; }
 });
 // Bir kare (960x540 RGBA) → 57 saha noktası için ısı haritası tepeleri [x, y, güven] (ısı haritası ölçeği 480x270)
 ipcMain.handle('va-kp-run', async (e, data, w, h) => {
-  if (w !== 960 || h !== 540 || !data || data.length !== w * h * 4 || !kpHave()) return null;
+  if (w !== 960 || h !== 540 || !data || data.length !== w * h * 4 || !kpUse()) return null;
   const buf = new Uint8Array(data.buffer ? data.buffer : data, data.byteOffset || 0, data.length);
   let r = await kpAsk(buf, kpCpu);
   // süreç çöktüyse: bir kez de yalnız işlemciyle yeni süreçte dene
