@@ -249,6 +249,7 @@ function vaRegisterProtocol() {
       if (u.host === 'mp') { const n = path.basename(decodeURIComponent(u.pathname)); if (!/^(selfie_segmentation[\w.-]*|opencv\.js)$/.test(n)) return new Response('yok', { status: 404 });
         const f = path.join(__dirname, 'app', 'mp', n); const ext = path.extname(n).toLowerCase(); const ct = ext === '.wasm' ? 'application/wasm' : ext === '.js' ? 'text/javascript' : 'application/octet-stream';
         const b = await fs.promises.readFile(f); return new Response(b, { status: 200, headers: { 'Content-Type': ct, 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'max-age=86400' } }); }
+      if (u.host === 'wk') { const js = /va\.js$/.test(u.pathname); return new Response(js ? vaWkJs() : VA_WK_HTML, { status: 200, headers: { 'Content-Type': (js ? 'text/javascript' : 'text/html') + '; charset=utf-8', 'Cache-Control': 'no-store' } }); }
       const p = decodeURIComponent(u.pathname.replace(/^\//, ''));
       if (!vaIsOk(p)) return new Response('izin yok', { status: 403 });
       const st = await fs.promises.stat(p); const size = st.size;
@@ -317,6 +318,32 @@ ipcMain.handle('va-data-put', async (e, n, text) => { const f = vaDataName(n); i
 ipcMain.handle('va-data-get', async (e, n) => { const f = vaDataName(n); if (!f) return null; try { return await fs.promises.readFile(f, 'utf8'); } catch (err) { return null; } });
 ipcMain.handle('va-data-del', async (e, n) => { const f = vaDataName(n); if (!f) return false; try { await fs.promises.unlink(f); return true; } catch (err) { return false; } });
 
+// ---- Arka plan işçisi (Video Analiz) ----
+// Sahayı bulma ve kamera takibi görünmeyen, düşük öncelikli ayrı bir pencerede (kendi süreci) yürür; arayüz beklemez.
+// İşçi, index.html'deki Video Analiz betiğinin aynısını çalıştırır (id="va-main"); böylece iki ayrı hesap kodu olmaz.
+const VA_WK_HTML = '<!doctype html><html><head><meta charset="utf-8"><title>TacTech işçi</title></head><body><script>window.__VAWK=1;window.__wkS={};function stGet(k){return window.__wkS[k]||null}function stSet(){}function recAll(){return []}function recGet(){return null}function recPut(){}function recDel(){}</script><script src="va.js"></script></body></html>';
+function vaWkJs() { const s = fs.readFileSync(path.join(__dirname, 'app', 'index.html'), 'utf8'), k = '<script id="va-main">', a = s.indexOf(k); return a < 0 ? '' : s.slice(a + k.length, s.indexOf('</script>', a)); }
+// belleğe göre en çok işçi: 6 GB altı 1, 12 GB altı 3, fazlası 5
+const vaWk = new Map(), VA_WK_MAX = os.totalmem() < 6e9 ? 1 : os.totalmem() < 12e9 ? 3 : 5;
+function vaWkLow(pid) { try { if (pid) os.setPriority(pid, os.constants.priority.PRIORITY_BELOW_NORMAL); } catch (e) {} }
+function vaWkEnd(i) { const o = vaWk.get(i); if (!o) return; vaWk.delete(i); if (o.ready) o.ready(false); try { if (!o.win.isDestroyed()) o.win.destroy(); } catch (e) {} }
+ipcMain.handle('va-wk-info', () => ({ max: VA_WK_MAX }));
+ipcMain.handle('va-wk-open', async (e, i, opt) => {
+  if (!mainWin || e.sender !== mainWin.webContents || !(i >= 0 && i < VA_WK_MAX)) return false;
+  const old = vaWk.get(i); if (old) return old.up;
+  const osr = !!(opt && opt.osr);   // osr: ekran dışı çizim; gizli pencerede video karesi gelmeyen bilgisayarlar için yedek yol
+  const win = new BrowserWindow({ width: 160, height: 100, show: false, skipTaskbar: true, focusable: false, webPreferences: { contextIsolation: true, sandbox: true, backgroundThrottling: false, offscreen: osr, autoplayPolicy: 'no-user-gesture-required', preload: path.join(__dirname, 'preload.js') } });
+  const o = { win, ready: null }; vaWk.set(i, o); win.webContents.setAudioMuted(true); if (osr) win.webContents.setFrameRate(60);
+  const gone = () => { if (vaWk.get(i) !== o) return; vaWkEnd(i); if (mainWin && !mainWin.isDestroyed()) mainWin.webContents.send('va-wk-msg', i, { kind: 'gone' }); };
+  win.webContents.on('render-process-gone', gone); win.on('closed', gone);
+  o.up = new Promise((res) => { const to = setTimeout(() => { if (o.ready) { o.ready = null; vaWkEnd(i); res(false); } }, 30000); o.ready = (ok) => { clearTimeout(to); o.ready = null; if (ok) vaWkLow(win.webContents.getOSProcessId()); res(ok); }; });
+  win.loadURL('ttvideo://wk/isci.html').catch(() => {});
+  return o.up;
+});
+ipcMain.on('va-wk-post', (e, i, m) => { const o = vaWk.get(i); if (o && mainWin && e.sender === mainWin.webContents && !o.win.isDestroyed()) o.win.webContents.send('va-wk-job', m); });
+ipcMain.on('va-wk-close', (e, i) => { if (mainWin && e.sender === mainWin.webContents) vaWkEnd(i); });
+ipcMain.on('va-wk-reply', (e, m) => { for (const [i, o] of vaWk) { if (o.win.isDestroyed() || o.win.webContents !== e.sender) continue; if (m && m.kind === 'hazir') { if (o.ready) o.ready(true); } else if (mainWin && !mainWin.isDestroyed()) mainWin.webContents.send('va-wk-msg', i, m); return; } });
+
 // ---- Saha tanıma modeli (Video Analiz · otomatik referans) ----
 // Ağırlıklar: PnLCalib anahtar nokta ağı (M. Gutiérrez-Pérez, A. Agudo), CC BY 4.0; TacTech tarafından amatör saha görüntüleriyle yeniden eğitildi. Çıkarım ve son işlem kodu TacTech'e aittir.
 // Model uygulamayla gelmez; kullanıcı isteyince indirilir (ya da elle seçilir) ve özet (SHA-256) ile doğrulanır.
@@ -361,7 +388,7 @@ function kpWorker() {
     for (const [id, f] of kpWait) f({ id, error: 'Model süreci kapandı', crash: true, det, ep: w._ep });
     kpWait.clear();
   });
-  kpW = w; return w;
+  vaWkLow(w.pid); kpW = w; return w;
 }
 function kpAsk(data, cpu) {
   const id = ++kpSeq, wk = kpWorker();
@@ -436,7 +463,7 @@ function createWindow() {
   // Ana pencere kapanınca gizli Transfermarkt penceresi de kapanır (uygulama arka planda açık kalmasın)
   // Dışa aktarma sürerken kapatma uyarısı
   win.on('close', (ev) => { if (!vaBusy) return; const c = dialog.showMessageBoxSync(win, { type: 'warning', buttons: ['Kapatma', 'Yine de kapat'], defaultId: 0, cancelId: 0, title: 'TacTech', message: 'Dışa aktarma sürüyor, kapatılsın mı?', detail: 'Kapatırsan yarım kalan video silinir. Proje kayıtlı olduğu için bir şey kaybolmaz; sonra yeniden dışa aktarabilirsin.' }); if (c === 0) ev.preventDefault(); else vaBusy = false; });
-  win.on('closed', () => { mainWin = null; if (tmWin && !tmWin.isDestroyed()) tmWin.destroy(); });
+  win.on('closed', () => { mainWin = null; [...vaWk.keys()].forEach(vaWkEnd); if (tmWin && !tmWin.isDestroyed()) tmWin.destroy(); });
   Menu.setApplicationMenu(null);
   win.loadFile(path.join(__dirname, 'app', 'index.html'));
   win.once('ready-to-show', () => { win.maximize(); win.show(); });

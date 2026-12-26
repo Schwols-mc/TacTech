@@ -20,15 +20,17 @@ const ROOT=path.join(__dirname,'..'), APP='/tmp/tt_app_eval', HOME='/tmp/tt_app_
     openScreen('video'); await __va.edit(r.id); __va.V.calEdit=true; __va.refresh(); },{VID,DUR});
   await p.waitForTimeout(800);
   if(process.env.TT_TRK) await p.evaluate((c)=>{ if(__va.TRK) Object.assign(__va.TRK,c); },JSON.parse(process.env.TT_TRK));
-  const t0=Date.now(); await p.evaluate(()=>{ __va.autoFind(__va.A.segs[0]); });
+  // TT_SCAN=1: tek düğmeli taramayla (TT_TRK='{"par":2}' → aynı anda iki parça)
+  const SCAN=!!process.env.TT_SCAN; let tScan=0; if(SCAN){ const ts=Date.now(); await p.evaluate(()=>{ __va.scanRun(); }); let k=0; for(let i=0;i<7200;i++){ await p.waitForTimeout(500); const q=await p.evaluate(()=>({on:!!__va.V.scan,j:(__va.V.scan&&__va.V.scan.jobs||[]).length,s:__va.scanStat(__va.A)})); k=Math.max(k,q.j); if(!q.on&&i>6){ console.log('tarama',JSON.stringify(q.s),'aynı anda en çok',k); break; } } tScan=(Date.now()-ts)/1000; }
+  const t0=Date.now(); if(!SCAN) await p.evaluate(()=>{ __va.autoFind(__va.A.segs[0]); });
   await p.waitForTimeout(500); for(let i=0;i<3600;i++){ await p.waitForTimeout(1000); if(await p.evaluate(()=>!__va.V.autoJob)) break; }
   const tAuto=(Date.now()-t0)/1000;
   // otomatik bulmanın tetiklediği hesap bitsin, sonra bütün bölüm
   for(let i=0;i<3600;i++){ await p.waitForTimeout(1000); if(await p.evaluate(()=>!__va.V.camJob&&!__va.CAMQ.length)) break; }
   if(process.env.TT_FULLCAM) await p.evaluate(()=>{ const s=__va.A.segs[0]; __va.camInval?__va.camInval(s,(s.a+s.b)/2,(s.b-s.a)/2+1):null; });
-  const t1=Date.now(); await p.evaluate(()=>__va.camWhole(__va.A.segs[0]));
+  const t1=Date.now(); if(!SCAN) await p.evaluate(()=>__va.camWhole(__va.A.segs[0]));
   for(let i=0;i<3600;i++){ await p.waitForTimeout(1000); if(await p.evaluate(()=>!__va.V.camJob&&!__va.CAMQ.length)) break; }
-  const tCam=(Date.now()-t1)/1000;
+  const tCam=SCAN?tScan:(Date.now()-t1)/1000;
   const res=await p.evaluate((T)=>{ const s=__va.A.segs[0], cal=s.cal, out={}; const ts=T||(()=>{ const a=[]; for(let t=0.25;t<s.b;t+=0.5) a.push(+t.toFixed(3)); return a; })();
     ts.forEach(t=>{ const F=__va.camAt(s,+t); out[(+t).toFixed(3)]=F?Array.from(F):null; });
     // ekranda görünen perspektif (takip yoksa anahtar kareler arası tahmin dahil) ve yalnız anahtar karelerle (takip hiç hesaplanmamışken) görünen

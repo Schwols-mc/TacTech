@@ -1,3 +1,15 @@
+## TacTech 0.7.8.1
+
+**Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz (PC): tarama artık programı yavaşlatmıyor
+- **Akıcı kullanım:** Saha taraması ayrı bir arka plan sürecinde çalışır. Tarama sürerken izlemek, çizmek ve gezinmek akıcı kalır.
+- **Çok daha hızlı:** Bilgisayarın gücüne göre birkaç bölüm aynı anda taranır. Denediğimiz bilgisayarda (Ryzen 7, RTX 4060) 2 saatlik maçın tamamı 17 dakikada tarandı.
+- **Kendini ayarlar:** Programı kullanırken tarama yavaşlar, bıraktığınızda hızlanır.
+- Kalan süre tahmini daha doğru.
+- **Düzeltme:** Uzun taramada bellek giderek doluyor, program ağırlaşabiliyordu.
+- **Düzeltme:** Hesaplanamayan bölümler "saha bulunamadı" sayılıyordu. Artık yeniden denenir; yine olmazsa ne kadarının eksik kaldığı yazılır ve **Kaldığı yerden sürdür** ile tamamlanabilir.
+
 ## TacTech 0.7.8.0
 
 **Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.

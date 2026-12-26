@@ -19,10 +19,16 @@ TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_tools.js   # çizim araçları: 
 xvfb-run -a node tests/va_ring.js         # oyuncu etiketi: zemin halkası oyuncunun arkasından geçer (video gerekmez)
 node tests/fixedcam.js                    # sabit kamera hesabı: kamera yeri, saha ölçüsü, 2–3 noktayla perspektif, arka plandan yön (yapay veri; Electron gerekmez)
 TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_scan.js      # tek düğmeyle tarama: izlerken, geri alırken, bölerken, çıkıp dönerken, durdurup sürdürürken; yeniden açılış (2-4 dk kesit)
+TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_akici.js     # akıcılık: tarama kapalıyken ve sürerken arayüz gecikmesi, oynatma, tarama hızı (en az 2 dk kesit)
+TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_isci.js      # arka plan işçileri: biri düşünce sürme, hata veren parçanın gizlenmemesi, tam kapanma, hiç açılamayınca eski yol (en az 3 dk kesit)
 xvfb-run -a node tests/va_splitcam.js      # bölüm kesilince saha bilgisi iki parçada da kalır; eksik eski kayıt atılır
 xvfb-run -a node tests/va_bgstore.js       # arka plan sözlüğünün saklanması (video gerekmez)
 TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_fixedcam.js  # sabit kamera kullanıcı akışı: ölçüyü görüntüden bulma, elle ölçü uyarısı, öneriyi uygulama, kapatıp açma (ana kamerası sabit kesit)
 ```
+
+Ortak ortam değişkenleri: `TT_PAR=2` (tarama aynı anda iki parça; az çekirdekli makinede kendiliğinden tek parça olur), `TT_WK=0` (arka plan işçisi kapalı,
+hesap pencerenin içinde), `TT_KP_MS` (saklanan model yanıtı için taklit süre) ve `TT_KP_BOS=1` (saklanmamış karede boş yanıt; yalnız hız ölçümü).
+`TT_SCAN=1` ile `trackeval.js` ölçümü tek düğmeli taramayla yapar.
 
 `trackeval.js` ortam değişkenleri: `TT_HTML` (başka bir index.html ile dene), `TT_TRK` (takip ayarları, JSON; ör. `{"step":8}`),
 `TT_FULLCAM=1` (Bul'dan sonra bütün bölümün kamerasını baştan hesapla; süre ölçümü için),
