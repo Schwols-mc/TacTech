@@ -357,11 +357,52 @@ const kpIs = (m) => { try { return fs.statSync(path.join(kpDir(), m.file)).size 
 // kullanılacak model: yenisi, yoksa eskisi; hiçbiri yoksa null
 const kpUse = () => { const m = [KP].concat(KP_OLD).find(kpIs); return m ? path.join(kpDir(), m.file) : null; };
 async function kpDropOld() { for (const m of KP_OLD) { try { await fs.promises.unlink(path.join(kpDir(), m.file)); } catch (e) {} } }
-let kpW = null, kpEP = '', kpCancel = false, kpBusy = false, kpSeq = 0, kpCpu = false, kpOkOnce = false;
+const KPS = { busy: false, cancel: false };
+let kpW = null, kpEP = '', kpSeq = 0, kpCpu = false, kpOkOnce = false;
 const kpWait = new Map();
 const KP_FAKE = (!app.isPackaged && /^(dml-crash|all-crash)$/.test(process.env.TT_KP_FAKE || '')) ? process.env.TT_KP_FAKE : '';
 const kpHave = () => kpIs(KP);
 function kpShaFile(f) { return new Promise((res, rej) => { const h = crypto.createHash('sha256'); fs.createReadStream(f).on('data', d => h.update(d)).on('end', () => res(h.digest('hex'))).on('error', rej); }); }
+// Model dosyası indirme (ortak): yarım kalan .part silinir, özet tutmazsa dosya kullanılmaz. st: {busy, cancel}
+async function modelGet(st, M, url, prog) {
+  if (st.busy) return { ok: false, error: 'İndirme zaten sürüyor' };
+  st.busy = true; st.cancel = false;
+  const file = path.join(kpDir(), M.file), part = file + '.part';
+  try {
+    await fs.promises.mkdir(kpDir(), { recursive: true });
+    const res = await net.fetch(url);
+    if (!res.ok || !res.body) throw new Error('Sunucu yanıtı ' + res.status);
+    const h = crypto.createHash('sha256'), out = fs.createWriteStream(part);
+    let got = 0, lastPc = -1;
+    const rd = res.body.getReader();
+    for (;;) {
+      if (st.cancel) { try { await rd.cancel(); } catch (x) {} await new Promise(r => out.end(r)); throw new Error('iptal'); }
+      const { done, value } = await rd.read(); if (done) break;
+      const b = Buffer.from(value); h.update(b); got += b.length;
+      if (!out.write(b)) await new Promise(r => out.once('drain', r));
+      const pc = Math.floor(got / M.size * 100); if (pc !== lastPc) { lastPc = pc; try { prog(Math.min(100, pc)); } catch (x) {} }
+    }
+    await new Promise((r, j) => out.end(err => err ? j(err) : r()));
+    if (got !== M.size || h.digest('hex') !== M.sha256) throw new Error('İndirilen dosya bozuk (doğrulama tutmadı)');
+    await fs.promises.rename(part, file);
+    return { ok: true };
+  } catch (err) {
+    try { await fs.promises.unlink(part); } catch (x) {}
+    return { ok: false, cancelled: err.message === 'iptal', error: err.message === 'iptal' ? 'İptal edildi' : (err.message || 'İndirilemedi') };
+  } finally { st.busy = false; }
+}
+// İnternet yoksa: modeli başka yerden getirip elle seç (aynı doğrulama)
+async function modelPick(sender, M, title, wrong) {
+  const r = await dialog.showOpenDialog(BrowserWindow.fromWebContents(sender), { title, properties: ['openFile'], filters: [{ name: 'ONNX modeli', extensions: ['onnx'] }] });
+  if (r.canceled || !r.filePaths[0]) return { ok: false, cancelled: true };
+  const f = r.filePaths[0], file = path.join(kpDir(), M.file);
+  try {
+    if (fs.statSync(f).size !== M.size || await kpShaFile(f) !== M.sha256) return { ok: false, error: wrong };
+    await fs.promises.mkdir(kpDir(), { recursive: true }); const tmp = file + '.part';
+    if (path.resolve(f) !== path.resolve(file)) { await fs.promises.copyFile(f, tmp); await fs.promises.rename(tmp, file); }
+    return { ok: true };
+  } catch (err) { return { ok: false, error: err.message }; }
+}
 // sorun olursa tanı için: userData/models/kp-log.txt (son 200 KB)
 function kpLog(line) { try { const f = path.join(kpDir(), 'kp-log.txt'); fs.mkdirSync(kpDir(), { recursive: true }); let old = ''; try { old = fs.readFileSync(f, 'utf8'); } catch (e) {} if (old.length > 200000) old = old.slice(-150000); fs.writeFileSync(f, old + new Date().toISOString() + ' ' + line + '\n'); } catch (e) {} }
 // Model ayrı süreçte çalışır (Electron ana sürecinde büyük model çalıştırmak süreci düşürüyor); süreç çökerse sonraki istek yeniden başlatır
@@ -399,45 +440,12 @@ ipcMain.handle('va-kp-status', () => ({ have: !!kpUse(), old: !kpHave() && !!kpU
 // İndir: GitHub sürüm dosyası; yarım kalan .part silinir, özet tutmazsa dosya kullanılmaz
 ipcMain.handle('va-kp-get', async (e) => {
   if (kpHave()) return { ok: true };
-  if (kpBusy) return { ok: false, error: 'İndirme zaten sürüyor' };
-  kpBusy = true; kpCancel = false;
-  const part = kpFile() + '.part';
-  try {
-    await fs.promises.mkdir(kpDir(), { recursive: true });
-    const res = await net.fetch(KP_TEST || KP.url);
-    if (!res.ok || !res.body) throw new Error('Sunucu yanıtı ' + res.status);
-    const h = crypto.createHash('sha256'), out = fs.createWriteStream(part);
-    let got = 0, lastPc = -1;
-    const rd = res.body.getReader();
-    for (;;) {
-      if (kpCancel) { try { await rd.cancel(); } catch (x) {} throw new Error('iptal'); }
-      const { done, value } = await rd.read(); if (done) break;
-      const b = Buffer.from(value); h.update(b); got += b.length;
-      if (!out.write(b)) await new Promise(r => out.once('drain', r));
-      const pc = Math.floor(got / KP.size * 100); if (pc !== lastPc) { lastPc = pc; try { e.sender.send('va-kp-prog', Math.min(100, pc)); } catch (x) {} }
-    }
-    await new Promise((r, j) => out.end(err => err ? j(err) : r()));
-    if (got !== KP.size || h.digest('hex') !== KP.sha256) throw new Error('İndirilen dosya bozuk (doğrulama tutmadı)');
-    await fs.promises.rename(part, kpFile()); await kpDropOld();
-    return { ok: true };
-  } catch (err) {
-    try { await fs.promises.unlink(part); } catch (x) {}
-    return { ok: false, cancelled: err.message === 'iptal', error: err.message === 'iptal' ? 'İptal edildi' : (err.message || 'İndirilemedi') };
-  } finally { kpBusy = false; }
+  const r = await modelGet(KPS, KP, KP_TEST || KP.url, (pc) => e.sender.send('va-kp-prog', pc));
+  if (r.ok) await kpDropOld();
+  return r;
 });
-ipcMain.handle('va-kp-cancel', () => { kpCancel = true; return true; });
-// İnternet yoksa: modeli başka yerden getirip elle seç (aynı doğrulama)
-ipcMain.handle('va-kp-pick', async (e) => {
-  const w = BrowserWindow.fromWebContents(e.sender);
-  const r = await dialog.showOpenDialog(w, { title: 'Saha tanıma modelini seç', properties: ['openFile'], filters: [{ name: 'ONNX modeli', extensions: ['onnx'] }] });
-  if (r.canceled || !r.filePaths[0]) return { ok: false, cancelled: true };
-  const f = r.filePaths[0];
-  try {
-    if (fs.statSync(f).size !== KP.size || await kpShaFile(f) !== KP.sha256) return { ok: false, error: 'Bu dosya TacTech saha tanıma modeli değil' };
-    await fs.promises.mkdir(kpDir(), { recursive: true }); const tmp = kpFile() + '.part';
-    if (path.resolve(f) !== path.resolve(kpFile())) { await fs.promises.copyFile(f, tmp); await fs.promises.rename(tmp, kpFile()); } await kpDropOld(); return { ok: true };
-  } catch (err) { return { ok: false, error: err.message }; }
-});
+ipcMain.handle('va-kp-cancel', () => { KPS.cancel = true; return true; });
+ipcMain.handle('va-kp-pick', async (e) => { const r = await modelPick(e.sender, KP, 'Saha tanıma modelini seç', 'Bu dosya TacTech saha tanıma modeli değil'); if (r.ok) await kpDropOld(); return r; });
 // Bir kare (960x540 RGBA) → 57 saha noktası için ısı haritası tepeleri [x, y, güven] (ısı haritası ölçeği 480x270)
 ipcMain.handle('va-kp-run', async (e, data, w, h) => {
   if (w !== 960 || h !== 540 || !data || data.length !== w * h * 4 || !kpUse()) return null;
@@ -447,6 +455,52 @@ ipcMain.handle('va-kp-run', async (e, data, w, h) => {
   if (r.crash) { kpCpu = true; const r2 = await kpAsk(buf, true); if (!r2.crash) r = r2; else r = { error: 'Model süreci kapandı (' + (r2.det || r.det || '') + ')' }; }
   if (r.error) { kpLog('kare hatası: ' + r.error); throw new Error(r.error); }
   return { p: r.p, ms: r.ms, ep: r.ep };
+});
+
+// ---- Oyuncu maskesi modeli (Video Analiz · çizimin oyuncunun arkasından geçmesi) ----
+// Ağırlıklar: RF-DETR-Seg Medium (Roboflow), Apache License 2.0; ONNX'e TacTech tarafından çevrildi, ağırlıklar 16 bite indirildi. İlk kullanımda indirilir, SHA-256 ile doğrulanır.
+const KM = { file: 'tt_oyuncu_seg_v1.onnx', url: 'https://github.com/Schwols-mc/TacTech/releases/download/model-oyuncu-v1/tt_oyuncu_seg_v1.onnx', size: 67152494, sha256: 'fddd8e40f7d547f3eb03a50f2652b7302bfcf3ae2d15901ed9f329cb05b537a6' };
+const KM_TEST = (!app.isPackaged && /^http:\/\/127\.0\.0\.1:\d+\/\S+$/.test(process.env.TT_KM_TEST || '')) ? process.env.TT_KM_TEST : '';
+// geliştirme testleri: 'renk' modeli çalıştırmadan kırmızı pikselleri oyuncu sayar; 'yok' bu özelliği kapatır
+const KM_FAKE = (!app.isPackaged && /^(renk|yok|dml-crash|all-crash)$/.test(process.env.TT_KM_FAKE || '')) ? process.env.TT_KM_FAKE : '';
+const kmHave = () => KM_FAKE === 'renk' || kpIs(KM);
+const KMS = { busy: false, cancel: false }, kmWait = new Map();
+let kmW = null, kmSeq = 0, kmCpu = false, kmOkOnce = false, kmEP = '', kmIdle = null;
+// Saha modelinden ayrı süreç: iki model birbirini beklemez; bir dakika iş gelmezse kapanır (bellek boşalır)
+function kmWorker() {
+  if (kmW) return kmW;
+  const env = Object.assign({}, process.env, { ELECTRON_RUN_AS_NODE: '1' }); delete env.TT_KP_FAKE; if (KM_FAKE) env.TT_KP_FAKE = KM_FAKE;
+  const w = require('child_process').fork(path.join(__dirname, 'kpworker.js'), [], { execPath: process.execPath, env, serialization: 'advanced', stdio: ['ignore', 'ignore', 'pipe', 'ipc'] });
+  w._err = ''; w._ep = ''; w._son = false;
+  if (w.stderr) w.stderr.on('data', (d) => { w._err = (w._err + d.toString()).slice(-4000); });
+  w.on('message', (m) => { if (!m || m.ready) return; if (m.stage) { w._ep = m.ep || ''; return; } const f = kmWait.get(m.id); if (!f) return; kmWait.delete(m.id); if (m.ep) kmEP = m.ep; if (m.g) kmOkOnce = true; f(m); });
+  w.on('error', (err) => { w._err = (w._err + '\n' + String(err && err.message || err)).slice(-4000); });
+  w.on('exit', (code, sig) => {
+    if (kmW === w) kmW = null; if (w._son) return;
+    const det = 'çıkış ' + (code == null ? '-' : code) + (sig ? ' ' + sig : '') + (w._ep ? ' · yol: ' + w._ep : '') + (w._err.trim() ? ' · ' + w._err.trim().split('\n').slice(-3).join(' | ') : '');
+    kpLog('oyuncu maskesi süreci kapandı: ' + det); if (w._ep === 'dml' || !kmOkOnce) kmCpu = true;
+    for (const [id, f] of kmWait) f({ id, error: 'Model süreci kapandı', crash: true, det }); kmWait.clear();
+  });
+  vaWkLow(w.pid); kmW = w; return w;
+}
+function kmStop() { if (!kmW) return; const w = kmW; kmW = null; w._son = true; try { w.kill(); } catch (e) {} for (const [id, f] of kmWait) f({ id, error: 'Model süreci kapandı', crash: true, det: '' }); kmWait.clear(); }
+function kmAsk(data, cpu) {
+  const id = ++kmSeq, w = kmWorker(); clearTimeout(kmIdle); kmIdle = setTimeout(() => { if (!kmWait.size) kmStop(); }, 60000);
+  return new Promise((res) => { kmWait.set(id, res); try { w.send({ id, kisi: 1, file: path.join(kpDir(), KM.file), data, cpu }); } catch (err) { kmWait.delete(id); res({ id, error: 'Model sürecine ulaşılamadı', crash: true, det: String(err && err.message || err) }); } });
+}
+app.on('before-quit', kmStop);
+ipcMain.handle('va-km-status', () => ({ have: kmHave(), off: KM_FAKE === 'yok', size: KM.size, ep: kmEP }));
+ipcMain.handle('va-km-get', async (e) => kpIs(KM) ? { ok: true } : modelGet(KMS, KM, KM_TEST || KM.url, (pc) => e.sender.send('va-km-prog', pc)));
+ipcMain.handle('va-km-cancel', () => { KMS.cancel = true; return true; });
+ipcMain.handle('va-km-pick', (e) => modelPick(e.sender, KM, 'Oyuncu ayırma modelini seç', 'Bu dosya TacTech oyuncu ayırma modeli değil'));
+// 432x432 RGBA kırpma → {g: 108x108 maske, b: kişi kutuları}
+ipcMain.handle('va-km-run', async (e, data) => {
+  if (!data || data.length !== 432 * 432 * 4 || !kmHave()) return null;
+  const buf = new Uint8Array(data.buffer ? data.buffer : data, data.byteOffset || 0, data.length);
+  let r = await kmAsk(buf, kmCpu);
+  if (r.crash) { const r2 = await kmAsk(buf, kmCpu); r = r2.crash ? { error: 'Model süreci kapandı (' + (r2.det || r.det || '') + ')' } : r2; }
+  if (r.error) { kpLog('oyuncu maskesi hatası: ' + r.error); throw new Error(r.error); }
+  return { g: r.g, b: r.b, ms: r.ms, ep: r.ep };
 });
 
 function createWindow() {

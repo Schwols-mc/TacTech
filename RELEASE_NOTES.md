@@ -1,3 +1,18 @@
+## TacTech 0.7.8.2
+
+**Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.
+
+### Video Analiz (PC): halka oyuncunun arkasından geçiyor
+- **Yeni yapay zekâ modeli:** Oyuncu etiketinin halkası, dolgusu ve görüş açısı artık oyuncunun arkasından çok daha doğru geçiyor. Uzaktaki küçük oyuncularda da çalışır.
+- Model ilk etikette bir kez indirilir (yaklaşık 67 MB), sonra internetsiz çalışır. İndirmezseniz eski yöntem kullanılır.
+- **Tek düğme:** Etikette dört seçenek yerine "Oyuncunun arkasından geç: Açık / Kapalı" var. Yeni etikette açık gelir. Eski kayıtlarda "Kapalı" seçilmemiş etiketler açık sayılır.
+- Oyuncular arka planda ayrılır, yüzdesi etikette görünür ve sonuç saklanır. Analizi yeniden açınca baştan hesaplanmaz.
+- Video dışa aktarılırken önce bütün kareler hazırlanır; önizlemede ne görüyorsanız videoda da o çıkar.
+- Etiketli bölümlerde önizleme daha akıcı oynar.
+- Bilinen sınır: Çok uzak ve bulanık oyuncularda ayak bazen eksik kalabilir. Top hesaba katılmaz.
+
+Model: RF-DETR-Seg Medium (Roboflow), Apache License 2.0; TacTech tarafından ONNX biçimine çevrildi.
+
 ## TacTech 0.7.8.1
 
 **Kurulum:** Tablette ve telefonda `TacTech.apk`, Windows'ta `TacTech.exe` dosyasını indirip kurun. Önceki sürümün üzerine güncelleme olarak kurulur; kayıtlarınız silinmez.

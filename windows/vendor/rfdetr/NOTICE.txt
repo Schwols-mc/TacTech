@@ -1,0 +1,9 @@
+Oyuncu ayırma modeli (tt_oyuncu_seg_v1.onnx)
+--------------------------------------------
+Kaynak: RF-DETR-Seg Medium, Roboflow — https://github.com/roboflow/rf-detr
+Lisans: Apache License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0
+
+TacTech'in yaptığı değişiklikler: resmi ağırlıklar (model.safetensors, SHA-256 0b1656792d51e2ecfaa49434248c0093bac883f9b75723e04a1ba23f45666d64)
+ONNX biçimine çevrildi ve 16 bite indirildi. Ağırlıklar yeniden eğitilmedi.
+Model programın içinde gelmez; ilk kullanımda GitHub'daki "model-oyuncu-v1" sürümünden indirilir ve SHA-256 ile doğrulanır
+(fddd8e40f7d547f3eb03a50f2652b7302bfcf3ae2d15901ed9f329cb05b537a6).

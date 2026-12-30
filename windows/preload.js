@@ -24,6 +24,13 @@ contextBridge.exposeInMainWorld('tactechNative', {
     kpCancel: () => ipcRenderer.invoke('va-kp-cancel'),
     kpPick: () => ipcRenderer.invoke('va-kp-pick'),
     kpRun: (data, w, h) => ipcRenderer.invoke('va-kp-run', data, w, h),
+    // Oyuncu maskesi modeli (çizimin oyuncunun arkasından geçmesi)
+    kmStatus: () => ipcRenderer.invoke('va-km-status'),
+    kmGet: () => ipcRenderer.invoke('va-km-get'),
+    kmCancel: () => ipcRenderer.invoke('va-km-cancel'),
+    kmPick: () => ipcRenderer.invoke('va-km-pick'),
+    kmRun: (data) => ipcRenderer.invoke('va-km-run', data),
+    onKmProg: (fn) => { ipcRenderer.removeAllListeners('va-km-prog'); ipcRenderer.on('va-km-prog', (ev, pc) => fn(pc)); },
     // Arka plan işçisi: ağır görüntü hesabı ayrı süreçte (arayüz beklemesin). wkOpen/wkPost/wkClose/onWk ana pencerede, wkReply/onWkJob işçide kullanılır
     wkInfo: () => ipcRenderer.invoke('va-wk-info'),
     wkOpen: (i, o) => ipcRenderer.invoke('va-wk-open', i, o || null),

@@ -16,6 +16,8 @@ node tests/trackeval.js kesit.mp4 cikti.json [anlar.json]      # takip ölçüm�
 node tests/fix_0779.js                     # yapay zekâ maskesi kanalı + Google hata yanıtı (Electron gerekmez)
 xvfb-run -a node tests/board_swap.js       # taktik tahtası: kale değiştir sonrası kanat yerleşimi (video gerekmez)
 TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_tools.js   # çizim araçları: ofsayt hattı kaldırıldı, eski kayıt bozulmuyor
+xvfb-run -a node tests/va_oyuncumaske.js  # oyuncu maskeleri: hazırlık, önizleme, MP4, dondurma, görüş açısı, saklama, iptal, model çökmesi (kesiti kendi üretir; model gerekmez, TT_KM_FAKE=renk)
+xvfb-run -a node tests/va_modelindir.js   # saha ve oyuncu modellerinin indirilmesi: bozuk dosya, iptal, kurulum (model gerekmez)
 xvfb-run -a node tests/va_ring.js         # oyuncu etiketi: zemin halkası oyuncunun arkasından geçer (video gerekmez)
 node tests/fixedcam.js                    # sabit kamera hesabı: kamera yeri, saha ölçüsü, 2–3 noktayla perspektif, arka plandan yön (yapay veri; Electron gerekmez)
 TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_scan.js      # tek düğmeyle tarama: izlerken, geri alırken, bölerken, çıkıp dönerken, durdurup sürdürürken; yeniden açılış (2-4 dk kesit)
@@ -28,6 +30,7 @@ TT_VID=/yol/kesit.mp4 xvfb-run -a node tests/va_fixedcam.js  # sabit kamera kull
 
 Ortak ortam değişkenleri: `TT_PAR=2` (tarama aynı anda iki parça; az çekirdekli makinede kendiliğinden tek parça olur), `TT_WK=0` (arka plan işçisi kapalı,
 hesap pencerenin içinde), `TT_KP_MS` (saklanan model yanıtı için taklit süre) ve `TT_KP_BOS=1` (saklanmamış karede boş yanıt; yalnız hız ölçümü).
+`TT_KM_FAKE`: oyuncu ayırma modeli (`renk` kırmızı pikselleri oyuncu sayar, `yok` özelliği kapatır ve testlerde varsayılandır, `dml-crash`/`all-crash` çökme).
 `TT_SCAN=1` ile `trackeval.js` ölçümü tek düğmeli taramayla yapar.
 
 `trackeval.js` ortam değişkenleri: `TT_HTML` (başka bir index.html ile dene), `TT_TRK` (takip ayarları, JSON; ör. `{"step":8}`),

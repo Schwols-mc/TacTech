@@ -8,7 +8,7 @@ function prepApp(name,withModel){ const APP='/tmp/tt_'+name, HOME='/tmp/tt_'+nam
   if(process.env.TT_PAR||process.env.TT_WK==='0'){ const f=APP+'/app/index.html', t=fs.readFileSync(f,'utf8'), k='var TRK={wait:1,'; if(t.split(k).length!==2) throw new Error('TRK bulunamadı'); fs.writeFileSync(f,t.replace(k,k+(process.env.TT_PAR?'par:'+(+process.env.TT_PAR)+',':'')+(process.env.TT_WK==='0'?'wk:false,':''))); }
   if(withModel) fs.symlinkSync(MODEL, HOME+'/.config/TacTech/models/'+path.basename(MODEL));
   return {APP,HOME}; }
-async function launch(_electron,env,APP,HOME){ return _electron.launch({executablePath:EL,args:['--no-sandbox','--disable-gpu','--autoplay-policy=no-user-gesture-required',APP],env:Object.assign({},process.env,{HOME},env||{})}); }
+async function launch(_electron,env,APP,HOME){ return _electron.launch({executablePath:EL,args:['--no-sandbox','--disable-gpu','--autoplay-policy=no-user-gesture-required',APP],env:Object.assign({},process.env,{HOME,TT_KM_FAKE:'yok'},env||{})}); }
 async function openAnalysis(p,VID){ const DUR=+cp.execSync(`ffprobe -v error -show_entries format=duration -of csv=p=0 "${VID}"`).toString();
   await p.evaluate(async(a)=>{ document.querySelectorAll('#splash,.splash,#tt-login').forEach(e=>e.remove());
     teamsSave([{id:'t1',name:'Test',players:[],updatedAt:1}],'own'); teamSetActive('t1'); const i=await window.tactechNative.va.allow(a.VID);
